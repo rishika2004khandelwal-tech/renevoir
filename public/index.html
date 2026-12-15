@@ -3565,32 +3565,43 @@
       unwrapState = { loading: true, error: '', dossier: unwrapState.dossier, meta: null, slide: 0 };
       render();
 
-      try {
-        const res = await fetch('/api/unwrap-year', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ provider: aiProvider, summary })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.ok || !data.dossier) {
-          throw new Error(data.error || `HTTP ${res.status}`);
+      const failoverOrder = [aiProvider, ...['openai', 'claude', 'gemini'].filter(p => p !== aiProvider)];
+      let lastErr = null;
+      for (let attempt = 0; attempt < failoverOrder.length; attempt++) {
+        const tryProv = failoverOrder[attempt];
+        try {
+          const res = await fetch('/api/unwrap-year', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ provider: tryProv, summary })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok || !data.dossier) {
+            throw new Error(data.error || `HTTP ${res.status}`);
+          }
+          const usedFailover = tryProv !== aiProvider;
+          unwrapState = { loading: false, error: '', dossier: data.dossier, meta: data.meta, slide: 0 };
+          recordGatewayCall('/api/unwrap-year', usedFailover ? '2026 Unwrap (Auto-Failover)' : '2026 5-Chapter Unwrap', tryProv, data.meta, true);
+          try { sessionStorage.setItem(cacheKey, JSON.stringify({ dossier: data.dossier, meta: data.meta })); } catch (e) {}
+          render();
+          if (autoScroll) setTimeout(() => { document.querySelector('.story-deck')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
+          showToast(`✨ ${year} Unwrapped via Netlify AI Gateway (${data.meta.model})`);
+          return;
+        } catch (err) {
+          lastErr = err;
+          if (location.protocol === 'file:') break;
         }
-        unwrapState = { loading: false, error: '', dossier: data.dossier, meta: data.meta, slide: 0 };
-        recordGatewayCall('/api/unwrap-year', '2026 5-Chapter Unwrap', aiProvider, data.meta, true);
-        try { sessionStorage.setItem(cacheKey, JSON.stringify({ dossier: data.dossier, meta: data.meta })); } catch (e) {}
-        render();
-        if (autoScroll) setTimeout(() => { document.querySelector('.story-deck')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
-        showToast(`✨ ${year} Unwrapped via Netlify AI Gateway (${data.meta.model})`);
-      } catch (err) {
-        unwrapState = {
-          loading: false,
-          error: location.protocol === 'file:' ? 'Local file preview — push to GitHub to activate live zero-key Netlify AI Gateway on renevoir.netlify.app.' : `Live AI Gateway unavailable (${err.message}).`,
-          dossier: buildLocalFallbackDossier(summary),
-          meta: { providerLabel: 'Local Preview Fallback', model: 'offline-engine', latencyMs: 12 },
-          slide: 0
-        };
-        render();
       }
+      unwrapState = {
+        loading: false,
+        error: location.protocol === 'file:'
+          ? 'Local preview mode — deploy on Netlify to activate live zero-key AI Gateway.'
+          : 'Temporary AI Gateway hiccup — click "Unwrap 2026 with AI" or switch provider above to retry.',
+        dossier: buildLocalFallbackDossier(summary),
+        meta: { providerLabel: 'Local Preview Fallback', model: 'offline-engine', latencyMs: 12 },
+        slide: 0
+      };
+      render();
     };
 
     function buildLocalFallbackDossier(s) {
