@@ -10,9 +10,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Renevoir" />
-  <meta name="theme-color" content="#F6F4EF" id="metaThemeColor" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235B182C'/%3E%3Cpath d='M21 47V22a11 11 0 0 1 22 0v25' fill='none' stroke='%23F6F4EF' stroke-width='3.5' stroke-linecap='round'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='23' font-weight='600' fill='%23F6F4EF'%3ER%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%235B182C'/%3E%3Cpath d='M58 134V62a32 32 0 0 1 64 0v72' fill='none' stroke='%23F6F4EF' stroke-width='9' stroke-linecap='round'/%3E%3Ctext x='90' y='118' text-anchor='middle' font-family='Georgia,serif' font-size='64' font-weight='600' fill='%23F6F4EF'%3ER%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#EBF5F0" id="metaThemeColor" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F7655'/%3E%3Cpath d='M21 47V22a11 11 0 0 1 22 0v25' fill='none' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='23' font-weight='600' fill='%23F6F4EF'%3ER%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230F7655'/%3E%3Cpath d='M58 134V62a32 32 0 0 1 64 0v72' fill='none' stroke='%23FFFFFF' stroke-width='9' stroke-linecap='round'/%3E%3Ctext x='90' y='118' text-anchor='middle' font-family='Georgia,serif' font-size='64' font-weight='600' fill='%23F6F4EF'%3ER%3C/text%3E%3C/svg%3E" />
 
   <!-- SYNCHRONOUS THEME BOOTSTRAP: ZERO FLASH ON LOAD -->
   <script>
@@ -27,7 +27,7 @@
             if (parsed.settings.a11yLarge) document.documentElement.dataset.a11y = 'large';
             if (parsed.settings.theme === 'dark') {
               var m = document.getElementById('metaThemeColor');
-              if (m) m.setAttribute('content', '#100E10');
+              if (m) m.setAttribute('content', '#081512');
             }
           }
         }
@@ -173,9 +173,10 @@
       border-bottom: 1px solid var(--border);
     }
     .topbar {
-      max-width: 1120px;
+      max-width: 1380px;
+      width: 100%;
       margin: 0 auto;
-      padding: 10px 24px;
+      padding: 10px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -238,9 +239,10 @@
 
     /* Main Canvas */
     .main-canvas {
-      max-width: 1120px;
+      max-width: 1380px;
+      width: 100%;
       margin: 0 auto;
-      padding: 20px 24px 110px;
+      padding: 18px 28px 96px;
     }
 
     /* Mobile Bottom Nav */
@@ -639,11 +641,14 @@
     .hero-header-bar {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 16px 24px;
       padding-bottom: 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+    }
+    .hero-header-bar > div:first-child {
+      flex: 1 1 420px;
     }
     .horizon-kicker {
       display: inline-flex; align-items: center; gap: 7px;
@@ -674,12 +679,12 @@
     }
     .horizon-sub {
       font-size: 0.86rem;
-      color: rgba(246, 244, 239, 0.72);
+      color: rgba(246, 244, 239, 0.82);
       max-width: 540px;
       line-height: 1.48;
     }
     .hero-actions {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; flex-shrink: 0;
     }
     .btn-hero-primary {
       background: linear-gradient(135deg, #EBD09B 0%, #C8A262 100%);
@@ -745,9 +750,9 @@
       transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
     .unwrap-stat:hover { transform: translateY(-1px); border-color: rgba(224, 188, 122, 0.42); background: rgba(255, 255, 255, 0.07); }
-    .unwrap-stat-lbl { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.10em; color: rgba(246, 244, 239, 0.56); font-weight: 700; }
+    .unwrap-stat-lbl { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.10em; color: rgba(246, 244, 239, 0.74); font-weight: 700; }
     .unwrap-stat-val { font-size: 1.38rem; font-weight: 700; margin-top: 3px; color: #FAF8F5; line-height: 1.15; }
-    .unwrap-stat-sub { font-size: 0.72rem; color: rgba(246, 244, 239, 0.60); margin-top: 3px; }
+    .unwrap-stat-sub { font-size: 0.72rem; color: rgba(246, 244, 239, 0.78); margin-top: 3px; }
 
     /* Sleek Editorial Cashflow Split Meter (Zero Cartoon Emojis) */
     .pocket-bar-wrap {
@@ -769,7 +774,7 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; padding-top: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.74rem; color: rgba(246, 244, 239, 0.62);
+      font-size: 0.74rem; color: rgba(246, 244, 239, 0.78);
     }
 
     /* 3-Second 1-Tap Emoji Logger (Kid-Friendly Simple Mode) */
@@ -933,6 +938,7 @@
     @media (max-width: 900px) {
       .horizon-stage { padding: 18px 14px 16px; border-radius: 18px; }
       .hero-bento { grid-template-columns: 1fr; }
+      .hero-actions { justify-content: flex-start; }
       .unwrap-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .story-grid { grid-template-columns: 1fr; }
       .mobile-nav { grid-template-columns: repeat(6, 1fr); }
@@ -951,9 +957,787 @@
       .story-head-row > div { text-align: left !important; }
       .brand-wordmark { display: none; }
     }
+  
+    /* ==========================================================================
+       RENEVOIR — GREENLAND LIQUID-GLASS DESIGN SYSTEM & CINEMATIC SHEEP INTRO
+       ========================================================================== */
+    :root {
+      --bg: #EBF5F0;
+      --surface: rgba(255, 255, 255, 0.80);
+      --surface-solid: #FFFFFF;
+      --surface-alt: rgba(240, 249, 244, 0.78);
+      --text: #0F241D;
+      --text-muted: #456256;
+      --border: rgba(255, 255, 255, 0.68);
+      --border-strong: rgba(15, 76, 58, 0.22);
+
+      --accent: #0F7655;
+      --accent-soft: rgba(15, 118, 85, 0.12);
+      --sage: #0E7C5B;
+      --sage-soft: rgba(14, 124, 91, 0.12);
+      --amber: #B46914;
+      --amber-soft: rgba(180, 105, 20, 0.13);
+      --danger: #C53D34;
+      --danger-soft: rgba(197, 61, 52, 0.11);
+      --slate: #0369A1;
+      --slate-soft: rgba(3, 105, 161, 0.12);
+      --gold: #D4A13E;
+      --accent-fg: #FFFFFF;
+      --sage-fg: #FFFFFF;
+      --amber-fg: #FFFFFF;
+      --danger-fg: #FFFFFF;
+
+      --radius: 22px;
+      --radius-sm: 14px;
+      --radius-pill: 999px;
+      --shadow-drawer: -16px 0 48px rgba(10, 32, 24, 0.18);
+      --shadow-float: 0 14px 36px rgba(10, 42, 30, 0.12);
+      --glass-shadow: 0 12px 34px rgba(12, 46, 34, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --meadow-url: url('meadow-bg.jpg');
+      --sheep-url: url('sheep-hero.jpg');
+    }
+
+    [data-theme="dark"] {
+      --bg: #081512;
+      --surface: rgba(11, 27, 23, 0.78);
+      --surface-solid: #0E221D;
+      --surface-alt: rgba(17, 39, 33, 0.82);
+      --text: #F0FAF5;
+      --text-muted: #9BC0B1;
+      --border: rgba(167, 243, 208, 0.16);
+      --border-strong: rgba(167, 243, 208, 0.30);
+      --accent: #34D399;
+      --accent-soft: rgba(52, 211, 153, 0.16);
+      --sage: #34D399;
+      --sage-soft: rgba(52, 211, 153, 0.16);
+      --amber: #F5B759;
+      --amber-soft: rgba(245, 183, 89, 0.16);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --slate: #38BDF8;
+      --slate-soft: rgba(56, 189, 248, 0.16);
+      --gold: #F0C975;
+      --accent-fg: #052017;
+      --sage-fg: #052017;
+      --amber-fg: #1F1404;
+      --danger-fg: #1F0707;
+      --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Full-bleed sunlit Greenland meadow canvas behind the entire app */
+    body {
+      background:
+        linear-gradient(180deg, rgba(226, 244, 252, 0.52) 0%, rgba(235, 248, 241, 0.62) 48%, rgba(226, 242, 231, 0.72) 100%),
+        var(--meadow-url),
+        linear-gradient(180deg, #7CC4F2 0%, #BCE3FA 38%, #83B86A 68%, #4F8442 100%);
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+    }
+    [data-theme="dark"] body {
+      background:
+        linear-gradient(180deg, rgba(6, 18, 16, 0.80) 0%, rgba(8, 24, 20, 0.84) 55%, rgba(6, 18, 14, 0.90) 100%),
+        var(--meadow-url),
+        linear-gradient(180deg, #071926 0%, #0D2921 60%, #081A14 100%);
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+    }
+
+    /* Sleek Floating Liquid-Glass Topbar Capsule */
+    .topbar-wrap {
+      padding: 14px 20px 6px;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      border-bottom: none !important;
+    }
+    .topbar {
+      max-width: 1320px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 999px;
+      padding: 8px 14px;
+      box-shadow: 0 10px 30px rgba(12, 46, 34, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    [data-theme="dark"] .topbar {
+      background: rgba(10, 26, 22, 0.76);
+      border-color: rgba(167, 243, 208, 0.18);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+    .brand-crest {
+      background: linear-gradient(135deg, #0F7655, #10B981);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 118, 85, 0.28);
+    }
+    .top-nav {
+      background: rgba(15, 76, 58, 0.06);
+      border: 1px solid rgba(15, 76, 58, 0.10);
+      border-radius: 999px;
+      padding: 5px 8px;
+      gap: 14px;
+    }
+    .top-nav-btn {
+      padding: 8px 18px;
+      letter-spacing: 0.01em;
+    }
+    [data-theme="dark"] .top-nav {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.10);
+    }
+    .top-nav-btn.active, .nav-tab.active {
+      background: var(--accent) !important;
+      color: var(--accent-fg) !important;
+      box-shadow: 0 4px 14px rgba(15, 118, 85, 0.25);
+    }
+
+    /* Generous Airy Spacing Everywhere (Zero Overcrowding) */
+    .main-canvas {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 24px 116px;
+    }
+    .stack { gap: 24px; }
+    .grid-2 { gap: 24px; }
+
+    /* Frosted Liquid-Glass Surfaces */
+    .surface, .hero-panel, .kpi-card {
+      background: var(--surface) !important;
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--border) !important;
+      border-radius: var(--radius) !important;
+      box-shadow: var(--glass-shadow) !important;
+    }
+    .surface { padding: 26px; }
+    .hero-panel { padding: 28px; }
+    .surface-title { font-size: 1.08rem; letter-spacing: -0.015em; }
+    .surface-sub { font-size: 0.84rem; margin-top: 3px; }
+    .workspace-head {
+      background: var(--surface);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--glass-shadow);
+    }
+
+    /* Inputs, Buttons & Pills in Liquid-Glass */
+    .input, .select, .textarea {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    [data-theme="dark"] .input, [data-theme="dark"] .select, [data-theme="dark"] .textarea {
+      background: rgba(8, 22, 18, 0.78);
+    }
+    .btn {
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-weight: 600;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0F7655 0%, #0D9488 100%);
+      border-color: transparent;
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(15, 118, 85, 0.28);
+    }
+    [data-theme="dark"] .btn-primary {
+      background: linear-gradient(135deg, #34D399 0%, #2DD4BF 100%);
+      color: #042017;
+    }
+    .btn-sage {
+      background: #0F7655;
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+    .prompt-chip {
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(15, 118, 85, 0.22);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .prompt-chip:hover {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: transparent;
+    }
+    [data-theme="dark"] .prompt-chip {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(167, 243, 208, 0.22);
+    }
+
+    /* ==========================================================================
+       GREENLAND HERO STAGE (DECLUTTERED, MINIMAL, AI-FIRST)
+       ========================================================================== */
+    .greenland-hero {
+      position: relative;
+      border-radius: 28px;
+      padding: 28px 32px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(242, 252, 247, 0.72) 55%, rgba(229, 245, 252, 0.74) 100%);
+      backdrop-filter: blur(26px) saturate(175%);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 18px 46px rgba(10, 48, 36, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      overflow: hidden;
+    }
+    [data-theme="dark"] .greenland-hero {
+      background:
+        linear-gradient(135deg, rgba(11, 29, 24, 0.84) 0%, rgba(12, 34, 29, 0.78) 60%, rgba(10, 29, 36, 0.82) 100%);
+      border-color: rgba(167, 243, 208, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .gl-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .gl-hero-identity {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+    .sheep-avatar-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      flex-shrink: 0;
+      background-image: var(--sheep-url), linear-gradient(135deg, #38BDF8, #10B981);
+      background-size: cover;
+      background-position: 28% 35%;
+      border: 2.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 22px rgba(15, 76, 58, 0.22);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .sheep-avatar-badge:hover { transform: scale(1.06) rotate(-2deg); }
+    .gl-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .gl-title {
+      font-family: var(--font-sans);
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text);
+      margin: 0;
+    }
+    .gl-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .gl-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin: 6px 0 0;
+      max-width: 560px;
+      line-height: 1.5;
+    }
+    .gl-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .gl-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .gl-kpi-tile {
+      background: rgba(255, 255, 255, 0.70);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 18px rgba(15, 76, 58, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    [data-theme="dark"] .gl-kpi-tile {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(167, 243, 208, 0.14);
+    }
+    .gl-kpi-lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .gl-kpi-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: var(--text);
+    }
+    .gl-kpi-sub {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    /* Clean Light/Dark AI Story Deck Glass Panel */
+    .ai-story-card {
+      background: linear-gradient(155deg, rgba(12, 46, 36, 0.90) 0%, rgba(16, 62, 52, 0.88) 55%, rgba(11, 56, 74, 0.88) 100%) !important;
+      color: #F2FBF7;
+      border: 1px solid rgba(167, 243, 208, 0.28) !important;
+      box-shadow: 0 18px 42px rgba(8, 38, 29, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .ai-story-card .story-headline { color: #FFFFFF; font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.025em; font-size: 1.45rem; }
+    .ai-story-card .story-body { color: rgba(240, 253, 244, 0.88); font-size: 0.92rem; line-height: 1.62; }
+    .ai-story-card .story-hero-stat { color: #6EE7B7; }
+    .ai-story-card .story-highlight {
+      background: rgba(110, 231, 183, 0.14);
+      border: 1px solid rgba(110, 231, 183, 0.30);
+      color: #D1FAE5;
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+    .ai-story-card .story-move {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: #F0FDF4;
+    }
+    .ai-story-card .story-bar { background: rgba(255, 255, 255, 0.20); height: 5px; border-radius: 999px; }
+    .ai-story-card .story-bar.active { background: #6EE7B7; }
+
+    .btn-mint-pill {
+      background: linear-gradient(135deg, #6EE7B7 0%, #34D399 100%);
+      color: #052E1E;
+      border: none;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(52, 211, 153, 0.35);
+    }
+    .btn-mint-pill:hover:not(:disabled) { filter: brightness(1.05); }
+
+    /* Today Dual-Logger Side-by-Side (Decluttered) */
+    .today-log-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .today-log-pane {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       CINEMATIC INTERACTIVE SHEEP VIDEO-STYLE INTRO OVERLAY
+       ========================================================================== */
+    html.intro-active,
+    body.intro-active {
+      overflow: hidden !important;
+      height: 100% !important;
+      background-color: #143628 !important;
+    }
+    .sheep-intro-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      min-height: 100vh;
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      background: #143628;
+      color: #FFFFFF;
+      opacity: 0;
+      transition: opacity 0.42s ease;
+    }
+    .sheep-intro-overlay.open {
+      display: flex;
+      opacity: 1;
+    }
+    .sheep-intro-overlay.closing {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .sheep-intro-bg {
+      position: absolute;
+      inset: -3px;
+      width: calc(100% + 6px);
+      height: calc(100% + 6px);
+      z-index: 0;
+      background-image:
+        linear-gradient(180deg, rgba(10, 38, 66, 0.26) 0%, rgba(10, 38, 66, 0.04) 36%, rgba(10, 28, 22, 0.0) 68%, rgba(8, 24, 18, 0.22) 100%),
+        var(--sheep-url),
+        linear-gradient(180deg, #2573B8 0%, #6BB8EC 50%, #5B9443 76%, #2F5B24 100%);
+      background-size: cover;
+      background-position: 30% center;
+      background-repeat: no-repeat;
+      transform: none;
+      filter: none;
+    }
+    .sheep-intro-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1320px;
+      width: 100%;
+      height: 100%;
+      margin: 0 auto;
+      padding: clamp(28px, 5vh, 52px) clamp(20px, 4vw, 44px) clamp(28px, 5vh, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .intro-hero-top {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding-top: clamp(4px, 2vh, 18px);
+    }
+    .intro-brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(3.6rem, 8.6vw, 6.8rem);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      line-height: 0.94;
+      color: #FFFFFF;
+      text-shadow: 0 10px 34px rgba(7, 29, 48, 0.34), 0 2px 8px rgba(7, 29, 48, 0.22);
+      margin: 0;
+    }
+    .intro-enter-btn {
+      padding: 12px 28px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 12px 30px rgba(8, 42, 30, 0.26);
+    }
+    .intro-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-left: clamp(0px, 25vw, 355px);
+    }
+    .sheep-speech-bubble {
+      position: relative;
+      max-width: 420px;
+      background: rgba(12, 30, 24, 0.56);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: 24px;
+      padding: 22px 24px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+      animation: bubblePop 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+    }
+    .sheep-speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -10px;
+      top: 34px;
+      width: 18px;
+      height: 18px;
+      background: rgba(12, 30, 24, 0.56);
+      border-left: 1px solid rgba(255, 255, 255, 0.36);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.36);
+      transform: rotate(45deg);
+    }
+    @keyframes bubblePop {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .sheep-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.38rem, 2.2vw, 1.66rem);
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.32;
+      color: #FFFFFF;
+      margin: 0 0 10px;
+    }
+    .sheep-quote span {
+      color: #6EE7B7;
+      font-style: normal;
+      font-weight: 700;
+    }
+    .sheep-sig {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: rgba(212, 248, 232, 0.90);
+    }
+    .intro-chapters-card {
+      background: rgba(12, 30, 24, 0.52);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      border-radius: 22px;
+      padding: 18px 20px;
+      min-width: 255px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.24);
+    }
+    .intro-chapters-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #A7F3D0;
+      margin-bottom: 10px;
+    }
+    .intro-chapter-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+    .intro-chapter-btn:hover, .intro-chapter-btn.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-weight: 700;
+      transform: translateX(2px);
+    }
+    .intro-chapter-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+    .intro-chapter-btn.active .intro-chapter-dot,
+    .intro-chapter-btn:hover .intro-chapter-dot {
+      background: #6EE7B7;
+      box-shadow: 0 0 10px #6EE7B7;
+    }
+
+    /* NETLIFY AI GATEWAY LIVE TELEMETRY & 3-MODEL ARENA */
+    .gw-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(15, 118, 85, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(15, 118, 85, 0.28);
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .gw-live-pill:hover {
+      background: rgba(15, 118, 85, 0.20);
+      transform: translateY(-1px);
+    }
+    .gw-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+      animation: gwPulse 2s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes gwPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70%  { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .gw-inspector-panel {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .gw-endpoints-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .gw-endpoint-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.74rem;
+    }
+    .gw-endpoint-chip code {
+      display: block;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.74rem;
+      margin-bottom: 2px;
+    }
+    .gw-trace-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .gw-trace-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .arena-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .arena-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .arena-card.fastest {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(15, 118, 85, 0.22);
+    }
+    .arena-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .arena-provider-name {
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+    .arena-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .arena-body {
+      font-size: 0.81rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    /* Mobile Responsiveness for Greenland Liquid-Glass & Sheep Intro */
+    @media (max-width: 960px) {
+      .gl-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .today-log-grid { grid-template-columns: 1fr; }
+      .intro-bottom-row { padding-left: 0; }
+      .arena-grid, .gw-endpoints-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topbar-wrap { padding: 8px 10px 4px; }
+      .topbar { border-radius: 22px; padding: 8px 10px; }
+      .main-canvas { padding: 12px 12px 110px; }
+      .surface, .hero-panel, .greenland-hero { padding: 18px; border-radius: 20px !important; }
+      .sheep-intro-overlay { overflow-y: auto; }
+      .sheep-intro-inner { padding: 26px 16px 26px; gap: 18px; }
+      .sheep-speech-bubble::before { display: none; }
+      .sheep-speech-bubble, .intro-chapters-card { width: 100%; max-width: none; }
+    }
+
   </style>
 </head>
 <body>
+
+  
+  <!-- Clean Editorial Sheep Intro Overlay -->
+  <div id="sheepIntroStage" class="sheep-intro-overlay" role="dialog" aria-modal="true" aria-label="Renevoir Intro">
+    <div class="sheep-intro-bg" id="sheepIntroBg" aria-hidden="true"></div>
+    <div class="sheep-intro-inner">
+      <!-- Grand Editorial Brand Title in Open Sky -->
+      <div class="intro-hero-top">
+        <h1 class="intro-brand-title">Renevoir</h1>
+        <button class="btn btn-mint-pill intro-enter-btn" onclick="closeSheepIntro('unwrapped')">Enter Renevoir →</button>
+      </div>
+
+      <!-- Bottom Row: Sheep's Funny Thought Bubble + Interactive Chapters -->
+      <div class="intro-bottom-row">
+        <div class="sheep-speech-bubble">
+          <p class="sheep-quote">“I don’t worry about my finances — because I use <span>Renevoir</span>.”</p>
+          <div class="sheep-sig">— The G.O.A.T. of Finance (zero stress, all grass)</div>
+        </div>
+
+        <div class="intro-chapters-card">
+          <div class="intro-chapters-title">Interactive Chapters</div>
+          <button class="intro-chapter-btn active" onclick="closeSheepIntro('unwrapped', 'tourUnwrapBtn')"><span class="intro-chapter-dot"></span>01 · 2026 AI Unwrapped</button>
+          <button class="intro-chapter-btn" onclick="closeSheepIntro('unwrapped', 'tourAdvisorCard')"><span class="intro-chapter-dot"></span>02 · Multi-Model AI Arena</button>
+          <button class="intro-chapter-btn" onclick="closeSheepIntro('today')"><span class="intro-chapter-dot"></span>03 · Daily Vault &amp; AI Parser</button>
+          <button class="intro-chapter-btn" onclick="closeSheepIntro('decide')"><span class="intro-chapter-dot"></span>04 · Smart Purchase Decide</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Top Floating Command Bar -->
   <header class="topbar-wrap">
@@ -973,6 +1757,9 @@
       <nav class="top-nav" id="desktopTopNav" aria-label="Primary Workspaces"></nav>
 
       <div class="util-cluster">
+        <button class="icon-btn" onclick="openSheepIntro(true)" title="Replay Sheep Intro" aria-label="Replay Sheep Intro" style="font-size:0.75rem;font-weight:600;width:auto;padding:0 11px;border-radius:var(--radius-pill);gap:4px;display:inline-flex;">
+          <span>🐑</span><span>Intro</span>
+        </button>
         <button class="icon-btn tour-trigger-btn" onclick="startGuidedTour()" title="Start 30-Second Guided Tour" aria-label="Start 30-Second Guided Tour" style="font-size:0.75rem;font-weight:600;width:auto;padding:0 12px;border-radius:var(--radius-pill);gap:5px;display:inline-flex;">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
           <span>30s Tour</span>
@@ -2454,7 +3241,7 @@
       document.body.classList.toggle('privacy-blur', privacyBlur);
 
       const meta = document.getElementById('metaThemeColor');
-      if (meta) meta.setAttribute('content', dark ? '#100E10' : '#F6F4EF');
+      if (meta) meta.setAttribute('content', dark ? '#081512' : '#EBF5F0');
 
       const tbT = document.getElementById('topThemeBtn');
       const tbB = document.getElementById('topBlurBtn');
@@ -2621,6 +3408,79 @@
       }
     };
 
+
+    let aiGatewayLog = [];
+    let gwInspectorOpen = false;
+    let arenaState = { active: false, loading: false, question: '', results: {} };
+
+    function recordGatewayCall(endpoint, feature, provider, meta, ok = true) {
+      const now = new Date();
+      const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      aiGatewayLog.unshift({
+        time,
+        endpoint,
+        feature,
+        provider: (meta && meta.providerLabel) || provider || aiProvider,
+        model: (meta && meta.model) || 'netlify-ai-gateway',
+        latencyMs: (meta && meta.latencyMs) || 0,
+        ok
+      });
+      if (aiGatewayLog.length > 12) aiGatewayLog.length = 12;
+    }
+
+    window.toggleGwInspector = () => {
+      gwInspectorOpen = !gwInspectorOpen;
+      render();
+    };
+
+    window.runMultiModelArena = async (presetQ = null) => {
+      const inp = document.getElementById('advisorQuestionInput');
+      const year = parseMonthKey(state.settings.selectedMonth).year;
+      const q = (presetQ || inp?.value || advisorState.question || `Roast my ${year} spending and give me 2 concrete money moves with exact dollar numbers.`).trim();
+      advisorState.question = q;
+      const providers = [
+        { id: 'gemini', label: 'Google Gemini' },
+        { id: 'claude', label: 'Anthropic Claude' },
+        { id: 'openai', label: 'OpenAI GPT' }
+      ];
+      arenaState = {
+        active: true,
+        loading: true,
+        question: q,
+        results: {
+          gemini: { label: 'Google Gemini', loading: true, answer: '', meta: null, error: '' },
+          claude: { label: 'Anthropic Claude', loading: true, answer: '', meta: null, error: '' },
+          openai: { label: 'OpenAI GPT', loading: true, answer: '', meta: null, error: '' }
+        }
+      };
+      render();
+
+      const summary = buildAnnualSummary(year);
+      await Promise.allSettled(providers.map(async (p) => {
+        const started = performance.now();
+        try {
+          const res = await fetch('/api/ai-advisor', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ provider: p.id, mode: 'chat', question: q, context: summary })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          const meta = data.meta || { model: p.id, latencyMs: Math.round(performance.now() - started), providerLabel: p.label };
+          arenaState.results[p.id] = { label: p.label, loading: false, answer: data.answer, meta, error: '' };
+          recordGatewayCall('/api/ai-advisor', '3-Model Arena', p.label, meta, true);
+        } catch (err) {
+          arenaState.results[p.id] = { label: p.label, loading: false, answer: '', meta: null, error: `Requires live Netlify AI Gateway (${err.message})` };
+        }
+        render();
+      }));
+
+      arenaState.loading = false;
+      render();
+      const liveCount = Object.values(arenaState.results).filter(r => r.answer).length;
+      if (liveCount > 0) showToast(`⚡ ${liveCount}/3 models answered live via Netlify AI Gateway!`);
+    };
+
     window.runPlanAiAudit = async () => {
       planAiState = { loading: true, answer: '', meta: null, error: '' };
       render();
@@ -2640,6 +3500,7 @@
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
         planAiState = { loading: false, answer: data.answer, meta: data.meta, error: '' };
+        recordGatewayCall('/api/ai-advisor', 'Plan Budget Audit', aiProvider, data.meta, true);
         render();
       } catch (err) {
         planAiState = { loading: false, answer: '', meta: null, error: `AI Plan Audit requires live Netlify AI Gateway (${err.message}).` };
@@ -2666,6 +3527,7 @@
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
         debtAiState = { loading: false, answer: data.answer, meta: data.meta, error: '' };
+        recordGatewayCall('/api/ai-advisor', 'Debt Payoff Coach', aiProvider, data.meta, true);
         render();
       } catch (err) {
         debtAiState = { loading: false, answer: '', meta: null, error: `AI Debt Strategy requires live Netlify AI Gateway (${err.message}).` };
@@ -2714,6 +3576,7 @@
           throw new Error(data.error || `HTTP ${res.status}`);
         }
         unwrapState = { loading: false, error: '', dossier: data.dossier, meta: data.meta, slide: 0 };
+        recordGatewayCall('/api/unwrap-year', '2026 5-Chapter Unwrap', aiProvider, data.meta, true);
         try { sessionStorage.setItem(cacheKey, JSON.stringify({ dossier: data.dossier, meta: data.meta })); } catch (e) {}
         render();
         if (autoScroll) setTimeout(() => { document.querySelector('.story-deck')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
@@ -2815,6 +3678,8 @@
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
         advisorState = { loading: false, question: q, answer: data.answer, meta: data.meta, error: '' };
+        arenaState.active = false;
+        recordGatewayCall('/api/ai-advisor', 'AI Financial Advisor', aiProvider, data.meta, true);
         render();
       } catch (err) {
         advisorState = { loading: false, question: q, answer: '', meta: null, error: `AI Advisor requires live Netlify AI Gateway (${err.message}).` };
@@ -2851,6 +3716,7 @@
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok || !data.advice) throw new Error(data.error || `HTTP ${res.status}`);
         decideAiState = { loading: false, advice: data.advice, meta: data.meta, error: '' };
+        recordGatewayCall('/api/ai-advisor', 'Decide 2nd Opinion', aiProvider, data.meta, true);
         updateSimulatorDOM();
       } catch (err) {
         decideAiState = { loading: false, advice: null, meta: null, error: `AI Second Opinion activates live on Netlify (${err.message}).` };
@@ -2903,209 +3769,158 @@
       c.width = W; c.height = H;
       const ctx = c.getContext('2d');
 
-      // 1. Rich layered luxury backdrop (Obsidian -> Bordeaux -> Botanical Emerald horizon glow)
-      const bg = ctx.createLinearGradient(0, 0, W, H);
-      bg.addColorStop(0, '#0E0B10');
-      bg.addColorStop(0.45, '#2A101B');
-      bg.addColorStop(0.78, '#17271F');
-      bg.addColorStop(1, '#0C1612');
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, W, H);
-
-      // Luminous top-right Bordeaux aurora + bottom-left emerald aura
-      const glow1 = ctx.createRadialGradient(W * 0.85, H * 0.14, 20, W * 0.85, H * 0.14, 560);
-      glow1.addColorStop(0, 'rgba(168, 52, 86, 0.42)');
-      glow1.addColorStop(1, 'rgba(168, 52, 86, 0)');
-      ctx.fillStyle = glow1; ctx.fillRect(0, 0, W, H);
-
-      const glow2 = ctx.createRadialGradient(W * 0.18, H * 0.82, 20, W * 0.18, H * 0.82, 540);
-      glow2.addColorStop(0, 'rgba(94, 180, 130, 0.25)');
-      glow2.addColorStop(1, 'rgba(94, 180, 130, 0)');
-      ctx.fillStyle = glow2; ctx.fillRect(0, 0, W, H);
-
-      // Subtle rolling botanical hills silhouette along bottom edge
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(0, H);
-      ctx.lineTo(0, H - 300);
-      ctx.bezierCurveTo(W * 0.28, H - 430, W * 0.56, H - 220, W, H - 350);
-      ctx.lineTo(W, H);
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(46, 89, 63, 0.22)';
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.moveTo(0, H);
-      ctx.lineTo(0, H - 200);
-      ctx.bezierCurveTo(W * 0.35, H - 140, W * 0.65, H - 310, W, H - 210);
-      ctx.lineTo(W, H);
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(200, 162, 98, 0.08)';
-      ctx.fill();
-      ctx.restore();
-
-      // Subtle concentric vault arch lines behind header
-      ctx.strokeStyle = 'rgba(224, 188, 122, 0.10)';
-      ctx.lineWidth = 1.5;
-      for (const rad of [210, 290, 370]) {
+      const drawRoundedRect = (x, y, w, h, r) => {
         ctx.beginPath();
-        ctx.arc(W / 2, 340, rad, Math.PI * 1.05, Math.PI * 1.95);
-        ctx.stroke();
-      }
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      };
 
-      // 2. Double Editorial Champagne-Gold Hairline Frame
-      ctx.strokeStyle = 'rgba(224, 188, 122, 0.52)';
-      ctx.lineWidth = 2.5;
-      drawRoundedRect(ctx, 48, 48, W - 96, H - 96, 38);
-      ctx.stroke();
+      const renderPoster = (bgImg) => {
+        // 1. Background: Full-bleed G.O.A.T. of Finance Greenland artwork OR procedural sunlit alpine hills
+        if (bgImg) {
+          const scale = Math.max(W / bgImg.width, H / bgImg.height);
+          const sw = bgImg.width * scale, sh = bgImg.height * scale;
+          ctx.drawImage(bgImg, (W - sw) / 2, (H - sh) / 2, sw, sh);
+          // Subtle top sky clarity & bottom readability vignette
+          const topShade = ctx.createLinearGradient(0, 0, 0, 620);
+          topShade.addColorStop(0, 'rgba(14, 52, 84, 0.22)');
+          topShade.addColorStop(1, 'rgba(14, 52, 84, 0)');
+          ctx.fillStyle = topShade;
+          ctx.fillRect(0, 0, W, 620);
 
-      ctx.strokeStyle = 'rgba(224, 188, 122, 0.16)';
-      ctx.lineWidth = 1;
-      drawRoundedRect(ctx, 64, 64, W - 128, H - 128, 28);
-      ctx.stroke();
-
-      // 3. Brand Monogram Crest + Header Pill
-      ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(224, 188, 122, 0.14)';
-      drawRoundedRect(ctx, W / 2 - 220, 128, 440, 48, 24);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(224, 188, 122, 0.45)';
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-      ctx.fillStyle = '#E8C98F';
-      ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(`✦  RENEVOIR  •  ${year} EDITION  ✦`, W / 2, 160);
-
-      // 4. Auto-Fitting Archetype Title (Guaranteed never to touch frame!)
-      const titleText = d.archetype?.title || 'The Quiet Compounder';
-      let titleSize = 78;
-      ctx.font = `600 ${titleSize}px "Cormorant Garamond", Georgia, serif`;
-      while (ctx.measureText(titleText).width > W - 210 && titleSize > 42) {
-        titleSize -= 3;
-        ctx.font = `600 ${titleSize}px "Cormorant Garamond", Georgia, serif`;
-      }
-      ctx.fillStyle = '#FAF8F5';
-      ctx.fillText(titleText, W / 2, 290);
-
-      // Archetype Badge
-      const badgeText = (d.archetype?.badge || `${year} Wrapped`).toUpperCase();
-      ctx.fillStyle = 'rgba(246, 244, 239, 0.72)';
-      ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(badgeText, W / 2, 348);
-
-      // Divider ornament
-      ctx.strokeStyle = 'rgba(224, 188, 122, 0.35)';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(W / 2 - 120, 392); ctx.lineTo(W / 2 + 120, 392);
-      ctx.stroke();
-
-      // 5. Frosted Glass 2x2 Stat Tiles with Top Specular Edge & Accent Pill
-      const cards = [
-        { x: 108, y: 448, val: `${s.savingsRate}%`, lbl: 'Savings Rate', col: '#69CE93' },
-        { x: 560, y: 448, val: `${s.monthsTracked}/12`, lbl: 'Months Tracked', col: '#E8C98F' },
-        { x: 108, y: 742, val: String(s.resistedCount), lbl: 'Impulses Skipped', col: '#FAF8F5' },
-        { x: 560, y: 742, val: `${s.resistedHours}h`, lbl: 'Life-Hours Saved', col: '#E493AB' }
-      ];
-      cards.forEach(b => {
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.065)';
-        drawRoundedRect(ctx, b.x, b.y, 412, 252, 26);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        // Top color accent bar
-        ctx.fillStyle = b.col;
-        drawRoundedRect(ctx, b.x + 156, b.y + 24, 100, 6, 3);
-        ctx.fill();
-
-        let fSize = 68;
-        ctx.font = `700 ${fSize}px "Plus Jakarta Sans", sans-serif`;
-        while (ctx.measureText(b.val).width > 350 && fSize > 34) {
-          fSize -= 3;
-          ctx.font = `700 ${fSize}px "Plus Jakarta Sans", sans-serif`;
-        }
-        ctx.fillStyle = b.col;
-        ctx.fillText(b.val, b.x + 206, b.y + 140);
-
-        ctx.fillStyle = 'rgba(246, 244, 239, 0.78)';
-        ctx.font = '500 26px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(b.lbl, b.x + 206, b.y + 200);
-      });
-
-      // 6. Live Mini 12-Month Rhythm Chart Panel (Privacy-Safe Normalized Bars — No Exact Balances!)
-      const chartX = 108, chartY = 1046, chartW = 864, chartH = 264;
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-      drawRoundedRect(ctx, chartX, chartY, chartW, chartH, 24);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-
-      ctx.fillStyle = 'rgba(224, 188, 122, 0.85)';
-      ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(`${year} CASHFLOW RHYTHM  (INCOME VS. SPEND — PRIVACY-SAFE)`, W / 2, chartY + 42);
-
-      const mVals = [];
-      let mMax = 100;
-      for (let m = 0; m < 12; m++) {
-        const mk = `${year}-${pad2(m + 1)}`;
-        const cTxs = getCycleTxs(mk);
-        const inc = cTxs.filter(t => t.type === 'income' && !t.isRefund && !t.excludeStats).reduce((a, t) => a + t.amount, 0);
-        const ref = cTxs.filter(t => t.type === 'income' && t.isRefund && !t.excludeStats).reduce((a, t) => a + t.amount, 0);
-        const exp = Math.max(0, cTxs.filter(t => t.type === 'expense' && !t.excludeStats).reduce((a, t) => a + t.amount, 0) - ref);
-        mMax = Math.max(mMax, inc, exp);
-        mVals.push({ lbl: SHORT_MONTHS[m][0], inc, exp });
-      }
-      const barBaseY = chartY + chartH - 50;
-      const barMaxH = 142;
-      const slotW = (chartW - 72) / 12;
-      mVals.forEach((mv, i) => {
-        const bx = chartX + 36 + i * slotW + 8;
-        const incH = Math.max(4, (mv.inc / mMax) * barMaxH);
-        const expH = Math.max(4, (mv.exp / mMax) * barMaxH);
-        ctx.fillStyle = '#69CE93';
-        drawRoundedRect(ctx, bx, barBaseY - incH, 19, incH, 5); ctx.fill();
-        ctx.fillStyle = '#E8C98F';
-        drawRoundedRect(ctx, bx + 23, barBaseY - expH, 19, expH, 5); ctx.fill();
-        ctx.fillStyle = 'rgba(246, 244, 239, 0.62)';
-        ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(mv.lbl, bx + 21, barBaseY + 28);
-      });
-
-      // 7. Editorial Pull-Quote (Wrapped cleanly inside safe bounds)
-      const quote = `"${d.shareQuote || `Closed ${year} with a ${s.savingsRate}% savings rate and ${s.resistedCount} resisted impulses.`}"`;
-      ctx.fillStyle = '#FAF8F5';
-      ctx.font = 'italic 44px "Cormorant Garamond", Georgia, serif';
-      const words = quote.split(' ');
-      let line = '', yPos = 1438;
-      for (const w of words) {
-        const test = line ? `${line} ${w}` : w;
-        if (ctx.measureText(test).width > W - 240) {
-          ctx.fillText(line, W / 2, yPos);
-          line = w;
-          yPos += 58;
+          const botShade = ctx.createLinearGradient(0, H - 620, 0, H);
+          botShade.addColorStop(0, 'rgba(10, 28, 18, 0)');
+          botShade.addColorStop(1, 'rgba(8, 22, 15, 0.62)');
+          ctx.fillStyle = botShade;
+          ctx.fillRect(0, H - 620, W, 620);
         } else {
-          line = test;
+          const sky = ctx.createLinearGradient(0, 0, 0, H);
+          sky.addColorStop(0, '#2E86C1');
+          sky.addColorStop(0.45, '#85C1E9');
+          sky.addColorStop(0.65, '#6AB04C');
+          sky.addColorStop(1, '#2D5A27');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, W, H);
         }
-      }
-      if (line) ctx.fillText(line, W / 2, yPos);
 
-      // 8. Clean Inside-Frame Footer Seal (Never touches border)
-      ctx.fillStyle = 'rgba(224, 188, 122, 0.85)';
-      ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('ZERO EXACT BALANCES EXPOSED  •  RENEVOIR', W / 2, H - 150);
-      ctx.fillStyle = 'rgba(246, 244, 239, 0.56)';
-      ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('Powered by Netlify AI Gateway  •  renevoir.netlify.app', W / 2, H - 112);
+        // 2. Top Frosted Liquid-Glass Brand Pill
+        drawRoundedRect(W / 2 - 260, 86, 520, 114, 28);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
 
-      const a = document.createElement('a');
-      a.href = c.toDataURL('image/png');
-      a.download = `Renevoir-${year}-Unwrapped-Poster.png`;
-      a.click();
-      showToast(`✨ High-Res ${year} Wrapped Poster downloaded!`);
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#0F241D';
+        ctx.font = '800 44px "Plus Jakarta Sans", -apple-system, sans-serif';
+        ctx.fillText('RENEVOIR', W / 2, 142);
+        ctx.fillStyle = '#335347';
+        ctx.font = '700 22px "Plus Jakarta Sans", -apple-system, sans-serif';
+        ctx.fillText(`${year} UNWRAPPED · ANNUAL RECONCILE`, W / 2, 178);
+
+        // 3. Editorial Hero Headline in Open Blue Sky
+        ctx.fillStyle = '#0A1C16';
+        ctx.font = '900 104px Georgia, "Times New Roman", serif';
+        ctx.fillText('THE G.O.A.T.', W / 2, 344);
+        ctx.fillText('OF FINANCE', W / 2, 448);
+
+        const archetypeTitle = (d && d.archetype && d.archetype.title) ? d.archetype.title : 'Sheepoholic Era';
+        ctx.fillStyle = '#123328';
+        ctx.font = '700 32px "Plus Jakarta Sans", -apple-system, sans-serif';
+        ctx.fillText(`Greatest of All Time · ${archetypeTitle}`, W / 2, 506);
+
+        // 4. Frosted Liquid-Glass Speech Bubble
+        drawRoundedRect(548, 595, 456, 174, 28);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.76)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#0D221B';
+        ctx.font = '700 30px "Plus Jakarta Sans", -apple-system, sans-serif';
+        ctx.fillText('“I don’t worry about', 580, 650);
+        ctx.fillText('my finances because', 580, 690);
+        ctx.fillStyle = '#0F7655';
+        ctx.fillText('I use Renevoir.”', 580, 730);
+
+        // 5. Four Dynamic Frosted Liquid-Glass Stat Cards (Real Live User Data!)
+        const drawGlassStat = (x, y, w, h, val, label, sub, valColor = '#FFFFFF') => {
+          drawRoundedRect(x, y, w, h, 26);
+          ctx.fillStyle = 'rgba(16, 38, 28, 0.64)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = valColor;
+          ctx.font = '800 50px "Plus Jakarta Sans", -apple-system, sans-serif';
+          ctx.fillText(val, x + 28, y + 66);
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 24px "Plus Jakarta Sans", -apple-system, sans-serif';
+          ctx.fillText(label, x + 28, y + 104);
+
+          ctx.fillStyle = 'rgba(232, 248, 240, 0.84)';
+          ctx.font = '500 20px "Plus Jakarta Sans", -apple-system, sans-serif';
+          ctx.fillText(sub, x + 28, y + 134);
+        };
+
+        const nwStr = `${s.netWorthGrowth >= 0 ? '+' : '-'}${fmt(Math.abs(s.netWorthGrowth))}`;
+        drawGlassStat(62, 1230, 445, 162, nwStr, 'Net Worth Shift', '12-Month Ascent', '#6EE7B7');
+        drawGlassStat(572, 1140, 445, 162, `${s.savingsRate}%`, 'Savings Rate', `${fmt(s.netSaved)} Retained`, '#FDE68A');
+        drawGlassStat(92, 1435, 430, 162, fmt(s.resistedTotal), 'Impulses Deflected', `${s.resistedHours} Work Hours Saved`, '#FFFFFF');
+        drawGlassStat(562, 1435, 430, 162, fmt(s.totalDebtPaid), 'Debt Cleared', 'Autonomous Calm', '#93C5FD');
+
+        // 6. Clean Bottom Glass Footer Pill
+        drawRoundedRect(160, 1670, 760, 124, 30);
+        ctx.fillStyle = 'rgba(14, 34, 24, 0.66)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.36)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 38px "Plus Jakarta Sans", -apple-system, sans-serif';
+        ctx.fillText('RENEVOIR', W / 2, 1726);
+        ctx.fillStyle = 'rgba(232, 248, 240, 0.88)';
+        ctx.font = '500 24px "Plus Jakarta Sans", -apple-system, sans-serif';
+        ctx.fillText('Your money, quietly mastered. · renevoir.netlify.app', W / 2, 1768);
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.86)';
+        ctx.font = '600 22px "Plus Jakarta Sans", -apple-system, sans-serif';
+        ctx.fillText('⚡ Netlify AI Gateway · Local-First Privacy', W / 2, 1850);
+
+        const a = document.createElement('a');
+        a.download = `renevoir-goat-of-finance-${year}.png`;
+        a.href = c.toDataURL('image/png');
+        a.click();
+        showToast('Saved 9:16 G.O.A.T. of Finance Story Poster!');
+      };
+
+      // Try loading goat-poster (.png/.jpg/.webp) -> sheep-hero (.png/.jpg/.webp) -> procedural fallback
+      const candidates = (window.__RENEVOIR_GOAT_POSTER__ ? [window.__RENEVOIR_GOAT_POSTER__] : []).concat(['goat-poster.jpg', 'goat-poster.png', 'goat-poster.webp', 'sheep-hero.jpg', 'sheep-hero.png', 'sheep-hero.webp']);
+      let idx = 0;
+      const tryNext = () => {
+        if (idx >= candidates.length) { renderPoster(null); return; }
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => renderPoster(img);
+        img.onerror = () => { idx++; tryNext(); };
+        img.src = candidates[idx];
+      };
+      tryNext();
     };
+
+    
 
     /* ==========================================================================
        INTERACTIVE 30-SECOND GUIDED TOUR (FOR JUDGES & FIRST-TIME USERS)
@@ -3114,51 +3929,51 @@
       {
         view: 'unwrapped',
         selector: '#tourUnwrapBtn',
-        kicker: 'STEP 1 OF 7 · UNWRAPPED · NETLIFY AI GATEWAY',
-        title: 'Your 2026 Financial Year in Review',
-        body: 'Click "Unwrap 2026 with AI" (or switch between Gemini 3.8, Claude 5.5 & GPT-6.1) to turn 12 months of local cashflow into an interactive 5-chapter story deck — zero API keys needed.'
+        kicker: 'STEP 1 OF 7 • NETLIFY AI GATEWAY',
+        title: '1-Click 2026 Financial Year in Review',
+        body: 'Click "Unwrap 2026 with AI" to send 12 months of local cashflow to POST /api/unwrap-year via Netlify AI Gateway and generate an interactive 5-chapter story deck — zero API keys.'
       },
       {
         view: 'unwrapped',
         selector: '#tourAdvisorCard',
-        kicker: 'STEP 2 OF 7 · MULTI-MODEL AI & INTERACTIVE CHARTS',
-        title: 'Ask Renevoir AI + Tap Any Chart Bar',
-        body: 'Click any prompt chip ("Roast my leaks", "Fastest debt plan") for grounded answers using real APRs and balances, and tap any month bar on the 12-Month Cashflow chart to inspect exact figures.'
+        kicker: 'STEP 2 OF 7 • LIVE 3-MODEL AI ARENA',
+        title: 'Race Gemini, Claude & OpenAI GPT Side-by-Side',
+        body: 'Click "⚡ Compare All 3" to fire 3 parallel live calls through Netlify AI Gateway and compare real model responses & latencies side-by-side on your exact balances.'
       },
       {
         view: 'today',
         selector: '#tourQuickTapBox',
-        kicker: 'STEP 3 OF 7 · TODAY · DAILY COMMAND',
-        title: '3-Second Logging + AI Natural-Language Parse',
-        body: 'See your exact Daily Safe-to-Spend at the top, tap an icon + amount to log in 3 seconds, or click a demo chip below to let Netlify AI Gateway parse messy text or SMS notes automatically.'
+        kicker: 'STEP 3 OF 7 • TODAY & AI NOTE PARSER',
+        title: '3-Second Logging + POST /api/ai-parse',
+        body: 'Tap a friendly icon (🍕 Food, 🛒 Groceries, 💵 Got Money) to log instantly — or paste messy text for Netlify AI Gateway to parse automatically.'
       },
       {
         view: 'plan',
         selector: '#tourPlanHeader',
-        kicker: 'STEP 4 OF 7 · PLAN · BUDGETS & SUBSCRIPTIONS',
-        title: 'Envelopes, Subscription X-Ray & AI Plan Audit',
-        body: 'Edit monthly limits live with rollover, simulate canceling recurring subscriptions, track EMIs, and click "✨ AI Budget & Leak Audit" for concrete monthly savings moves.'
+        kicker: 'STEP 4 OF 7 • MONTHLY PLAN & AI AUDIT',
+        title: 'Category Budgets, Recurring Bills & AI Audit',
+        body: 'Track monthly envelope caps, upcoming subscriptions, and run a 1-click AI Plan Audit to spot silent category leaks before the month closes.'
       },
       {
         view: 'decide',
         selector: '#simVerdictBox',
-        kicker: 'STEP 5 OF 7 · DECIDE · PURCHASE SIMULATOR',
+        kicker: 'STEP 5 OF 7 • SMART DECISIONS',
         title: 'Test Any Purchase + AI Second Opinion',
-        body: 'Before buying, see the instant impact on your daily safe budget, work-hours cost, and goal delay — park it for 72 hours, skip & bank the win, or ask AI for an honest second opinion.'
+        body: 'Before buying, see the live impact on your daily safe budget, work-hours cost, goal delay — and click "Ask AI" for a candid second opinion.'
       },
       {
         view: 'wealth',
         selector: '#tourWealthHeader',
-        kicker: 'STEP 6 OF 7 · WEALTH · NET WORTH & DEBT',
-        title: 'Accounts, Interactive Trend, Debt Coach & Goals',
-        body: 'Tap any point on your Net Worth trend line, compare Avalanche vs. Snowball debt payoff with ✨ AI Debt Strategy Brief, track savings goals, and explore the full 12-month Yearly Review.'
+        kicker: 'STEP 6 OF 7 • WEALTH, GOALS & DEBT',
+        title: 'Net Worth Trajectory, Savings Goals & Payoff Coach',
+        body: 'Monitor assets, liabilities, high-yield savings goals, and simulate avalanche vs. snowball debt payoff timelines with grounded AI coaching.'
       },
       {
         view: 'ledger',
         selector: '#tourLedgerHeader',
-        kicker: 'STEP 7 OF 7 · LEDGER · FULL CONTROL',
-        title: 'Searchable Ledger, Bank CSV & No-Spend Calendar',
-        body: 'Filter and bulk-edit transactions, import your own bank CSV 100% offline, track No-Spend streaks on the Calendar, or download a privacy-safe 9:16 Wrapped Poster from Unwrapped.'
+        kicker: 'STEP 7 OF 7 • FULL LOCAL-FIRST LEDGER',
+        title: 'Searchable Ledger, CSV Export & Privacy-First Sync',
+        body: 'Filter every 2026 transaction, export clean CSV/JSON backups, or jump back to Unwrapped to download your 9:16 G.O.A.T. of Finance Story Poster.'
       }
     ];
 
@@ -3259,7 +4074,7 @@
           <div style="display:flex;gap:6px;">
             ${tourState.step > 0 ? `<button class="btn btn-sm" onclick="startGuidedTour(${tourState.step - 1})">← Back</button>` : ''}
             ${isLast
-              ? `<button class="btn btn-sm btn-primary" onclick="endGuidedTour();goView('unwrapped');triggerAiUnwrap(false,false);">Finish Tour ✨</button>`
+              ? `<button class="btn btn-sm btn-primary" onclick="endGuidedTour();goView('unwrapped');triggerAiUnwrap(false);">Finish &amp; Unwrap ✨</button>`
               : `<button class="btn btn-sm btn-primary" onclick="startGuidedTour(${tourState.step + 1})">Next →</button>`}
           </div>
         </div>
@@ -3305,6 +4120,7 @@
       });
     };
 
+    
     function renderHeroSparklineSVG(year) {
       const keys = Object.keys(state.netWorthHistory).filter(k => k.startsWith(String(year))).sort();
       if (keys.length < 2) return '';
@@ -3328,242 +4144,320 @@
 
       const providerPills = (autoSwitch = false, darkStyle = false) => `
         <div class="${darkStyle ? 'model-bar-dark' : 'model-bar'}" role="group" aria-label="Select AI Gateway Model">
-          <button class="model-pill ${aiProvider==='gemini'?'active':''}" onclick="setAiProvider('gemini', ${autoSwitch})">Gemini 3.8</button>
-          <button class="model-pill ${aiProvider==='claude'?'active':''}" onclick="setAiProvider('claude', ${autoSwitch})">Claude 5.5</button>
-          <button class="model-pill ${aiProvider==='openai'?'active':''}" onclick="setAiProvider('openai', ${autoSwitch})">GPT-6.1</button>
+          <button class="model-pill ${aiProvider==='gemini'?'active':''}" onclick="setAiProvider('gemini', ${autoSwitch})">Gemini</button>
+          <button class="model-pill ${aiProvider==='claude'?'active':''}" onclick="setAiProvider('claude', ${autoSwitch})">Claude</button>
+          <button class="model-pill ${aiProvider==='openai'?'active':''}" onclick="setAiProvider('openai', ${autoSwitch})">OpenAI GPT</button>
         </div>`;
 
       return `
         <div class="stack">
-          <!-- LUXURY OBSIDIAN-BORDEAUX EDITORIAL HERO BENTO (100% ABOVE THE FOLD) -->
-          <section class="horizon-stage" aria-label="${year} Financial Year in Review">
-            <div class="horizon-inner">
-              <!-- Compact Editorial Header Bar -->
-              <div class="hero-header-bar">
+          <!-- BAND 1: CLEAN GREENLAND LIQUID-GLASS HERO (ZERO OVERCROWDING) -->
+          <section class="greenland-hero" aria-label="${year} Financial Year in Review">
+            <div class="gl-hero-top">
+              <div class="gl-hero-identity">
+                <div class="sheep-avatar-badge" onclick="openSheepIntro(true)" title="Replay Sheep Intro" role="button" tabindex="0"></div>
                 <div>
-                  <span class="horizon-kicker"><span class="kicker-dot" aria-hidden="true"></span> RENEVOIR · ${year} YEAR IN REVIEW · NETLIFY AI GATEWAY</span>
-                  <h1 class="horizon-title">Your ${year} Money, <em>quietly mastered.</em></h1>
-                  <p class="horizon-sub">12 months of local wealth intelligence synthesized live by Netlify AI Gateway across Gemini, Claude &amp; GPT — zero API keys.</p>
-                </div>
-                <div class="hero-actions">
-                  <button id="tourUnwrapBtn" class="btn btn-hero-primary" onclick="triggerAiUnwrap(true)" ${unwrapState.loading ? 'disabled' : ''}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/></svg>
-                    ${unwrapState.loading ? `Unwrapping ${year}...` : `Unwrap ${year} with AI`}
-                  </button>
-                  <button class="btn btn-hero-glass" onclick="startGuidedTour(0)">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                    30s Tour
-                  </button>
-                  <button id="tourPosterBtn" class="btn btn-hero-glass" onclick="downloadAnnualWrappedPNG()">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    9:16 Poster
-                  </button>
-                  <button class="btn btn-hero-glass" onclick="openCsvImportModal()">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                    Upload CSV
-                  </button>
+                  <span class="gl-kicker">✦ RENEVOIR · ${year} UNWRAPPED · NETLIFY AI GATEWAY</span>
+                  <h1 class="gl-title">Your ${year} Money, <em>quietly mastered.</em></h1>
+                  <p class="gl-sub">Calm, local-first wealth intelligence powered live by Gemini, Claude &amp; GPT — zero API keys.</p>
                 </div>
               </div>
-
-              <!-- 2-Column Smoked-Glass Bento: Left = Live AI 5-Chapter Story Deck | Right = Reconciled Telemetry -->
-              <div class="hero-bento">
-                <!-- LEFT: LIVE AI UNWRAPPED STORY DECK (ALWAYS VISIBLE ABOVE THE FOLD) -->
-                <div class="glass-pane glass-pane-story story-deck" style="margin-top:0;background:radial-gradient(90% 100% at 100% 0%, rgba(155, 42, 76, 0.36) 0%, transparent 62%), rgba(255,255,255,0.04);" aria-live="polite">
-                  <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-                      ${isLiveAi
-                        ? `<span style="font-size:0.71rem;color:#E8C98F;background:rgba(224,188,122,0.12);border:1px solid rgba(224,188,122,0.34);padding:3px 10px;border-radius:999px;font-weight:600;">⚡ Netlify AI Gateway · ${esc(unwrapState.meta.model)} · ${(unwrapState.meta.latencyMs/1000).toFixed(1)}s</span>`
-                        : `<span style="font-size:0.71rem;color:rgba(246,244,239,0.72);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);padding:3px 10px;border-radius:999px;font-weight:600;">${unwrapState.loading ? `Connecting to ${aiProvider.toUpperCase()} via Netlify AI Gateway...` : 'Interactive Dossier Preview · Click Unwrap for Live AI'}</span>`}
-                      ${providerPills(true, true)}
-                    </div>
-
-                    ${unwrapState.loading ? `
-                      <div class="stack" style="gap:11px;padding:18px 0;">
-                        <div class="ai-shimmer" style="width:42%;height:12px;"></div>
-                        <div class="ai-shimmer" style="width:78%;height:26px;"></div>
-                        <div class="ai-shimmer" style="width:94%;"></div>
-                        <div class="ai-shimmer" style="width:84%;"></div>
-                        <div class="ai-shimmer" style="width:60%;height:34px;margin-top:6px;"></div>
-                      </div>` : (curSlide ? `
-                      <div class="story-bars" style="margin-bottom:14px;">
-                        ${d.slides.map((_, idx) => `<div class="story-bar ${idx <= unwrapState.slide ? 'active' : ''}" onclick="setUnwrapSlide(${idx})" title="Chapter ${idx+1}"></div>`).join('')}
-                      </div>
-
-                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px;">
-                        <span style="font-size:0.68rem;letter-spacing:0.14em;color:#E0BC7A;font-weight:700;">${esc(curSlide.kicker || `CHAPTER ${unwrapState.slide + 1}`)}</span>
-                        <span style="font-size:0.74rem;color:rgba(246,244,239,0.68);">Archetype: <strong style="color:#FAF8F5;">${esc(d.archetype?.title || '')}</strong></span>
-                      </div>
-
-                      <div class="story-head-row">
-                        <h2 class="story-headline" style="margin:0;">${esc(curSlide.headline)}</h2>
-                        <div style="background:rgba(0,0,0,0.28);border:1px solid rgba(224,188,122,0.28);border-radius:12px;padding:10px 14px;text-align:right;min-width:112px;">
-                          <div class="story-hero-stat num money" style="font-size:1.75rem;">${esc(curSlide.heroStat || '')}</div>
-                          <div style="font-size:0.65rem;color:rgba(246,244,239,0.66);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;">${esc(curSlide.heroLabel || '')}</div>
-                        </div>
-                      </div>
-
-                      <p class="story-body" style="font-size:0.87rem;">${esc(curSlide.story)}</p>
-                      ${curSlide.highlight ? `<div class="story-highlight" style="margin-top:10px;padding:8px 12px;font-size:0.8rem;">✦ ${esc(curSlide.highlight)}</div>` : ''}
-                      ${Array.isArray(curSlide.moves) ? `
-                        <div class="story-moves" style="margin-top:10px;gap:6px;">
-                          ${curSlide.moves.map((mv, i) => `<div class="story-move" style="padding:8px 11px;font-size:0.8rem;"><strong style="color:#E0BC7A;">0${i+1}</strong><span>${esc(mv)}</span></div>`).join('')}
-                        </div>` : ''}
-                      ${unwrapState.error ? `<div style="margin-top:8px;font-size:0.73rem;color:#E8A5B8;">${esc(unwrapState.error)}</div>` : ''}
-                    ` : '')}
-                  </div>
-
-                  <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,0.10);flex-wrap:wrap;gap:8px;">
-                    <span style="font-size:0.74rem;color:rgba(246,244,239,0.62);">Chapter ${unwrapState.slide + 1} of ${d.slides.length} · ← / → keys</span>
-                    <div style="display:flex;gap:6px;">
-                      <button class="btn btn-sm btn-vault-ghost" onclick="setUnwrapSlide(${unwrapState.slide - 1})" ${unwrapState.slide === 0 ? 'disabled' : ''}>← Prev</button>
-                      <button class="btn btn-sm btn-gold" onclick="setUnwrapSlide(${unwrapState.slide + 1})" ${unwrapState.slide >= d.slides.length - 1 ? 'disabled' : ''}>Next Chapter →</button>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- RIGHT: LIVE 2026 TELEMETRY & CASHFLOW SPLIT (MATCHING SMOKED GLASS) -->
-                <div class="glass-pane">
-                  <div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-                      <div>
-                        <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.12em;color:#E8C98F;font-weight:700;">${esc(state.settings.userName)}’s ${year} Telemetry</div>
-                        <div style="font-size:0.76rem;color:rgba(246,244,239,0.62);">${s.monthsTracked} months reconciled · Net worth ${moneySpan(s.netWorthEnd)}</div>
-                      </div>
-                      <button class="btn btn-sm btn-vault-ghost" onclick="goView('today')" style="padding:5px 11px;font-size:0.74rem;">Daily Vault →</button>
-                    </div>
-
-                    <div class="unwrap-metrics">
-                      <div class="unwrap-stat">
-                        <div class="unwrap-stat-lbl">Net Worth Shift</div>
-                        <div class="unwrap-stat-val" style="color:#69CE93;">${moneySpan(s.netWorthGrowth, '', true)}</div>
-                        ${renderHeroSparklineSVG(year)}
-                      </div>
-                      <div class="unwrap-stat">
-                        <div class="unwrap-stat-lbl">${year} Savings Rate</div>
-                        <div class="unwrap-stat-val" style="color:#E8C98F;">${s.savingsRate}%</div>
-                        <div class="unwrap-stat-sub">${moneySpan(s.netSaved)} retained</div>
-                      </div>
-                      <div class="unwrap-stat">
-                        <div class="unwrap-stat-lbl">Debt Cleared</div>
-                        <div class="unwrap-stat-val">${moneySpan(s.totalDebtPaid)}</div>
-                        <div class="unwrap-stat-sub">${s.debts.length} active balances</div>
-                      </div>
-                      <div class="unwrap-stat">
-                        <div class="unwrap-stat-lbl">Impulses Resisted</div>
-                        <div class="unwrap-stat-val" style="color:#E493AB;">${moneySpan(s.resistedTotal)}</div>
-                        <div class="unwrap-stat-sub">${s.resistedCount} wins · ${s.resistedHours} work hrs</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Sleek Hairline Cashflow Split Meter -->
-                  <div class="pocket-bar-wrap">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.78rem;">
-                      <strong style="color:#FAF8F5;">${year} Cashflow Split</strong>
-                      <span style="color:rgba(246,244,239,0.72);">
-                        ${s.totalIncome > 0
-                          ? (s.netSaved >= 0
-                              ? `Spent <strong>${spentPct}%</strong> · Kept <strong style="color:#69CE93;">${keptPct}%</strong>`
-                              : `Deficit of <strong style="color:#E86A5B;">${moneySpan(Math.abs(s.netSaved))}</strong>`)
-                          : (s.totalSpent > 0 ? `Spent ${moneySpan(s.totalSpent)} · Log income for savings rate` : 'Log or upload CSV')}
-                      </span>
-                    </div>
-                    <div class="pocket-bar-track" aria-label="Income spent vs kept bar">
-                      <div class="pocket-seg-spent" style="width:${spentPct}%;" title="Spent ${spentPct}%"></div>
-                      <div class="pocket-seg-kept" style="width:${keptPct}%;" title="Kept ${keptPct}%"></div>
-                    </div>
-                    <div style="display:flex;justify-content:space-between;font-size:0.71rem;color:rgba(246,244,239,0.64);flex-wrap:wrap;gap:6px;">
-                      <span><span class="legend-dot" style="background:#E8C98F;"></span>Spent ${moneySpan(s.totalSpent)}</span>
-                      <span><span class="legend-dot" style="background:#69CE93;"></span>Kept ${moneySpan(s.netSaved)}</span>
-                      <span>Earned ${moneySpan(s.totalIncome)}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Whisper-Quiet Sample Vault & Privacy Footer Strip -->
-              <div class="hero-footnote">
-                <div style="display:flex;flex-wrap:wrap;gap:14px;">
-                  <span>✦ Zero API Keys (Netlify AI Gateway)</span>
-                  <span>✦ 100% Local-First Private Vault</span>
-                </div>
-                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                  ${state.isSampleData && !state.sampleBannerDismissed
-                    ? `<span>Viewing Jordan’s Sample Vault</span>
-                       <button class="btn btn-sm btn-vault-ghost" style="padding:3px 10px;font-size:0.72rem;" onclick="openSetupWizard()">Start My Setup</button>
-                       <button class="btn btn-sm btn-ghost" style="color:rgba(246,244,239,0.6);padding:3px 6px;font-size:0.72rem;" onclick="dismissSampleBanner()">Dismiss</button>`
-                    : `<button class="btn btn-sm btn-vault-ghost" style="padding:3px 10px;font-size:0.72rem;" onclick="startGuidedTour(0)">▶ 30s Judge Tour</button>`}
-                </div>
+              <div class="gl-actions">
+                <button id="tourUnwrapBtn" class="btn btn-primary" onclick="triggerAiUnwrap(true)" ${unwrapState.loading ? 'disabled' : ''}>
+                  ✨ ${unwrapState.loading ? `Unwrapping ${year}...` : `Unwrap ${year} with AI`}
+                </button>
+                <button id="tourPosterBtn" class="btn" onclick="downloadAnnualWrappedPNG()">
+                  📸 G.O.A.T. Story Poster
+                </button>
+                <button class="btn btn-ghost" onclick="openCsvImportModal()">
+                  ⬆ Upload CSV
+                </button>
               </div>
             </div>
+
+            <!-- 4 Clean, Airy Liquid-Glass KPI Tiles -->
+            <div class="gl-kpi-grid">
+              <div class="gl-kpi-tile">
+                <div class="gl-kpi-lbl">Net Worth Shift</div>
+                <div class="gl-kpi-val num" style="color:var(--sage);">${moneySpan(s.netWorthGrowth, '', true)}</div>
+                ${renderHeroSparklineSVG(year)}
+              </div>
+              <div class="gl-kpi-tile">
+                <div class="gl-kpi-lbl">${year} Savings Rate</div>
+                <div class="gl-kpi-val num" style="color:var(--slate);">${s.savingsRate}%</div>
+                <div class="gl-kpi-sub">${moneySpan(s.netSaved)} retained</div>
+              </div>
+              <div class="gl-kpi-tile">
+                <div class="gl-kpi-lbl">Debt Cleared</div>
+                <div class="gl-kpi-val num">${moneySpan(s.totalDebtPaid)}</div>
+                <div class="gl-kpi-sub">${s.debts.length} active balances</div>
+              </div>
+              <div class="gl-kpi-tile">
+                <div class="gl-kpi-lbl">Impulses Resisted</div>
+                <div class="gl-kpi-val num" style="color:var(--amber);">${moneySpan(s.resistedTotal)}</div>
+                <div class="gl-kpi-sub">${s.resistedCount} wins · ${s.resistedHours} work hrs</div>
+              </div>
+            </div>
+
+            <!-- Live Netlify AI Gateway Telemetry Strip + Expandable Inspector -->
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border-strong);font-size:0.78rem;color:var(--text-muted);">
+              <button class="gw-live-pill" onclick="toggleGwInspector()" aria-expanded="${gwInspectorOpen ? 'true' : 'false'}">
+                <span class="gw-pulse-dot"></span>
+                <span>${aiGatewayLog.length > 0
+                  ? `Netlify AI Gateway LIVE · ${aiGatewayLog.length} call${aiGatewayLog.length > 1 ? 's' : ''} · ${esc(aiGatewayLog[0].model)} (${(aiGatewayLog[0].latencyMs / 1000).toFixed(1)}s)`
+                  : 'Netlify AI Gateway · 3 Serverless Endpoints · Zero API Keys'}</span>
+                <span style="opacity:0.75;">${gwInspectorOpen ? '▴' : '▾'}</span>
+              </button>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                ${state.isSampleData && !state.sampleBannerDismissed
+                  ? `<span>Jordan’s 2026 Demo Vault · Net Worth ${moneySpan(s.netWorthEnd)}</span>
+                     <button class="btn btn-sm" onclick="openSetupWizard()">Start My Vault</button>
+                     <button class="btn btn-sm btn-ghost" onclick="dismissSampleBanner()">Dismiss</button>`
+                  : `<button class="btn btn-sm" onclick="startGuidedTour(0)">▶ 30s Judge Tour</button>`}
+              </div>
+            </div>
+            ${gwInspectorOpen ? `
+              <div class="gw-inspector-panel">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                  <strong style="font-size:0.82rem;color:var(--text);">⚡ Netlify AI Gateway Live Architecture &amp; Call Trace</strong>
+                  <span style="font-size:0.72rem;color:var(--accent);font-weight:700;">Zero Client API Keys · Auto-Injected Edge Auth</span>
+                </div>
+                <div class="gw-endpoints-row">
+                  <div class="gw-endpoint-chip">
+                    <code>POST /api/unwrap-year</code>
+                    <span>5-Chapter 2026 JSON Dossier</span>
+                  </div>
+                  <div class="gw-endpoint-chip">
+                    <code>POST /api/ai-advisor</code>
+                    <span>3-Model Arena · Plan · Debt · Decide</span>
+                  </div>
+                  <div class="gw-endpoint-chip">
+                    <code>POST /api/ai-parse</code>
+                    <span>Natural-Language Expense Parser</span>
+                  </div>
+                </div>
+                ${aiGatewayLog.length > 0 ? `
+                  <div class="gw-trace-list">
+                    ${aiGatewayLog.map(item => `
+                      <div class="gw-trace-row">
+                        <span><strong style="color:var(--accent);">${esc(item.endpoint)}</strong> · ${esc(item.feature)}</span>
+                        <span style="font-variant-numeric:tabular-nums;color:var(--text-muted);">${esc(item.model)} · <strong>${(item.latencyMs / 1000).toFixed(2)}s</strong> · ${esc(item.time)}</span>
+                      </div>`).join('')}
+                  </div>` : `
+                  <div style="font-size:0.76rem;color:var(--text-muted);">
+                    No live calls logged yet in this session — click <strong>Unwrap ${year} with AI</strong> or <strong>⚡ Compare All 3</strong> below to watch real Netlify AI Gateway telemetry stream in here.
+                  </div>`}
+              </div>` : ''}
           </section>
 
-          <!-- Second Band: Live Multi-Model AI Vault Advisor + 12-Month Arc & External AI Sync -->
-          <div class="grid-2" style="align-items:start;">
-            <div id="tourAdvisorCard" class="surface stack" style="gap:12px;">
-              <div class="surface-head" style="margin-bottom:0;">
-                <div>
-                  <div class="surface-title">Ask Renevoir AI (Live Multi-Model)</div>
-                  <div class="surface-sub">Grounded in your exact ${year} balances, APRs &amp; 12-month cashflow.</div>
+          <!-- BAND 2: AI AT THE FOREFRONT (SPACIOUS FULL-WIDTH STACKED SECTIONS) -->
+          <div class="stack" style="gap:28px;">
+            <!-- LEFT: LIVE AI 5-CHAPTER STORY DECK -->
+            <div class="surface ai-story-card story-deck" aria-live="polite">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+                  ${isLiveAi
+                    ? `<span style="font-size:0.74rem;color:#A7F3D0;background:rgba(52,211,153,0.16);border:1px solid rgba(110,231,183,0.38);padding:4px 12px;border-radius:999px;font-weight:700;">⚡ Netlify AI Gateway · ${esc(unwrapState.meta.model)} · ${(unwrapState.meta.latencyMs/1000).toFixed(1)}s</span>`
+                    : `<span style="font-size:0.74rem;color:rgba(240,253,244,0.85);background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.20);padding:4px 12px;border-radius:999px;font-weight:600;">${unwrapState.loading ? `Connecting to ${aiProvider.toUpperCase()} via Netlify AI Gateway...` : 'Instant Dossier Preview · Click Unwrap for Live AI'}</span>`}
+                  ${providerPills(true, true)}
                 </div>
-                ${providerPills(false, false)}
-              </div>
 
-              <div class="prompt-chips">
-                <button class="prompt-chip" onclick="askAiAdvisor('Roast my ${year} spending and point out my 2 biggest money leaks.')">🔥 Roast my ${year} leaks</button>
-                <button class="prompt-chip" onclick="askAiAdvisor('Build my fastest ${nextYear} debt-free plan using my exact balances and APRs.')">📉 Fastest ${nextYear} debt plan</button>
-                <button class="prompt-chip" onclick="askAiAdvisor('Which subscriptions should I cut to save ${s.currencySymbol}1,000+ next year?')">🧛 Subscription audit</button>
-                <button class="prompt-chip" onclick="askAiAdvisor('What happened in my peak spending month and how do I prep for it in ${nextYear}?')">📅 Explain my peak month</button>
-              </div>
-
-              <div style="display:flex;gap:8px;">
-                <input id="advisorQuestionInput" class="input" placeholder="Ask anything about your ${year} money or ${nextYear} goals..." value="${esc(advisorState.question)}" oninput="advisorState.question=this.value" onkeydown="if(event.key==='Enter') askAiAdvisor();" />
-                <button class="btn btn-primary" onclick="askAiAdvisor()" ${advisorState.loading ? 'disabled' : ''}>${advisorState.loading ? '...' : 'Ask AI'}</button>
-              </div>
-
-              ${advisorState.loading ? `<div class="stack" style="gap:8px;"><div class="ai-shimmer-light" style="width:85%;"></div><div class="ai-shimmer-light" style="width:70%;"></div></div>` : ''}
-              ${advisorState.error ? `<div class="banner banner-danger">${esc(advisorState.error)}</div>` : ''}
-              ${advisorState.answer ? `
-                <div class="stack" style="gap:8px;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-                    <span class="ai-meta-pill">⚡ Netlify AI Gateway · ${esc(advisorState.meta?.model || aiProvider)} · ${((advisorState.meta?.latencyMs || 0)/1000).toFixed(1)}s</span>
+                ${unwrapState.loading ? `
+                  <div class="stack" style="gap:12px;padding:24px 0;">
+                    <div class="ai-shimmer" style="width:42%;height:12px;"></div>
+                    <div class="ai-shimmer" style="width:78%;height:28px;"></div>
+                    <div class="ai-shimmer" style="width:94%;"></div>
+                    <div class="ai-shimmer" style="width:82%;"></div>
+                  </div>` : (curSlide ? `
+                  <div class="story-bars" style="margin-bottom:18px;">
+                    ${d.slides.map((_, idx) => `<div class="story-bar ${idx <= unwrapState.slide ? 'active' : ''}" onclick="setUnwrapSlide(${idx})" title="Chapter ${idx+1}"></div>`).join('')}
                   </div>
-                  <div class="ai-response-box">${formatAiMarkdown(advisorState.answer)}</div>
-                </div>` : `
-                <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;font-size:0.8rem;color:var(--text-muted);line-height:1.55;">
-                  <strong style="color:var(--text);">⚡ Zero-Key Netlify AI Gateway Active:</strong> Tap any chip above or switch between <strong>Gemini 3.8</strong>, <strong>Claude 5.5</strong> &amp; <strong>GPT-6.1</strong> to interrogate your live ${year} vault.
-                </div>`}
+
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+                    <span style="font-size:0.70rem;letter-spacing:0.14em;color:#6EE7B7;font-weight:700;">${esc(curSlide.kicker || `CHAPTER ${unwrapState.slide + 1}`)}</span>
+                    <span style="font-size:0.76rem;color:rgba(240,253,244,0.78);">Archetype: <strong style="color:#FFFFFF;">${esc(d.archetype?.title || 'The G.O.A.T. of Finance')}</strong></span>
+                  </div>
+
+                  <div class="story-head-row" style="margin-bottom:12px;">
+                    <h2 class="story-headline" style="margin:0;">${esc(curSlide.headline)}</h2>
+                    <div style="background:rgba(0,0,0,0.22);border:1px solid rgba(110,231,183,0.32);border-radius:14px;padding:10px 16px;text-align:right;min-width:116px;">
+                      <div class="story-hero-stat num money" style="font-size:1.7rem;">${esc(curSlide.heroStat || '')}</div>
+                      <div style="font-size:0.66rem;color:rgba(240,253,244,0.72);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;">${esc(curSlide.heroLabel || '')}</div>
+                    </div>
+                  </div>
+
+                  <p class="story-body">${esc(curSlide.story)}</p>
+                  ${curSlide.highlight ? `<div class="story-highlight" style="margin-top:12px;font-size:0.84rem;">✦ ${esc(curSlide.highlight)}</div>` : ''}
+                  ${Array.isArray(curSlide.moves) ? `
+                    <div class="story-moves" style="margin-top:12px;gap:8px;">
+                      ${curSlide.moves.map((mv, i) => `<div class="story-move" style="font-size:0.84rem;"><strong style="color:#6EE7B7;">0${i+1}</strong><span>${esc(mv)}</span></div>`).join('')}
+                    </div>` : ''}
+                  ${unwrapState.error ? `<div style="margin-top:10px;font-size:0.75rem;color:#FDE68A;">${esc(unwrapState.error)}</div>` : ''}
+                ` : '')}
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid rgba(255,255,255,0.14);flex-wrap:wrap;gap:10px;">
+                <span style="font-size:0.76rem;color:rgba(240,253,244,0.72);">Chapter ${unwrapState.slide + 1} of ${d.slides.length} · ← / → keys</span>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#FFF;border:1px solid rgba(255,255,255,0.24);" onclick="setUnwrapSlide(${unwrapState.slide - 1})" ${unwrapState.slide === 0 ? 'disabled' : ''}>← Prev</button>
+                  <button class="btn btn-sm btn-mint-pill" onclick="setUnwrapSlide(${unwrapState.slide + 1})" ${unwrapState.slide >= d.slides.length - 1 ? 'disabled' : ''}>Next Chapter →</button>
+                </div>
+              </div>
             </div>
 
-            <div class="stack">
-              <div class="surface">
+            <!-- RIGHT: ASK RENEVOIR AI (MULTI-MODEL CONVERSATIONAL COACH) -->
+            <div id="tourAdvisorCard" class="surface stack" style="gap:16px;justify-content:space-between;">
+              <div class="stack" style="gap:14px;">
+                <div class="surface-head" style="margin-bottom:0;">
+                  <div>
+                    <div class="surface-title">Ask Renevoir AI</div>
+                    <div class="surface-sub">Grounded in your exact ${year} balances, APRs &amp; 12-month cashflow.</div>
+                  </div>
+                  ${providerPills(false, false)}
+                </div>
+
+                <div class="prompt-chips">
+                  <button class="prompt-chip" onclick="askAiAdvisor('Roast my ${year} spending and point out my 2 biggest money leaks.')">🔥 Roast my ${year} leaks</button>
+                  <button class="prompt-chip" onclick="askAiAdvisor('Build my fastest ${nextYear} debt-free plan using my exact balances and APRs.')">📉 Fastest ${nextYear} debt plan</button>
+                  <button class="prompt-chip" onclick="askAiAdvisor('Which subscriptions should I cut to save ${s.currencySymbol}1,000+ next year?')">🧛 Subscription audit</button>
+                  <button class="prompt-chip" onclick="askAiAdvisor('What happened in my peak spending month and how do I prep for it in ${nextYear}?')">📅 Peak month check</button>
+                </div>
+
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <input id="advisorQuestionInput" class="input" style="flex:1;min-width:220px;" placeholder="Ask anything about your ${year} money or ${nextYear} plan..." value="${esc(advisorState.question)}" oninput="advisorState.question=this.value" onkeydown="if(event.key==='Enter') askAiAdvisor();" />
+                  <button class="btn btn-primary" onclick="askAiAdvisor()" ${advisorState.loading ? 'disabled' : ''}>${advisorState.loading ? '...' : 'Ask AI'}</button>
+                  <button class="btn" style="background:var(--accent-soft);color:var(--accent);border:1px solid rgba(15,118,85,0.30);font-weight:700;" onclick="runMultiModelArena()" ${arenaState.loading ? 'disabled' : ''}>⚡ ${arenaState.loading ? 'Racing 3 Models...' : 'Compare All 3'}</button>
+                </div>
+
+                ${arenaState.active ? (() => {
+                  const doneItems = Object.entries(arenaState.results).filter(([, r]) => !r.loading && r.answer && r.meta?.latencyMs);
+                  const fastestId = doneItems.length > 0 ? doneItems.sort((a, b) => a[1].meta.latencyMs - b[1].meta.latencyMs)[0][0] : null;
+                  return `
+                    <div class="stack" style="gap:10px;">
+                      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                        <span class="ai-meta-pill">⚡ Netlify AI Gateway · Live 3-Model Arena (Zero API Keys)</span>
+                        <button class="btn btn-sm btn-ghost" onclick="arenaState.active=false;render();">Close Arena</button>
+                      </div>
+                      <div class="arena-grid">
+                        ${['gemini', 'claude', 'openai'].map(pid => {
+                          const r = arenaState.results[pid] || { label: pid, loading: false };
+                          const isFastest = fastestId === pid;
+                          return `
+                            <div class="arena-card ${isFastest ? 'fastest' : ''}">
+                              <div class="arena-head">
+                                <span class="arena-provider-name">${esc(r.label)}</span>
+                                ${r.loading
+                                  ? `<span class="arena-badge">Connecting...</span>`
+                                  : (r.meta ? `<span class="arena-badge">${isFastest ? '🏆 Fastest · ' : ''}${(r.meta.latencyMs/1000).toFixed(1)}s</span>` : '')}
+                              </div>
+                              ${r.meta?.model ? `<div style="font-size:0.68rem;color:var(--text-muted);font-family:monospace;">${esc(r.meta.model)}</div>` : ''}
+                              ${r.loading
+                                ? `<div class="stack" style="gap:6px;"><div class="ai-shimmer-light" style="width:92%;"></div><div class="ai-shimmer-light" style="width:74%;"></div><div class="ai-shimmer-light" style="width:80%;"></div></div>`
+                                : (r.error
+                                  ? `<div style="font-size:0.76rem;color:var(--danger);">${esc(r.error)}</div>`
+                                  : `<div class="arena-body">${formatAiMarkdown(r.answer)}</div>`)}
+                            </div>`;
+                        }).join('')}
+                      </div>
+                    </div>`;
+                })() : `
+                  ${advisorState.loading ? `<div class="stack" style="gap:8px;"><div class="ai-shimmer-light" style="width:85%;"></div><div class="ai-shimmer-light" style="width:68%;"></div></div>` : ''}
+                  ${advisorState.error ? `<div class="banner banner-danger">${esc(advisorState.error)}</div>` : ''}
+                  ${advisorState.answer ? `
+                    <div class="stack" style="gap:10px;">
+                      <span class="ai-meta-pill">⚡ Netlify AI Gateway · ${esc(advisorState.meta?.model || aiProvider)} · ${((advisorState.meta?.latencyMs || 0)/1000).toFixed(1)}s</span>
+                      <div class="ai-response-box">${formatAiMarkdown(advisorState.answer)}</div>
+                    </div>` : `
+                    <div style="background:var(--surface-alt);border:1px solid var(--border-strong);border-radius:16px;padding:16px 18px;font-size:0.84rem;color:var(--text-muted);line-height:1.6;">
+                      <strong style="color:var(--text);">⚡ Multi-Model AI Ready:</strong> Tap any chip above, switch between <strong>Gemini</strong>, <strong>Claude</strong> &amp; <strong>OpenAI GPT</strong>, or click <strong>⚡ Compare All 3</strong> to race all 3 models live side-by-side through Netlify AI Gateway with zero API keys.
+                    </div>`}
+                `}
+              </div>
+
+              <!-- Compact External AI Export Strip -->
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:14px;border-top:1px solid var(--border-strong);">
+                <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Export Snapshot for External AI</span>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-sm" onclick="copyExternalAiBrief(false)">Copy Live Brief</button>
+                  <button class="btn btn-sm btn-ghost" onclick="copyExternalAiBrief(true)">Privacy-Safe (%)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BAND 3: INTERACTIVE VISUALS (SPACIOUS FULL-WIDTH STACKED SECTIONS) -->
+          <div class="stack" style="gap:28px;">
+            <div class="surface stack" style="gap:18px;justify-content:space-between;">
+              <div>
                 <div class="surface-head">
                   <div>
-                    <div class="surface-title">${year} 12-Month Cashflow Arc</div>
-                    <div class="surface-sub">Income (Olive) vs. Spend (Brass) · ${s.monthsTracked} months tracked</div>
+                    <div class="surface-title">${year} Interactive Cashflow Arc</div>
+                    <div class="surface-sub">Tap any month bar to inspect Income, Spend &amp; Net Cashflow</div>
                   </div>
                   <button class="btn btn-sm btn-ghost" onclick="subTabs.wealth='yearly';goView('wealth');">Full Table →</button>
                 </div>
                 ${renderYearlyBarSVG(year)}
               </div>
 
-              <div class="surface stack" style="gap:10px;">
-                <div>
-                  <div class="surface-title">Sync With External AI (ChatGPT · Gemini · Claude)</div>
-                  <div class="surface-sub">Copy a live, structured snapshot of your vault to paste into any external AI chat.</div>
+              <!-- Simple Plain-English Spent vs. Kept Bar -->
+              <div style="background:var(--surface-alt);border:1px solid var(--border-strong);border-radius:16px;padding:16px 18px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.84rem;margin-bottom:10px;">
+                  <strong>${year} Money Split</strong>
+                  <span style="color:var(--text-muted);">
+                    ${s.totalIncome > 0
+                      ? (s.netSaved >= 0
+                          ? `Spent <strong>${spentPct}%</strong> · Kept <strong style="color:var(--sage);">${keptPct}%</strong>`
+                          : `Deficit of <strong style="color:var(--danger);">${moneySpan(Math.abs(s.netSaved))}</strong>`)
+                      : (s.totalSpent > 0 ? `Spent ${moneySpan(s.totalSpent)}` : 'Log or upload CSV')}
+                  </span>
                 </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <button class="btn btn-sm btn-primary" onclick="copyExternalAiBrief(false)">Copy Live Brief (Exact)</button>
-                  <button class="btn btn-sm" onclick="copyExternalAiBrief(true)">Copy Privacy-Safe Brief (% Only)</button>
-                  <button class="btn btn-sm btn-ghost" onclick="openSetupWizard()">60s Setup Wizard</button>
+                <div style="height:12px;border-radius:999px;background:rgba(15,76,58,0.10);overflow:hidden;display:flex;">
+                  <div style="width:${spentPct}%;background:linear-gradient(90deg,#D4A13E,#E08E45);" title="Spent ${spentPct}%"></div>
+                  <div style="width:${keptPct}%;background:linear-gradient(90deg,#10B981,#0F7655);" title="Kept ${keptPct}%"></div>
                 </div>
+                <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--text-muted);margin-top:8px;flex-wrap:wrap;gap:6px;">
+                  <span>Spent ${moneySpan(s.totalSpent)}</span>
+                  <span style="color:var(--sage);font-weight:700;">Kept ${moneySpan(s.netSaved)}</span>
+                  <span>Earned ${moneySpan(s.totalIncome)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="surface stack" style="gap:16px;justify-content:space-between;">
+              <div>
+                <div class="surface-head" style="margin-bottom:14px;">
+                  <div>
+                    <div class="surface-title">Top ${year} Outflow Categories</div>
+                    <div class="surface-sub">Where your money went across ${s.monthsTracked} months</div>
+                  </div>
+                  <button class="btn btn-sm btn-ghost" onclick="subTabs.plan='budget';goView('plan');">Edit Limits →</button>
+                </div>
+                <div class="stack" style="gap:14px;">
+                  ${s.topCategories.slice(0, 5).map(c => {
+                    const share = s.totalSpent > 0 ? Math.round((c.spent / s.totalSpent) * 100) : 0;
+                    const catObj = state.categories.find(x => x.id === c.id);
+                    const col = catObj?.color || 'var(--accent)';
+                    return `
+                      <div>
+                        <div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:6px;">
+                          <span style="font-weight:600;">${esc(c.name)}</span>
+                          <span class="num">${moneySpan(c.spent)} <span style="color:var(--text-muted);">(${share}%)</span></span>
+                        </div>
+                        <div class="progress-track" style="height:8px;"><div class="progress-fill" style="width:${Math.min(100, share)}%;background:${col};"></div></div>
+                      </div>`;
+                  }).join('') || '<p class="surface-sub">Log expenses to see your annual category breakdown.</p>'}
+                </div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--border-strong);flex-wrap:wrap;gap:10px;">
+                <span style="font-size:0.8rem;color:var(--text-muted);">Ready to log today’s pocket money?</span>
+                <button class="btn btn-sm btn-primary" onclick="goView('today')">Open Today’s Vault →</button>
               </div>
             </div>
           </div>
         </div>
       `;
     }
-
     /* ==========================================================================
        WORKSPACE 1: TODAY (FOCUS CANVAS — 1 HERO NUMBER + QUIET RIBBON)
        ========================================================================== */
@@ -3618,39 +4512,43 @@
               </div>
             </div>
 
-            <!-- 3-Second 1-Tap Simple Logger (Zero Jargon — Tap Icon + Type Amount) -->
-            <div id="tourQuickTapBox" class="quick-tap-box">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-                <span style="font-size:0.78rem;font-weight:700;color:var(--text);">⚡ 3-Second Pocket Logger <span style="font-weight:500;color:var(--text-muted);">— tap a tile, type amount, done</span></span>
+            <!-- Decluttered Side-by-Side Loggers: 3-Second Pocket Logger + AI Smart Log -->
+            <div class="today-log-grid">
+              <div id="tourQuickTapBox" class="today-log-pane">
+                <span style="font-size:0.82rem;font-weight:700;color:var(--text);">⚡ 3-Second Pocket Logger <span style="font-weight:500;color:var(--text-muted);">— tap icon + amount</span></span>
+                <div class="tap-chips">
+                  ${QUICK_TAP_ITEMS.map(item => `
+                    <button type="button" class="tap-chip ${quickTapPick.id === item.id ? 'active' : ''}" onclick="selectQuickTap('${item.id}')">${item.icon} ${item.label}</button>
+                  `).join('')}
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <input id="quickTapAmt" type="number" step="0.01" min="0.01" class="input num money-input" style="width:118px;font-weight:700;" placeholder="${(CURRENCIES[state.settings.currency] || CURRENCIES.USD).symbol} Amount" aria-label="Quick Amount" onkeydown="if(event.key==='Enter') submitQuickTap();" />
+                  <input id="quickTapNote" class="input" style="flex:1;min-width:130px;" placeholder="Optional note (e.g. Lunch)" aria-label="Quick Note" onkeydown="if(event.key==='Enter') submitQuickTap();" />
+                  <button type="button" class="btn btn-sage" onclick="submitQuickTap()">${quickTapPick.icon} Save</button>
+                </div>
               </div>
-              <div class="tap-chips">
-                ${QUICK_TAP_ITEMS.map(item => `
-                  <button type="button" class="tap-chip ${quickTapPick.id === item.id ? 'active' : ''}" onclick="selectQuickTap('${item.id}')">${item.icon} ${item.label}</button>
-                `).join('')}
-              </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <input id="quickTapAmt" type="number" step="0.01" min="0.01" class="input num money-input" style="width:125px;font-weight:700;" placeholder="${(CURRENCIES[state.settings.currency] || CURRENCIES.USD).symbol} Amount" aria-label="Quick Amount" onkeydown="if(event.key==='Enter') submitQuickTap();" />
-                <input id="quickTapNote" class="input" style="flex:1;min-width:150px;" placeholder="Optional note (e.g. Ice cream, Lunch, Allowance)" aria-label="Quick Note" onkeydown="if(event.key==='Enter') submitQuickTap();" />
-                <button type="button" class="btn btn-sage" onclick="submitQuickTap()">${quickTapPick.icon} Save ${quickTapPick.type === 'income' ? 'Income' : 'Spend'}</button>
-              </div>
-            </div>
 
-            <!-- Magic Log Bar (Instant Local + Netlify AI Gateway Natural-Language Parse) -->
-            <div class="magic-bar">
-              <select id="magicAccSelect" class="select" style="width:auto;min-width:140px;border:none;background:var(--surface);" aria-label="Default Account">
-                ${state.accounts.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('')}
-              </select>
-              <input id="magicBoxInput" class="input" style="flex:1;min-width:200px;" placeholder="Paste messy note or SMS: spent 42 on dinner on visa and 18 uber home..." aria-label="Quick Magic Log Input" />
-              <label style="display:flex;align-items:center;gap:5px;font-size:0.76rem;font-weight:600;color:var(--accent);padding:0 6px;cursor:pointer;white-space:nowrap;" title="Use Netlify AI Gateway for complex natural language">
-                <input type="checkbox" ${aiSmartParseMode ? 'checked' : ''} onchange="aiSmartParseMode=this.checked" />
-                ✨ AI Parse
-              </label>
-              <button class="btn btn-primary" id="magicBoxBtn">Smart Log</button>
-            </div>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:-10px;">
-              <span style="font-size:0.74rem;color:var(--text-muted);font-weight:600;">⚡ Try AI Parse:</span>
-              <button type="button" class="prompt-chip" onclick="tryAiSmartSample('spent 42 on sushi dinner on visa and 18 uber home')">"sushi 42 on visa &amp; 18 uber"</button>
-              <button type="button" class="prompt-chip" onclick="tryAiSmartSample('received 85 grocery refund to checking')">"85 grocery refund"</button>
+              <div class="today-log-pane">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span style="font-size:0.82rem;font-weight:700;color:var(--text);">✨ AI Natural-Language Log</span>
+                  <label style="display:flex;align-items:center;gap:5px;font-size:0.76rem;font-weight:600;color:var(--accent);cursor:pointer;">
+                    <input type="checkbox" ${aiSmartParseMode ? 'checked' : ''} onchange="aiSmartParseMode=this.checked" />
+                    Netlify AI Parse
+                  </label>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <select id="magicAccSelect" class="select" style="width:auto;min-width:128px;" aria-label="Default Account">
+                    ${state.accounts.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('')}
+                  </select>
+                  <input id="magicBoxInput" class="input" style="flex:1;min-width:160px;" placeholder="e.g. spent 42 sushi on visa and 18 uber..." aria-label="Quick Magic Log Input" />
+                  <button class="btn btn-primary" id="magicBoxBtn">Smart Log</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span style="font-size:0.74rem;color:var(--text-muted);font-weight:600;">Try:</span>
+                  <button type="button" class="prompt-chip" style="padding:4px 10px;font-size:0.74rem;" onclick="tryAiSmartSample('spent 42 on sushi dinner on visa and 18 uber home')">"sushi 42 &amp; 18 uber"</button>
+                  <button type="button" class="prompt-chip" style="padding:4px 10px;font-size:0.74rem;" onclick="tryAiSmartSample('received 85 grocery refund to checking')">"85 grocery refund"</button>
+                </div>
+              </div>
             </div>
 
             <!-- Quiet Horizontal Metrics Ribbon -->
@@ -6752,6 +7650,7 @@
                 });
                 const data = await res.json().catch(() => ({}));
                 if (res.ok && data.ok && Array.isArray(data.transactions) && data.transactions.length) {
+                  recordGatewayCall('/api/ai-parse', 'Smart Note Parser', aiProvider, data.meta || { model: aiProvider, latencyMs: 0 }, true);
                   const created = [];
                   let survivalWarn = false;
                   for (const item of data.transactions) {
@@ -6793,9 +7692,63 @@
       updateBulkBarUI();
     }
 
+    
+    /* ==========================================================================
+       GREENLAND IMAGE AUTO-DETECTOR & CLEAN SHEEP INTRO CONTROLLER
+       ========================================================================== */
+    function resolveAssetUrl(baseName, cssVar) {
+      const current = getComputedStyle(document.documentElement).getPropertyValue(cssVar) || '';
+      if (current.includes('data:image/')) return;
+      const exts = ['.jpg', '.png', '.jpeg', '.webp'];
+      let i = 0;
+      const probe = () => {
+        if (i >= exts.length) return;
+        const url = baseName + exts[i];
+        const img = new Image();
+        img.onload = () => document.documentElement.style.setProperty(cssVar, `url('${url}')`);
+        img.onerror = () => { i++; probe(); };
+        img.src = url;
+      };
+      probe();
+    }
+
+    window.openSheepIntro = (force = false) => {
+      const el = document.getElementById('sheepIntroStage');
+      if (!el) return;
+      if (!force && sessionStorage.getItem('rv_intro_seen')) return;
+      document.documentElement.classList.add('intro-active');
+      document.body.classList.add('intro-active');
+      el.classList.remove('closing');
+      el.classList.add('open');
+    };
+
+    window.closeSheepIntro = (targetView = 'unwrapped', scrollSelector = null) => {
+      try { sessionStorage.setItem('rv_intro_seen', '1'); } catch (e) {}
+      const el = document.getElementById('sheepIntroStage');
+      document.documentElement.classList.remove('intro-active');
+      document.body.classList.remove('intro-active');
+      if (el) {
+        el.classList.add('closing');
+        setTimeout(() => el.classList.remove('open', 'closing'), 420);
+      }
+      if (targetView && currentView !== targetView) goView(targetView);
+      if (scrollSelector) {
+        setTimeout(() => {
+          const target = document.getElementById(scrollSelector);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 460);
+      }
+    };
+
     window.onload = () => {
+      resolveAssetUrl('meadow-bg', '--meadow-url');
+      resolveAssetUrl('sheep-hero', '--sheep-url');
       render();
-      // Auto-trigger 2026 Money Unwrapped once per session so visitors & judges immediately experience live Netlify AI Gateway
+      // Launch cinematic sheep intro once per session (and replayable anytime via 🐑 Intro)
+      try {
+        if (!sessionStorage.getItem('rv_intro_seen')) openSheepIntro(false);
+      } catch (e) {}
+      // Auto-trigger 2026 Money Unwrapped once per session so judges see live Netlify AI Gateway immediately
       try {
         if (currentView === 'unwrapped' && !unwrapState.dossier && !sessionStorage.getItem('rv_auto_unwrap_done')) {
           sessionStorage.setItem('rv_auto_unwrap_done', '1');
