@@ -144,9 +144,13 @@
     :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
     .switch input:focus-visible + .slider { outline: 2.5px solid var(--accent); outline-offset: 2px; }
 
-    /* Privacy Blur Mode */
+    /* Privacy Blur Mode (Masks all balances, inputs & AI prose containing numbers) */
     body.privacy-blur .money,
-    body.privacy-blur .money-input {
+    body.privacy-blur .money-input,
+    body.privacy-blur .story-body,
+    body.privacy-blur .story-highlight,
+    body.privacy-blur .story-move,
+    body.privacy-blur .ai-response-box {
       filter: blur(7px);
       user-select: none;
       transition: filter 0.16s ease;
@@ -236,7 +240,7 @@
     .main-canvas {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 32px 24px 110px;
+      padding: 20px 24px 110px;
     }
 
     /* Mobile Bottom Nav */
@@ -259,7 +263,8 @@
     /* ==========================================================================
        EDITORIAL SURFACES, RIBBONS & PROGRESSIVE DISCLOSURE
        ========================================================================== */
-    .top-banners { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+    .top-banners { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+    .top-banners:empty { display: none; margin-bottom: 0; }
     .banner {
       padding: 10px 14px; border-radius: var(--radius-sm);
       border: 1px solid var(--border); background: var(--surface);
@@ -583,180 +588,170 @@
     .horizon-stage {
       position: relative;
       overflow: hidden;
-      border-radius: 24px;
-      padding: 40px 30px 30px;
+      border-radius: 22px;
+      padding: 26px 26px 24px;
       background:
-        radial-gradient(70% 55% at 50% 0%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 70%),
-        linear-gradient(180deg, #B9DDF5 0%, #DAECF9 34%, #EFF6F2 68%, #F6F4EF 100%);
-      border: 1px solid rgba(46, 89, 63, 0.18);
-      box-shadow: 0 24px 60px rgba(26, 20, 23, 0.09);
+        radial-gradient(62% 70% at 15% 0%, rgba(145, 38, 72, 0.52) 0%, rgba(17, 13, 16, 0) 68%),
+        radial-gradient(50% 60% at 92% 100%, rgba(46, 112, 78, 0.28) 0%, rgba(17, 13, 16, 0) 68%),
+        radial-gradient(45% 45% at 78% 12%, rgba(224, 188, 122, 0.14) 0%, rgba(17, 13, 16, 0) 60%),
+        linear-gradient(160deg, #130E12 0%, #1C1016 52%, #111314 100%);
+      border: 1px solid rgba(224, 188, 122, 0.26);
+      box-shadow: 0 24px 60px rgba(18, 11, 15, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      color: #FAF8F5;
     }
-    [data-theme="dark"] .horizon-stage {
-      background:
-        radial-gradient(75% 60% at 50% 0%, rgba(91, 24, 44, 0.50) 0%, rgba(16, 14, 16, 0) 68%),
-        radial-gradient(65% 55% at 85% 95%, rgba(46, 89, 63, 0.40) 0%, rgba(16, 14, 16, 0) 65%),
-        linear-gradient(180deg, #0F151E 0%, #19131B 52%, #111314 100%);
-      border-color: rgba(224, 188, 122, 0.24);
-      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.55);
-    }
-
-    .horizon-svg {
+    .horizon-stage::before {
+      content: "";
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      background-image: radial-gradient(rgba(232, 201, 143, 0.16) 1px, transparent 1px);
+      background-size: 22px 22px;
+      mask-image: radial-gradient(90% 80% at 50% 20%, #000 25%, transparent 90%);
+      -webkit-mask-image: radial-gradient(90% 80% at 50% 20%, #000 25%, transparent 90%);
       pointer-events: none;
       z-index: 0;
     }
-    .horizon-content {
+    .horizon-inner {
       position: relative;
       z-index: 2;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
+      gap: 20px;
+    }
+    .hero-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
     }
     .horizon-kicker {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-      color: #1F4530;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(46, 89, 63, 0.22);
-      backdrop-filter: blur(12px);
-      padding: 5px 14px; border-radius: 999px;
-      box-shadow: 0 4px 14px rgba(26, 20, 23, 0.05);
-    }
-    [data-theme="dark"] .horizon-kicker {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.69rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
       color: #E8C98F;
-      background: rgba(24, 18, 22, 0.72);
-      border-color: rgba(224, 188, 122, 0.34);
     }
-
+    .kicker-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: #5EB482;
+      box-shadow: 0 0 8px rgba(94, 180, 130, 0.85);
+      display: inline-block;
+    }
     .horizon-title {
       font-family: var(--font-sans);
-      font-size: clamp(2.15rem, 4.6vw, 3.45rem);
+      font-size: clamp(1.8rem, 3.2vw, 2.55rem);
       font-weight: 700;
-      line-height: 1.07;
-      letter-spacing: -0.035em;
-      margin: 16px 0 12px;
-      color: #161817;
-      max-width: 780px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 8px 0 6px;
+      color: #FAF8F5;
     }
-    [data-theme="dark"] .horizon-title { color: #FAF8F5; }
     .horizon-title em {
       font-family: var(--font-serif);
       font-style: italic;
       font-weight: 600;
-      font-size: 1.12em;
-      color: #5B182C;
-    }
-    [data-theme="dark"] .horizon-title em { color: #E8C98F; }
-
-    .ai-emblem {
-      display: inline-flex; align-items: center; justify-content: center;
-      vertical-align: middle;
-      background: linear-gradient(145deg, #5B182C 0%, #26121A 100%);
-      color: #F6F4EF;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-weight: 700;
-      font-size: 0.56em;
-      padding: 4px 12px;
-      border-radius: 12px;
-      margin: 0 4px;
-      transform: rotate(-4deg) translateY(-3px);
-      box-shadow: 0 8px 20px rgba(91, 24, 44, 0.28), inset 0 1px 0 rgba(255,255,255,0.28);
-      border: 1px solid rgba(224, 188, 122, 0.45);
+      font-size: 1.14em;
+      color: #E8C98F;
+      letter-spacing: -0.01em;
     }
     .horizon-sub {
-      font-size: 0.96rem;
-      color: #38443E;
-      max-width: 580px;
-      line-height: 1.55;
+      font-size: 0.86rem;
+      color: rgba(246, 244, 239, 0.72);
+      max-width: 540px;
+      line-height: 1.48;
     }
-    [data-theme="dark"] .horizon-sub { color: rgba(246, 244, 239, 0.78); }
-
-    .horizon-cta-row {
-      display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
-      gap: 10px; margin: 20px 0 14px;
+    .hero-actions {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
     }
     .btn-hero-primary {
-      background: linear-gradient(135deg, #5B182C 0%, #3C0F1D 100%);
-      color: #FAF8F5; border: 1px solid rgba(224, 188, 122, 0.5);
-      font-weight: 700; padding: 11px 22px; border-radius: 999px;
-      box-shadow: 0 10px 26px rgba(91, 24, 44, 0.28);
+      background: linear-gradient(135deg, #EBD09B 0%, #C8A262 100%);
+      color: #161013; border: 1px solid rgba(255, 242, 214, 0.7);
+      font-weight: 700; padding: 9px 18px; border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(200, 162, 98, 0.28);
+      font-size: 0.83rem;
     }
-    .btn-hero-primary:hover { filter: brightness(1.1); background: linear-gradient(135deg, #6B1E35 0%, #481323 100%); }
-    [data-theme="dark"] .btn-hero-primary {
-      background: linear-gradient(135deg, #E3C184 0%, #C8A262 100%);
-      color: #1A1215; border-color: #F0D6A4;
-    }
+    .btn-hero-primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, #F3DCAC 0%, #D4AF6E 100%); }
     .btn-hero-glass {
-      background: rgba(255, 255, 255, 0.84);
-      color: #1A1417; border: 1px solid rgba(26, 20, 23, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: #FAF8F5; border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(12px);
-      padding: 10px 16px; border-radius: 999px; font-weight: 600;
+      padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 0.81rem;
     }
-    .btn-hero-glass:hover { background: #FFFFFF; }
-    [data-theme="dark"] .btn-hero-glass {
-      background: rgba(255, 255, 255, 0.09); color: #FAF8F5; border-color: rgba(255, 255, 255, 0.18);
-    }
-    [data-theme="dark"] .btn-hero-glass:hover { background: rgba(255, 255, 255, 0.16); }
+    .btn-hero-glass:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(224, 188, 122, 0.42); }
 
-    .horizon-trust {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
-      font-size: 0.76rem; font-weight: 600; color: #264835; margin-bottom: 24px;
+    /* 2-Column Luxury Smoked-Glass Bento (Above the Fold!) */
+    .hero-bento {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
     }
-    [data-theme="dark"] .horizon-trust { color: rgba(246, 244, 239, 0.72); }
-
-    /* Floating Glassmorphic Vault Command Deck Rising from the Botanical Hills */
-    .vault-command-card {
-      width: 100%;
-      text-align: left;
-      background: rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 22px 54px rgba(20, 36, 26, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      color: var(--text);
+    .glass-pane {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
-    [data-theme="dark"] .vault-command-card {
-      background: rgba(22, 18, 22, 0.88);
-      border-color: rgba(224, 188, 122, 0.24);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    .glass-pane-story {
+      background:
+        radial-gradient(85% 95% at 100% 0%, rgba(138, 36, 68, 0.34) 0%, transparent 62%),
+        rgba(255, 255, 255, 0.05);
+      border-color: rgba(224, 188, 122, 0.28);
     }
 
+    /* Dark Smoked-Glass Model Switcher inside Hero */
+    .model-bar-dark {
+      display: inline-flex; align-items: center; gap: 2px;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px; padding: 3px;
+    }
+    .model-bar-dark .model-pill { color: rgba(246, 244, 239, 0.65); font-size: 0.73rem; padding: 4px 10px; }
+    .model-bar-dark .model-pill:hover { color: #FAF8F5; }
+    .model-bar-dark .model-pill.active { background: #E8C98F; color: #161013; }
+
+    /* Telemetry 2x2 Smoked-Glass KPI Grid */
     .unwrap-metrics {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px; margin: 16px 0;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
     .unwrap-stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px 16px;
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 13px; padding: 13px 14px;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
-    .unwrap-stat:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .unwrap-stat-lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--text-muted); font-weight: 700; }
-    .unwrap-stat-val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; color: var(--text); }
-    .unwrap-stat-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .unwrap-stat:hover { transform: translateY(-1px); border-color: rgba(224, 188, 122, 0.42); background: rgba(255, 255, 255, 0.07); }
+    .unwrap-stat-lbl { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.10em; color: rgba(246, 244, 239, 0.56); font-weight: 700; }
+    .unwrap-stat-val { font-size: 1.38rem; font-weight: 700; margin-top: 3px; color: #FAF8F5; line-height: 1.15; }
+    .unwrap-stat-sub { font-size: 0.72rem; color: rgba(246, 244, 239, 0.60); margin-top: 3px; }
 
-    /* Visual Pocket-Money Split Bar ("5-Year-Old Simple" Status) */
+    /* Sleek Editorial Cashflow Split Meter (Zero Cartoon Emojis) */
     .pocket-bar-wrap {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 13px;
+      padding: 12px 14px;
       display: flex; flex-direction: column; gap: 8px;
     }
     .pocket-bar-track {
-      height: 12px; border-radius: 999px; background: var(--border);
+      height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.10);
       overflow: hidden; display: flex; gap: 2px;
     }
-    .pocket-seg-spent { background: var(--amber); height: 100%; transition: width 0.35s ease; }
-    .pocket-seg-kept { background: var(--sage); height: 100%; transition: width 0.35s ease; }
+    .pocket-seg-spent { background: linear-gradient(90deg, #D99B4E, #E8C98F); height: 100%; border-radius: 999px 0 0 999px; transition: width 0.35s ease; }
+    .pocket-seg-kept { background: linear-gradient(90deg, #4BA573, #69CE93); height: 100%; border-radius: 0 999px 999px 0; transition: width 0.35s ease; }
+    .legend-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 5px; vertical-align: middle; }
+
+    .hero-footnote {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.74rem; color: rgba(246, 244, 239, 0.62);
+    }
 
     /* 3-Second 1-Tap Emoji Logger (Kid-Friendly Simple Mode) */
     .quick-tap-box {
@@ -824,12 +819,12 @@
     .story-bar.active { background: #E0BC7A; }
     .story-hero-stat {
       font-family: var(--font-serif);
-      font-size: clamp(2rem, 4vw, 2.9rem);
-      font-weight: 600; color: #E8C98F; line-height: 1.05;
+      font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+      font-weight: 600; color: #E8C98F; line-height: 1.02;
     }
     .story-headline {
       font-family: var(--font-serif);
-      font-size: 1.65rem; font-weight: 600; color: #FAF8F5; margin: 6px 0 10px; line-height: 1.18;
+      font-size: 1.52rem; font-weight: 600; color: #FAF8F5; margin: 4px 0 8px; line-height: 1.16;
     }
     .story-body { font-size: 0.94rem; color: rgba(246, 244, 239, 0.88); line-height: 1.6; max-width: 680px; }
     .story-highlight {
@@ -876,16 +871,19 @@
     }
     @keyframes rvShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-    /* Interactive 30-Second Guided Tour Spotlight */
+    /* Interactive 30-Second Guided Tour Spotlight (Pixel-Locked, Scroll-Synced) */
+    #tourUnwrapBtn, #tourAdvisorCard, #tourQuickTapBox, #simVerdictBox, #tourPosterBtn {
+      scroll-margin-top: 88px;
+    }
     .tour-backdrop {
       position: fixed; inset: 0; z-index: 250; pointer-events: none; display: none;
     }
     .tour-backdrop.open { display: block; }
     .tour-highlight {
-      position: fixed; border-radius: 16px;
-      box-shadow: 0 0 0 4px #E0BC7A, 0 0 0 9999px rgba(14, 11, 14, 0.56);
-      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      position: fixed; border-radius: 14px;
+      box-shadow: 0 0 0 3px #E0BC7A, 0 0 0 9999px rgba(14, 11, 14, 0.54);
       pointer-events: none;
+      will-change: top, left, width, height;
     }
     .tour-card {
       position: fixed; right: 24px; bottom: 24px; width: min(390px, calc(100vw - 28px));
@@ -893,17 +891,38 @@
       border: 1.5px solid var(--gold); border-radius: 18px; padding: 20px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
       pointer-events: auto;
-      animation: rvFadeIn 0.2s ease-out;
+      animation: rvFadeIn 0.18s ease-out;
+    }
+    .tour-card-title {
+      font-family: var(--font-sans);
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      color: var(--text);
     }
 
+    .story-head-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      margin: 6px 0 8px;
+    }
     @media (max-width: 900px) {
-      .horizon-stage { padding: 24px 14px 18px; border-radius: 18px; }
-      .vault-command-card { padding: 16px; }
+      .horizon-stage { padding: 18px 14px 16px; border-radius: 18px; }
+      .hero-bento { grid-template-columns: 1fr; }
       .unwrap-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .story-grid { grid-template-columns: 1fr; }
       .mobile-nav { grid-template-columns: repeat(6, 1fr); }
       .tour-card { left: 14px; right: 14px; bottom: 78px; width: auto; }
       .tour-trigger-btn { display: none !important; }
+    }
+    @media (max-width: 600px) {
+      .story-head-row { grid-template-columns: 1fr; gap: 10px; }
+      .story-head-row > div { text-align: left !important; }
+      #cmdPaletteBtn { display: none !important; }
     }
   </style>
 </head>
@@ -927,12 +946,19 @@
       <nav class="top-nav" id="desktopTopNav" aria-label="Primary Workspaces"></nav>
 
       <div class="util-cluster">
-        <button class="icon-btn tour-trigger-btn" onclick="startGuidedTour()" title="Start 30-Second Guided Tour" aria-label="Start 30-Second Guided Tour" style="font-size:0.74rem;font-weight:700;width:auto;padding:0 11px;border-radius:var(--radius-pill);gap:5px;display:inline-flex;">▶ 30s Tour</button>
-        <button class="icon-btn" onclick="openCommandPalette()" title="Command Palette (⌘K / Ctrl+K)" aria-label="Open Command Palette" style="font-size:0.76rem;font-weight:700;width:auto;padding:0 9px;border-radius:var(--radius-pill);">⌘K</button>
-        <button class="icon-btn" id="topQuickAddBtn" onclick="openTxModal()" title="Quick Log (N)" aria-label="Quick Log Transaction">+</button>
-        <button class="icon-btn" id="topBlurBtn" onclick="togglePrivacyBlur()" title="Privacy Blur" aria-label="Toggle Privacy Blur">👁️</button>
-        <button class="icon-btn" id="topThemeBtn" onclick="toggleTheme()" title="Night Mode" aria-label="Toggle Night Mode">🌙</button>
-        <button class="icon-btn" onclick="openSettingsDrawer()" title="Settings & Backups" aria-label="Open Settings">⚙️</button>
+        <button class="icon-btn tour-trigger-btn" onclick="startGuidedTour()" title="Start 30-Second Guided Tour" aria-label="Start 30-Second Guided Tour" style="font-size:0.75rem;font-weight:600;width:auto;padding:0 12px;border-radius:var(--radius-pill);gap:5px;display:inline-flex;">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          30s Tour
+        </button>
+        <button class="icon-btn" id="cmdPaletteBtn" onclick="openCommandPalette()" title="Command Palette (Ctrl+K)" aria-label="Open Command Palette" style="font-size:0.74rem;font-weight:600;width:auto;padding:0 10px;border-radius:var(--radius-pill);letter-spacing:0.01em;">Ctrl K</button>
+        <button class="icon-btn" id="topQuickAddBtn" onclick="openTxModal()" title="Quick Log (N)" aria-label="Quick Log Transaction">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button class="icon-btn" id="topBlurBtn" onclick="togglePrivacyBlur()" title="Privacy Blur" aria-label="Toggle Privacy Blur"></button>
+        <button class="icon-btn" id="topThemeBtn" onclick="toggleTheme()" title="Night Mode" aria-label="Toggle Night Mode"></button>
+        <button class="icon-btn" onclick="openSettingsDrawer()" title="Settings & Backups" aria-label="Open Settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -1105,7 +1131,7 @@
       return prefix + '_' + Math.random().toString(36).slice(2, 9);
     }
 
-    /* Full 12-Month 2026 Sample State (Mathematically Consistent Arc + Authentic ~33% Savings Rate) */
+    /* Full 12-Month 2026 Sample State (100% Accounting-Reconciled: ΔNet Worth == Net Saved, Goals == Savings) */
     function getSampleState() {
       const curMK = getCurrentMonthKey();
       const { year: curYear, month: curMonthIdx } = parseMonthKey(curMK);
@@ -1118,13 +1144,14 @@
       const txs = [];
       const nwHistory = {};
 
-      // Realistic 2026 monthly expenses (~$45,500 total vs $69,000 income = ~34% savings rate)
-      const monthlyRent = 1750;
-      const monthlyGroc = [520, 495, 540, 560, 545, 580, 460, 550, 535, 530, 610, 380];
-      const monthlyDine = [245, 290, 265, 310, 295, 340, 460, 265, 240, 260, 355, 165];
-      const monthlyShop = [220, 185, 245, 290, 260, 310, 1680, 210, 240, 285, 840, 195];
-      const monthlyTran = [175, 165, 180, 185, 190, 205, 390, 180, 178, 185, 210, 115];
-      const monthlyUtil = [215, 210, 205, 198, 202, 225, 240, 238, 212, 205, 218, 195];
+      // 12-Month 2026 Cashflow: $69,000 Income - $46,354 Spent = $22,646 Net Saved (33% savings rate)
+      // July Kyoto Trip is a real -$521 deficit month so Net Worth dips cleanly by -$521 in July!
+      const monthlyRent = 1850;
+      const monthlyGroc = [540, 515, 555, 575, 560, 590, 480, 565, 545, 540, 620, 390];
+      const monthlyDine = [280, 310, 295, 340, 325, 360, 520, 290, 275, 295, 385, 180];
+      const monthlyShop = [340, 290, 380, 410, 360, 420, 2650, 320, 365, 410, 1120, 220];
+      const monthlyTran = [195, 185, 200, 210, 215, 225, 460, 200, 195, 205, 230, 125];
+      const monthlyUtil = [225, 220, 215, 208, 212, 235, 250, 248, 222, 215, 228, 195];
       const monthlyDebtPay = [520, 540, 560, 640, 660, 660, 480, 680, 680, 720, 680, 550];
       const shopLabels = [
         'Winter Essentials & Books', 'Home Desk Upgrade', 'Spring Wardrobe', 'Birthday Dinner & Gifts',
@@ -1132,12 +1159,31 @@
         'Autumn Jacket', 'Tech Accessories', 'Holiday & Black Friday Gifts', 'Holiday Host Gifts'
       ];
 
-      // Smooth, monotonic-with-July-dip Net Worth curve that lands EXACTLY on live accounts ($29,900 - $10,980 = $18,920)
-      const nwCurveAssets = [21400, 22150, 22920, 23880, 24840, 26120, 25640, 26580, 27460, 28320, 29110, 29900];
-      const nwCurveLiab   = [15280, 14920, 14540, 14110, 13680, 13240, 12960, 12520, 12090, 11640, 11260, 10980];
-
+      // Exact live accounts at end of Dec 2026: Assets $35,900 - Liabilities $10,980 = $24,920 Net Worth
+      const endAssets = 35900;
+      const endLiab = 10980;
       const maxMonth = Math.min(11, curMonthIdx);
+      const monthlyNets = [];
+      for (let m = 0; m <= maxMonth; m++) {
+        const isCurrent = m === maxMonth;
+        const salary = m >= 3 ? 5800 : 5200;
+        const inc = ((!isCurrent || todayDay >= 15) ? salary : (salary / 2)) + (m === 5 ? 1200 : 0);
+        const subs = isCurrent ? 0 : 111;
+        const exp = monthlyRent + monthlyUtil[m] + monthlyGroc[m] + monthlyDine[m] + monthlyTran[m] + monthlyShop[m] + subs;
+        monthlyNets.push(round2(inc - exp));
+      }
+      const totalYearNet = round2(monthlyNets.reduce((a, b) => a + b, 0));
+      const openingNW = round2((endAssets - endLiab) - totalYearNet); // Exact opening NW entering year ($2,274)
+      const totalDebtDelta = monthlyDebtPay.slice(0, maxMonth + 1).reduce((a, b) => a + b, 0);
+      const openingLiab = round2(endLiab + totalDebtDelta);
+      const openingAssets = round2(openingNW + openingLiab);
+
+      // Opening snapshot (Dec of prior year) ensures 12-month ΔNet Worth == EXACT Net Saved!
+      nwHistory[`${yr - 1}-12`] = { assets: openingAssets, liabilities: openingLiab, netWorth: openingNW };
+
       const rec0PaidMap = { [`${curMK}-01`]: 'tx_1' };
+      let runNW = openingNW;
+      let runLiab = openingLiab;
 
       for (let m = 0; m <= maxMonth; m++) {
         const mk = `${yr}-${pad2(m + 1)}`;
@@ -1227,13 +1273,15 @@
           isRoutineBill: false, excludeStats: false, tags: '#debtpay', notes: ''
         });
 
-        const aVal = isCurrent ? 29900 : nwCurveAssets[m];
-        const lVal = isCurrent ? 10980 : nwCurveLiab[m];
-        nwHistory[mk] = { assets: aVal, liabilities: lVal, netWorth: round2(aVal - lVal) };
+        runNW = round2(runNW + monthlyNets[m]);
+        runLiab = round2(runLiab - monthlyDebtPay[m]);
+        const runAssets = round2(runNW + runLiab);
+        nwHistory[mk] = { assets: runAssets, liabilities: runLiab, netWorth: runNW };
       }
 
       return {
         version: 2,
+        sampleVersion: 5,
         isSampleData: true,
         sampleBannerDismissed: false,
         lastBackupAt: null,
@@ -1264,18 +1312,18 @@
           { id: 'acc_chk',  name: 'Main Checking',      type: 'checking',   balance: 4250 },
           { id: 'acc_sav',  name: 'High-Yield Savings', type: 'savings',    balance: 10400 },
           { id: 'acc_cash', name: 'Cash Wallet',        type: 'cash',       balance: 250  },
-          { id: 'acc_inv',  name: 'Investment Index',   type: 'investment', balance: 15000 },
+          { id: 'acc_inv',  name: 'Investment Index',   type: 'investment', balance: 21000 },
           { id: 'acc_visa', name: 'Visa Rewards Card',  type: 'credit',     balance: 1280, creditLimit: 6500, apr: 21.9, minPayment: 85,  dueDay: 22 },
           { id: 'acc_auto', name: 'Auto Loan',          type: 'loan',       balance: 5500, apr: 6.5,  minPayment: 310, dueDay: 15 },
           { id: 'acc_stud', name: 'Student Loan',       type: 'loan',       balance: 4200, apr: 4.8,  minPayment: 120, dueDay: 25 }
         ],
         categories: [
-          { id: 'cat_rent', name: 'Rent & Housing',     group: 'bills',   budget: 1750, rollover: false, color: '#3B4D61' },
-          { id: 'cat_util', name: 'Utilities & Wifi',   group: 'bills',   budget: 220,  rollover: false, color: '#61768D' },
-          { id: 'cat_groc', name: 'Groceries',          group: 'needs',   budget: 560,  rollover: true,  color: '#2E593F' },
-          { id: 'cat_tran', name: 'Transit & Fuel',     group: 'needs',   budget: 195,  rollover: true,  color: '#4B7D5E' },
-          { id: 'cat_dine', name: 'Dining & Coffee',    group: 'wants',   budget: 290,  rollover: true,  color: '#9E6B24' },
-          { id: 'cat_shop', name: 'Shopping & Travel',  group: 'wants',   budget: 310,  rollover: true,  color: '#5B182C' },
+          { id: 'cat_rent', name: 'Rent & Housing',     group: 'bills',   budget: 1850, rollover: false, color: '#3B4D61' },
+          { id: 'cat_util', name: 'Utilities & Wifi',   group: 'bills',   budget: 230,  rollover: false, color: '#61768D' },
+          { id: 'cat_groc', name: 'Groceries',          group: 'needs',   budget: 580,  rollover: true,  color: '#2E593F' },
+          { id: 'cat_tran', name: 'Transit & Fuel',     group: 'needs',   budget: 210,  rollover: true,  color: '#4B7D5E' },
+          { id: 'cat_dine', name: 'Dining & Coffee',    group: 'wants',   budget: 320,  rollover: true,  color: '#9E6B24' },
+          { id: 'cat_shop', name: 'Shopping & Travel',  group: 'wants',   budget: 380,  rollover: true,  color: '#5B182C' },
           { id: 'cat_subs', name: 'Subscriptions',      group: 'bills',   budget: 120,  rollover: false, color: '#7D3A50' },
           { id: 'cat_save', name: 'Savings & Goals',    group: 'savings', budget: 750,  rollover: false, color: '#2A7C6F' },
           { id: 'cat_debt', name: 'Debt Paydown',       group: 'debt',    budget: 650,  rollover: false, color: '#C43E2F' }
@@ -1283,7 +1331,7 @@
         transactions: txs.reverse(),
         recurring: [
           { id: 'rec_0', name: 'Bi-Weekly Paycheck', amount: 2900, type: 'income', frequency: 'biweekly', dayOfMonth: 1, startDate: `${curMK}-01`, categoryId: '', accountId: 'acc_chk', isSubscription: false, paidMap: rec0PaidMap, simCancel: false },
-          { id: 'rec_1', name: 'Apartment Rent', amount: 1750, type: 'expense', frequency: 'monthly', dayOfMonth: 1,  categoryId: 'cat_rent', accountId: 'acc_chk',  isSubscription: false, paidMap: { [curMK]: 'tx_2' }, simCancel: false },
+          { id: 'rec_1', name: 'Apartment Rent', amount: 1850, type: 'expense', frequency: 'monthly', dayOfMonth: 1,  categoryId: 'cat_rent', accountId: 'acc_chk',  isSubscription: false, paidMap: { [curMK]: 'tx_2' }, simCancel: false },
           { id: 'rec_2', name: 'Fiber Internet & Utilities', amount: 195, type: 'expense', frequency: 'monthly', dayOfMonth: 5, categoryId: 'cat_util', accountId: 'acc_chk', isSubscription: false, paidMap: { [curMK]: 'tx_4' }, simCancel: false },
           { id: 'rec_4', name: 'Streaming 4K Bundle', amount: 24, type: 'expense', frequency: 'monthly', dayOfMonth: 14, categoryId: 'cat_subs', accountId: 'acc_visa', isSubscription: true,  paidMap: {}, simCancel: false },
           { id: 'rec_5', name: 'Cloud & Hi-Fi Music', amount: 18, type: 'expense', frequency: 'monthly', dayOfMonth: 19, categoryId: 'cat_subs', accountId: 'acc_visa', isSubscription: true,  paidMap: {}, simCancel: false },
@@ -1296,9 +1344,9 @@
           { id: 'emi_2', name: 'Camera Lens BNPL',     monthlyAmount: 65,  totalMonths: 6,  paidMonths: 4, accountId: 'acc_visa', categoryId: 'cat_shop', paidMap: {} }
         ],
         goals: [
-          { id: 'g_1', name: '6-Month Emergency Fund', saved: 7800, target: 10000, targetDate: `${targetYear}-08-01`, isPrimary: true },
+          { id: 'g_1', name: '6-Month Emergency Fund', saved: 7200, target: 10000, targetDate: `${targetYear}-08-01`, isPrimary: true },
           { id: 'g_2', name: 'Autumn Lisbon Sabbatical', saved: 2450, target: 4000, targetDate: `${targetYear}-10-15`, isPrimary: false },
-          { id: 'g_3', name: 'Car Maintenance Reserve', saved: 820, target: 1200, targetDate: `${targetYear}-12-01`, isPrimary: false }
+          { id: 'g_3', name: 'Car Maintenance Reserve', saved: 750, target: 1200, targetDate: `${targetYear}-12-01`, isPrimary: false }
         ],
         parkingLot: [
           { id: 'pk_1', name: 'Mechanical Keyboard', price: 185, parkedAt: Date.now() - 22 * 3600 * 1000, categoryId: 'cat_shop', accountId: 'acc_visa' }
@@ -1552,6 +1600,7 @@
 
       return {
         version: 2,
+        sampleVersion: Number(raw.sampleVersion) || 0,
         isSampleData: Boolean(raw.isSampleData),
         sampleBannerDismissed: Boolean(raw.sampleBannerDismissed),
         lastBackupAt: raw.lastBackupAt || null,
@@ -1580,6 +1629,8 @@
     let unwrapState = { loading: false, error: '', dossier: null, meta: null, slide: 0 };
     let advisorState = { loading: false, question: '', answer: '', meta: null, error: '' };
     let decideAiState = { loading: false, advice: null, meta: null, error: '' };
+    let planAiState = { loading: false, answer: '', meta: null, error: '' };
+    let debtAiState = { loading: false, answer: '', meta: null, error: '' };
     let quickTapPick = { id: 'food', label: 'Food & Snacks', icon: '🍕', type: 'expense', catId: 'cat_dine' };
     let tourState = { active: false, step: 0 };
 
@@ -1587,6 +1638,8 @@
       unwrapState = { loading: false, error: '', dossier: null, meta: null, slide: 0 };
       advisorState = { loading: false, question: '', answer: '', meta: null, error: '' };
       decideAiState = { loading: false, advice: null, meta: null, error: '' };
+      planAiState = { loading: false, answer: '', meta: null, error: '' };
+      debtAiState = { loading: false, answer: '', meta: null, error: '' };
     }
 
     function formatAiMarkdown(raw) {
@@ -1640,6 +1693,15 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.accounts) && parsed.settings) {
+            // Silently refresh outdated sample datasets so returning visitors see the fixed 12-month math
+            if (parsed.isSampleData === true && (Number(parsed.sampleVersion) || 0) < 5) {
+              const fresh = getSampleState();
+              if (parsed.settings.theme) fresh.settings.theme = parsed.settings.theme;
+              if (parsed.settings.accent) fresh.settings.accent = parsed.settings.accent;
+              if (parsed.settings.a11yLarge) fresh.settings.a11yLarge = parsed.settings.a11yLarge;
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh)); } catch (e) {}
+              return fresh;
+            }
             return normalizeAndMigrateState(parsed);
           }
         }
@@ -2213,7 +2275,8 @@
     }
 
     function renderNetWorthTrendSVG() {
-      const keys = Object.keys(state.netWorthHistory).sort();
+      const allKeys = Object.keys(state.netWorthHistory).sort();
+      const keys = allKeys.length > 12 ? allKeys.slice(-12) : allKeys;
       if (keys.length < 2) return '<p class="surface-sub">Snapshot Net Worth during your Monthly Reset to build your trend line.</p>';
       const pts = keys.map(k => ({ k, v: state.netWorthHistory[k].netWorth }));
       const minV = Math.min(...pts.map(p => p.v));
@@ -2242,7 +2305,7 @@
               <circle cx="${c.x}" cy="${c.y}" r="${c.v === maxV || c.v === minV ? 5 : 4}" fill="${c.v === maxV ? 'var(--sage)' : 'var(--surface)'}" stroke="var(--sage)" stroke-width="2">
                 <title>${esc(safeChartTip(`${formatMonthLabel(c.k)}: ${fmt(c.v)}`))}</title>
               </circle>
-              <text x="${c.x}" y="${h - 6}" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">${formatMonthLabel(c.k, true)}</text>
+              <text x="${c.x}" y="${h - 6}" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">${coords.length > 6 ? SHORT_MONTHS[parseMonthKey(c.k).month] : formatMonthLabel(c.k, true)}</text>
             </g>`).join('')}
         </svg>`;
     }
@@ -2301,8 +2364,16 @@
 
       const tbT = document.getElementById('topThemeBtn');
       const tbB = document.getElementById('topBlurBtn');
-      if (tbT) tbT.textContent = dark ? '☀️' : '🌙';
-      if (tbB) tbB.textContent = privacyBlur ? '🙈' : '👁️';
+      if (tbT) {
+        tbT.innerHTML = dark
+          ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>'
+          : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      }
+      if (tbB) {
+        tbB.innerHTML = privacyBlur
+          ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+          : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+      }
 
       const sw = document.getElementById('settingsThemeSwitch');
       if (sw) sw.checked = dark;
@@ -2329,7 +2400,7 @@
     function renderTopBanners() {
       const el = document.getElementById('topBanners');
       let html = '';
-      if (state.isSampleData && !state.sampleBannerDismissed) {
+      if (state.isSampleData && !state.sampleBannerDismissed && currentView !== 'unwrapped') {
         html += `
           <div class="banner banner-sample">
             <div><strong>Exploring Jordan’s Sample Data</strong> — Test any button freely, then run the 60-second setup wizard.</div>
@@ -2399,9 +2470,16 @@
       const subsYearly = round2(subsMonthly * 12);
 
       const nwKeys = Object.keys(state.netWorthHistory).filter(k => k.startsWith(String(year))).sort();
-      const curMetrics = getMonthMetrics(getActiveCycleKey());
-      const nwStart = nwKeys.length ? state.netWorthHistory[nwKeys[0]].netWorth : curMetrics.netWorth;
-      const nwEnd = curMetrics.netWorth;
+      const activeCycleMK = getActiveCycleKey();
+      const activeYear = parseMonthKey(activeCycleMK).year;
+      const curMetrics = getMonthMetrics(activeCycleMK);
+      const priorDecKey = `${year - 1}-12`;
+      const nwEnd = (year === activeYear)
+        ? curMetrics.netWorth
+        : (nwKeys.length ? state.netWorthHistory[nwKeys[nwKeys.length - 1]].netWorth : 0);
+      const nwStart = state.netWorthHistory[priorDecKey]
+        ? state.netWorthHistory[priorDecKey].netWorth
+        : (nwKeys.length ? state.netWorthHistory[nwKeys[0]].netWorth : nwEnd);
       const nwGrowth = round2(nwEnd - nwStart);
 
       const resistedYear = state.resistedLog.filter(r => !r.date || r.date.startsWith(String(year)));
@@ -2441,15 +2519,80 @@
       };
     }
 
-    window.setAiProvider = (p) => {
+    window.setAiProvider = (p, autoUnwrap = false) => {
       aiProvider = p;
       render();
+      if (autoUnwrap && !unwrapState.loading) {
+        triggerAiUnwrap(false, false);
+      }
     };
 
-    window.triggerAiUnwrap = async (forceRefresh = false) => {
+    window.runPlanAiAudit = async () => {
+      planAiState = { loading: true, answer: '', meta: null, error: '' };
+      render();
+      try {
+        const year = parseMonthKey(state.settings.selectedMonth).year;
+        const summary = buildAnnualSummary(year);
+        const res = await fetch('/api/ai-advisor', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            provider: aiProvider,
+            mode: 'chat',
+            question: `Audit my budget envelopes and ${summary.subscriptions.length} subscriptions (${fmt(summary.subsYearly)}/yr). Give me 3 exact monthly cuts or reallocations with dollar amounts to boost my savings rate next month.`,
+            context: summary
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        planAiState = { loading: false, answer: data.answer, meta: data.meta, error: '' };
+        render();
+      } catch (err) {
+        planAiState = { loading: false, answer: '', meta: null, error: `AI Plan Audit requires live Netlify AI Gateway (${err.message}).` };
+        render();
+      }
+    };
+
+    window.runDebtAiCoach = async () => {
+      debtAiState = { loading: true, answer: '', meta: null, error: '' };
+      render();
+      try {
+        const year = parseMonthKey(state.settings.selectedMonth).year;
+        const summary = buildAnnualSummary(year);
+        const res = await fetch('/api/ai-advisor', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            provider: aiProvider,
+            mode: 'chat',
+            question: `Analyze my exact debts (${summary.debts.map(d => `${d.name} ${fmt(d.balance)} at ${d.apr}% APR`).join(', ')}) with ${fmt(debtExtra)}/mo extra payment using ${debtStrategy} strategy. Give me a crisp 3-step payoff action plan.`,
+            context: summary
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        debtAiState = { loading: false, answer: data.answer, meta: data.meta, error: '' };
+        render();
+      } catch (err) {
+        debtAiState = { loading: false, answer: '', meta: null, error: `AI Debt Strategy requires live Netlify AI Gateway (${err.message}).` };
+        render();
+      }
+    };
+
+    window.tryAiSmartSample = (sampleText) => {
+      const mi = document.getElementById('magicBoxInput');
+      const mb = document.getElementById('magicBoxBtn');
+      if (mi && mb) {
+        aiSmartParseMode = true;
+        mi.value = sampleText;
+        mb.click();
+      }
+    };
+
+    window.triggerAiUnwrap = async (forceRefresh = false, autoScroll = true) => {
       const year = parseMonthKey(state.settings.selectedMonth).year;
       const summary = buildAnnualSummary(year);
-      const cacheKey = `rv_unwrap_${year}_${aiProvider}_${state.transactions.length}_${summary.totalSpent}`;
+      const cacheKey = `rv_unwrap_${year}_${aiProvider}_${state.transactions.length}_${summary.totalIncome}_${summary.totalSpent}_${summary.netWorthEnd}_${summary.subsYearly}`;
       if (!forceRefresh) {
         try {
           const cached = sessionStorage.getItem(cacheKey);
@@ -2457,6 +2600,7 @@
             const parsed = JSON.parse(cached);
             unwrapState = { loading: false, error: '', dossier: parsed.dossier, meta: parsed.meta, slide: 0 };
             render();
+            if (autoScroll) setTimeout(() => { document.querySelector('.story-deck')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
             return;
           }
         } catch (e) {}
@@ -2478,11 +2622,12 @@
         unwrapState = { loading: false, error: '', dossier: data.dossier, meta: data.meta, slide: 0 };
         try { sessionStorage.setItem(cacheKey, JSON.stringify({ dossier: data.dossier, meta: data.meta })); } catch (e) {}
         render();
+        if (autoScroll) setTimeout(() => { document.querySelector('.story-deck')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60);
         showToast(`✨ ${year} Unwrapped via Netlify AI Gateway (${data.meta.model})`);
       } catch (err) {
         unwrapState = {
           loading: false,
-          error: `Live AI Gateway unavailable here (${err.message}). Deploy on Netlify (Credit-based plan) to activate zero-key AI Gateway.`,
+          error: location.protocol === 'file:' ? 'Local file preview — push to GitHub to activate live zero-key Netlify AI Gateway on renevoir.netlify.app.' : `Live AI Gateway unavailable (${err.message}).`,
           dossier: buildLocalFallbackDossier(summary),
           meta: { providerLabel: 'Local Preview Fallback', model: 'offline-engine', latencyMs: 12 },
           slide: 0
@@ -2550,8 +2695,10 @@
     }
 
     window.setUnwrapSlide = (idx) => {
-      if (!unwrapState.dossier) return;
-      const max = unwrapState.dossier.slides.length - 1;
+      const yr = parseMonthKey(state.settings.selectedMonth).year;
+      const deck = unwrapState.dossier || buildLocalFallbackDossier(buildAnnualSummary(yr));
+      if (!deck || !Array.isArray(deck.slides) || !deck.slides.length) return;
+      const max = deck.slides.length - 1;
       unwrapState.slide = Math.max(0, Math.min(max, idx));
       render();
     };
@@ -2875,7 +3022,7 @@
         selector: '#tourUnwrapBtn',
         kicker: 'STEP 1 OF 5 • NETLIFY AI GATEWAY',
         title: '1-Click 2026 Financial Year in Review',
-        body: 'Click "Unwrap My 2026 with AI" to send 12 months of local cashflow to Netlify AI Gateway and generate an interactive 5-chapter story deck — zero API keys required.'
+        body: 'Click "Unwrap 2026 with AI" to send 12 months of local cashflow to Netlify AI Gateway and generate an interactive 5-chapter story deck — zero API keys required.'
       },
       {
         view: 'unwrapped',
@@ -2907,6 +3054,51 @@
       }
     ];
 
+    let _tourRafId = null;
+
+    function syncTourHighlightRect() {
+      if (!tourState.active) return;
+      const hl = document.getElementById('tourHighlight');
+      const st = TOUR_STEPS[tourState.step];
+      const target = st ? document.querySelector(st.selector) : null;
+      if (!hl || !target) {
+        if (hl) hl.style.display = 'none';
+        return;
+      }
+      const r = target.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0 || r.bottom < 0 || r.top > window.innerHeight) {
+        hl.style.display = 'none';
+        return;
+      }
+      const pad = 6;
+      const topbarH = 62;
+      const top = Math.max(topbarH, r.top - pad);
+      const bottom = Math.min(window.innerHeight - 8, r.bottom + pad);
+      const left = Math.max(6, r.left - pad);
+      const right = Math.min(window.innerWidth - 6, r.right + pad);
+      const h = Math.max(24, bottom - top);
+      const w = Math.max(24, right - left);
+      hl.style.display = 'block';
+      hl.style.top = `${top}px`;
+      hl.style.left = `${left}px`;
+      hl.style.width = `${w}px`;
+      hl.style.height = `${h}px`;
+    }
+
+    function startTourSyncLoop() {
+      stopTourSyncLoop();
+      const tick = () => {
+        if (!tourState.active) return;
+        syncTourHighlightRect();
+        _tourRafId = requestAnimationFrame(tick);
+      };
+      _tourRafId = requestAnimationFrame(tick);
+    }
+
+    function stopTourSyncLoop() {
+      if (_tourRafId) { cancelAnimationFrame(_tourRafId); _tourRafId = null; }
+    }
+
     window.startGuidedTour = (stepIdx = 0) => {
       tourState = { active: true, step: stepIdx };
       const st = TOUR_STEPS[stepIdx];
@@ -2914,11 +3106,12 @@
         currentView = st.view;
         render();
       }
-      setTimeout(() => positionTourSpotlight(), 60);
+      positionTourSpotlight();
     };
 
     window.endGuidedTour = () => {
       tourState.active = false;
+      stopTourSyncLoop();
       const bd = document.getElementById('tourBackdrop');
       if (bd) bd.classList.remove('open');
     };
@@ -2933,16 +3126,14 @@
       bd.classList.add('open');
 
       if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setTimeout(() => {
-          const r = target.getBoundingClientRect();
-          const pad = 8;
-          hl.style.display = 'block';
-          hl.style.top = `${Math.max(8, r.top - pad)}px`;
-          hl.style.left = `${Math.max(8, r.left - pad)}px`;
-          hl.style.width = `${Math.min(window.innerWidth - 16, r.width + pad * 2)}px`;
-          hl.style.height = `${Math.min(window.innerHeight - 16, r.height + pad * 2)}px`;
-        }, 260);
+        // Instant scroll ensures zero mid-animation drift on Chrome/Windows
+        target.scrollIntoView({ behavior: 'auto', block: 'center' });
+        const r = target.getBoundingClientRect();
+        if (r.top < 74) {
+          window.scrollBy(0, r.top - 84);
+        }
+        syncTourHighlightRect();
+        startTourSyncLoop();
       } else {
         hl.style.display = 'none';
       }
@@ -2953,7 +3144,7 @@
           <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.12em;color:var(--accent);">${st.kicker}</span>
           <button class="btn btn-sm btn-ghost" onclick="endGuidedTour()" aria-label="Close Tour">✕</button>
         </div>
-        <h3 style="font-family:var(--font-serif);font-size:1.35rem;margin-bottom:6px;">${st.title}</h3>
+        <h3 class="tour-card-title">${st.title}</h3>
         <p style="font-size:0.84rem;color:var(--text-muted);line-height:1.55;margin-bottom:14px;">${st.body}</p>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <button class="btn btn-sm btn-ghost" onclick="endGuidedTour()">Skip</button>
@@ -2966,7 +3157,8 @@
         </div>
       `;
     }
-    window.addEventListener('resize', () => { if (tourState.active) positionTourSpotlight(); });
+    window.addEventListener('resize', syncTourHighlightRect, { passive: true });
+    window.addEventListener('scroll', syncTourHighlightRect, { passive: true });
 
     /* 3-Second Kid-Friendly Quick Tap Logger */
     const QUICK_TAP_ITEMS = [
@@ -3005,195 +3197,204 @@
       });
     };
 
+    function renderHeroSparklineSVG(year) {
+      const keys = Object.keys(state.netWorthHistory).filter(k => k.startsWith(String(year))).sort();
+      if (keys.length < 2) return '';
+      const vals = keys.map(k => state.netWorthHistory[k].netWorth);
+      const minV = Math.min(...vals), maxV = Math.max(...vals);
+      const span = Math.max(1, maxV - minV);
+      const w = 110, h = 24;
+      const pts = vals.map((v, i) => `${((i / (vals.length - 1)) * w).toFixed(1)},${(h - 3 - ((v - minV) / span) * (h - 6)).toFixed(1)}`).join(' ');
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block;margin-top:4px;overflow:visible;" aria-hidden="true"><polyline fill="none" stroke="#69CE93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
+    }
+
     function renderUnwrapped() {
       const year = parseMonthKey(state.settings.selectedMonth).year;
       const nextYear = year + 1;
       const s = buildAnnualSummary(year);
-      const d = unwrapState.dossier;
+      const d = unwrapState.dossier || buildLocalFallbackDossier(s);
+      const isLiveAi = Boolean(unwrapState.dossier && unwrapState.meta && unwrapState.meta.model !== 'offline-engine');
       const curSlide = d && d.slides ? d.slides[unwrapState.slide] : null;
       const spentPct = s.totalIncome > 0 ? Math.min(100, Math.round((s.totalSpent / s.totalIncome) * 100)) : 0;
       const keptPct = s.totalIncome > 0 ? Math.max(0, 100 - spentPct) : 0;
-      const dark = state.settings.theme === 'dark';
 
-      const providerPills = () => `
-        <div class="model-bar" role="group" aria-label="Select AI Gateway Model">
-          <button class="model-pill ${aiProvider==='gemini'?'active':''}" onclick="setAiProvider('gemini')">Gemini 3.8</button>
-          <button class="model-pill ${aiProvider==='claude'?'active':''}" onclick="setAiProvider('claude')">Claude 5.5</button>
-          <button class="model-pill ${aiProvider==='openai'?'active':''}" onclick="setAiProvider('openai')">GPT-6.1</button>
+      const providerPills = (autoSwitch = false, darkStyle = false) => `
+        <div class="${darkStyle ? 'model-bar-dark' : 'model-bar'}" role="group" aria-label="Select AI Gateway Model">
+          <button class="model-pill ${aiProvider==='gemini'?'active':''}" onclick="setAiProvider('gemini', ${autoSwitch})">Gemini 3.8</button>
+          <button class="model-pill ${aiProvider==='claude'?'active':''}" onclick="setAiProvider('claude', ${autoSwitch})">Claude 5.5</button>
+          <button class="model-pill ${aiProvider==='openai'?'active':''}" onclick="setAiProvider('openai', ${autoSwitch})">GPT-6.1</button>
         </div>`;
 
       return `
         <div class="stack">
-          <!-- FRAMER-GRADE BOTANICAL HORIZON HERO STAGE -->
+          <!-- LUXURY OBSIDIAN-BORDEAUX EDITORIAL HERO BENTO (100% ABOVE THE FOLD) -->
           <section class="horizon-stage" aria-label="${year} Financial Year in Review">
-            <!-- Lush Botanical Rolling Hills Vector Horizon -->
-            <svg class="horizon-svg" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-              <defs>
-                <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="${dark ? '#203C2E' : '#7DB360'}" stop-opacity="${dark ? '0.55' : '0.82'}"/>
-                  <stop offset="100%" stop-color="${dark ? '#111F18' : '#3E7144'}" stop-opacity="${dark ? '0.85' : '0.92'}"/>
-                </linearGradient>
-                <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="${dark ? '#183024' : '#4D864B'}" stop-opacity="${dark ? '0.85' : '0.94'}"/>
-                  <stop offset="100%" stop-color="${dark ? '#0D1712' : '#254C33'}" stop-opacity="1"/>
-                </linearGradient>
-              </defs>
-              <!-- Soft clouds in light mode -->
-              ${!dark ? `
-                <ellipse cx="190" cy="110" rx="130" ry="34" fill="#FFFFFF" opacity="0.58"/>
-                <ellipse cx="990" cy="95" rx="150" ry="38" fill="#FFFFFF" opacity="0.52"/>
-              ` : ''}
-              <!-- Rolling Botanical Hills -->
-              <path d="M0,620 L0,430 C210,330 390,485 620,415 C840,348 1020,320 1200,400 L1200,620 Z" fill="url(#hillBack)"/>
-              <path d="M0,620 L0,490 C190,410 380,530 610,495 C830,460 1010,395 1200,468 L1200,620 Z" fill="url(#hillFront)"/>
-            </svg>
-
-            <div class="horizon-content">
-              <span class="horizon-kicker">✦ RENEVOIR • ${year} YEAR IN REVIEW • NETLIFY AI GATEWAY</span>
-              <h1 class="horizon-title">
-                Your ${year} <span class="ai-emblem">AI</span> Money, <em>quietly mastered.</em>
-              </h1>
-              <p class="horizon-sub">
-                See where every dollar stood across ${year} in 3 seconds — then let <strong>Netlify AI Gateway</strong> craft your 5-chapter Unwrapped story across Gemini, Claude &amp; GPT with zero API keys.
-              </p>
-
-              <div class="horizon-cta-row">
-                <button id="tourUnwrapBtn" class="btn btn-hero-primary" onclick="triggerAiUnwrap(false)" ${unwrapState.loading ? 'disabled' : ''}>
-                  ${unwrapState.loading ? `✨ Crafting Your ${year} Dossier...` : `✨ Unwrap My ${year} with AI`}
-                </button>
-                <button class="btn btn-hero-glass" onclick="startGuidedTour(0)">▶ 30s Judge Tour</button>
-                <button id="tourPosterBtn" class="btn btn-hero-glass" onclick="downloadAnnualWrappedPNG()">⬇ 9:16 Wrapped Poster</button>
-                <button class="btn btn-hero-glass" onclick="openCsvImportModal()">⬆ Upload ${year} CSV</button>
+            <div class="horizon-inner">
+              <!-- Compact Editorial Header Bar -->
+              <div class="hero-header-bar">
+                <div>
+                  <span class="horizon-kicker"><span class="kicker-dot" aria-hidden="true"></span> RENEVOIR · ${year} YEAR IN REVIEW · NETLIFY AI GATEWAY</span>
+                  <h1 class="horizon-title">Your ${year} Money, <em>quietly mastered.</em></h1>
+                  <p class="horizon-sub">12 months of local wealth intelligence synthesized live by Netlify AI Gateway across Gemini, Claude &amp; GPT — zero API keys.</p>
+                </div>
+                <div class="hero-actions">
+                  <button id="tourUnwrapBtn" class="btn btn-hero-primary" onclick="triggerAiUnwrap(true)" ${unwrapState.loading ? 'disabled' : ''}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/></svg>
+                    ${unwrapState.loading ? `Unwrapping ${year}...` : `Unwrap ${year} with AI`}
+                  </button>
+                  <button id="tourPosterBtn" class="btn btn-hero-glass" onclick="downloadAnnualWrappedPNG()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    9:16 Poster
+                  </button>
+                  <button class="btn btn-hero-glass" onclick="openCsvImportModal()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    Upload CSV
+                  </button>
+                </div>
               </div>
 
-              <div class="horizon-trust">
-                <span>✦ Zero API Keys (Netlify AI Gateway)</span>
-                <span>✦ 100% Local Private Vault</span>
-                <span>✦ Built for 3-Second Daily Clarity</span>
-              </div>
-
-              <!-- FLOATING GLASSMORPHIC VAULT COMMAND CARD -->
-              <div class="vault-command-card">
-                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:4px;">
+              <!-- 2-Column Smoked-Glass Bento: Left = Live AI 5-Chapter Story Deck | Right = Reconciled Telemetry -->
+              <div class="hero-bento">
+                <!-- LEFT: LIVE AI UNWRAPPED STORY DECK (ALWAYS VISIBLE ABOVE THE FOLD) -->
+                <div class="glass-pane glass-pane-story story-deck" style="margin-top:0;background:radial-gradient(90% 100% at 100% 0%, rgba(155, 42, 76, 0.36) 0%, transparent 62%), rgba(255,255,255,0.04);" aria-live="polite">
                   <div>
-                    <div class="kpi-label">${esc(state.settings.userName)}’s ${year} Wealth Command</div>
-                    <div style="font-size:0.84rem;color:var(--text-muted);">${s.monthsTracked} months tracked • Live net worth ${moneySpan(s.netWorthEnd)}</div>
-                  </div>
-                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    ${providerPills()}
-                    <button class="btn btn-sm btn-ghost" onclick="goView('today')">Open Daily Vault →</button>
-                  </div>
-                </div>
-
-                <!-- 4 Core Annual KPIs -->
-                <div class="unwrap-metrics">
-                  <div class="unwrap-stat">
-                    <div class="unwrap-stat-lbl">Net Worth Shift</div>
-                    <div class="unwrap-stat-val" style="color:var(--sage);">${moneySpan(s.netWorthGrowth, '', true)}</div>
-                    <div class="unwrap-stat-sub">Now ${moneySpan(s.netWorthEnd)}</div>
-                  </div>
-                  <div class="unwrap-stat">
-                    <div class="unwrap-stat-lbl">${year} Savings Rate</div>
-                    <div class="unwrap-stat-val" style="color:var(--accent);">${s.savingsRate}%</div>
-                    <div class="unwrap-stat-sub">${moneySpan(s.netSaved)} kept</div>
-                  </div>
-                  <div class="unwrap-stat">
-                    <div class="unwrap-stat-lbl">Debt Cleared</div>
-                    <div class="unwrap-stat-val">${moneySpan(s.totalDebtPaid)}</div>
-                    <div class="unwrap-stat-sub">${s.debts.length} active balances</div>
-                  </div>
-                  <div class="unwrap-stat">
-                    <div class="unwrap-stat-lbl">Impulses Resisted</div>
-                    <div class="unwrap-stat-val" style="color:var(--amber);">${moneySpan(s.resistedTotal)}</div>
-                    <div class="unwrap-stat-sub">${s.resistedCount} wins • ${s.resistedHours} work hrs</div>
-                  </div>
-                </div>
-
-                <!-- Plain-English Visual Pocket-Money Split Bar -->
-                <div class="pocket-bar-wrap">
-                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:0.82rem;">
-                    <strong>Where Your ${year} Money Went:</strong>
-                    <span style="color:var(--text-muted);">
-                      ${s.totalIncome > 0
-                        ? `Out of every ${s.currencySymbol}100 earned, you spent <strong>${s.currencySymbol}${spentPct}</strong> and kept <strong style="color:var(--sage);">${s.currencySymbol}${keptPct}</strong>.`
-                        : 'Log your first entry or upload a CSV to see your visual split.'}
-                    </span>
-                  </div>
-                  <div class="pocket-bar-track" aria-label="Income spent vs kept bar">
-                    <div class="pocket-seg-spent" style="width:${spentPct}%;" title="Spent ${spentPct}%"></div>
-                    <div class="pocket-seg-kept" style="width:${keptPct}%;" title="Kept ${keptPct}%"></div>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--text-muted);flex-wrap:wrap;gap:8px;">
-                    <span>🟡 Money Spent: ${moneySpan(s.totalSpent)} (${spentPct}%)</span>
-                    <span>🟢 Money Kept: ${moneySpan(s.netSaved)} (${keptPct}%)</span>
-                    <span>💰 Total Earned: ${moneySpan(s.totalIncome)}</span>
-                  </div>
-                </div>
-
-                ${unwrapState.loading ? `
-                  <div class="story-deck stack" style="gap:12px;">
-                    <div style="font-size:0.78rem;letter-spacing:0.1em;color:#E0BC7A;text-transform:uppercase;font-weight:700;">Connecting to Netlify AI Gateway (${aiProvider.toUpperCase()})...</div>
-                    <div class="ai-shimmer" style="width:65%;height:24px;"></div>
-                    <div class="ai-shimmer" style="width:92%;"></div>
-                    <div class="ai-shimmer" style="width:80%;"></div>
-                  </div>` : ''}
-
-                ${!unwrapState.loading && curSlide ? `
-                  <div class="story-deck" aria-live="polite">
-                    <div class="story-bars">
-                      ${d.slides.map((_, idx) => `<div class="story-bar ${idx <= unwrapState.slide ? 'active' : ''}" onclick="setUnwrapSlide(${idx})" title="Slide ${idx+1}"></div>`).join('')}
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+                      ${isLiveAi
+                        ? `<span style="font-size:0.71rem;color:#E8C98F;background:rgba(224,188,122,0.12);border:1px solid rgba(224,188,122,0.34);padding:3px 10px;border-radius:999px;font-weight:600;">⚡ Netlify AI Gateway · ${esc(unwrapState.meta.model)} · ${(unwrapState.meta.latencyMs/1000).toFixed(1)}s</span>`
+                        : `<span style="font-size:0.71rem;color:rgba(246,244,239,0.72);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);padding:3px 10px;border-radius:999px;font-weight:600;">${unwrapState.loading ? `Connecting to ${aiProvider.toUpperCase()} via Netlify AI Gateway...` : 'Interactive Dossier Preview · Click Unwrap for Live AI'}</span>`}
+                      ${providerPills(true, true)}
                     </div>
 
-                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                    ${unwrapState.loading ? `
+                      <div class="stack" style="gap:11px;padding:18px 0;">
+                        <div class="ai-shimmer" style="width:42%;height:12px;"></div>
+                        <div class="ai-shimmer" style="width:78%;height:26px;"></div>
+                        <div class="ai-shimmer" style="width:94%;"></div>
+                        <div class="ai-shimmer" style="width:84%;"></div>
+                        <div class="ai-shimmer" style="width:60%;height:34px;margin-top:6px;"></div>
+                      </div>` : (curSlide ? `
+                      <div class="story-bars" style="margin-bottom:14px;">
+                        ${d.slides.map((_, idx) => `<div class="story-bar ${idx <= unwrapState.slide ? 'active' : ''}" onclick="setUnwrapSlide(${idx})" title="Chapter ${idx+1}"></div>`).join('')}
+                      </div>
+
+                      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px;">
+                        <span style="font-size:0.68rem;letter-spacing:0.14em;color:#E0BC7A;font-weight:700;">${esc(curSlide.kicker || `CHAPTER ${unwrapState.slide + 1}`)}</span>
+                        <span style="font-size:0.74rem;color:rgba(246,244,239,0.68);">Archetype: <strong style="color:#FAF8F5;">${esc(d.archetype?.title || '')}</strong></span>
+                      </div>
+
+                      <div class="story-head-row">
+                        <h2 class="story-headline" style="margin:0;">${esc(curSlide.headline)}</h2>
+                        <div style="background:rgba(0,0,0,0.28);border:1px solid rgba(224,188,122,0.28);border-radius:12px;padding:10px 14px;text-align:right;min-width:112px;">
+                          <div class="story-hero-stat num money" style="font-size:1.75rem;">${esc(curSlide.heroStat || '')}</div>
+                          <div style="font-size:0.65rem;color:rgba(246,244,239,0.66);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;">${esc(curSlide.heroLabel || '')}</div>
+                        </div>
+                      </div>
+
+                      <p class="story-body" style="font-size:0.87rem;">${esc(curSlide.story)}</p>
+                      ${curSlide.highlight ? `<div class="story-highlight" style="margin-top:10px;padding:8px 12px;font-size:0.8rem;">✦ ${esc(curSlide.highlight)}</div>` : ''}
+                      ${Array.isArray(curSlide.moves) ? `
+                        <div class="story-moves" style="margin-top:10px;gap:6px;">
+                          ${curSlide.moves.map((mv, i) => `<div class="story-move" style="padding:8px 11px;font-size:0.8rem;"><strong style="color:#E0BC7A;">0${i+1}</strong><span>${esc(mv)}</span></div>`).join('')}
+                        </div>` : ''}
+                      ${unwrapState.error ? `<div style="margin-top:8px;font-size:0.73rem;color:#E8A5B8;">${esc(unwrapState.error)}</div>` : ''}
+                    ` : '')}
+                  </div>
+
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,0.10);flex-wrap:wrap;gap:8px;">
+                    <span style="font-size:0.74rem;color:rgba(246,244,239,0.62);">Chapter ${unwrapState.slide + 1} of ${d.slides.length} · ← / → keys</span>
+                    <div style="display:flex;gap:6px;">
+                      <button class="btn btn-sm btn-vault-ghost" onclick="setUnwrapSlide(${unwrapState.slide - 1})" ${unwrapState.slide === 0 ? 'disabled' : ''}>← Prev</button>
+                      <button class="btn btn-sm btn-gold" onclick="setUnwrapSlide(${unwrapState.slide + 1})" ${unwrapState.slide >= d.slides.length - 1 ? 'disabled' : ''}>Next Chapter →</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- RIGHT: LIVE 2026 TELEMETRY & CASHFLOW SPLIT (MATCHING SMOKED GLASS) -->
+                <div class="glass-pane">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
                       <div>
-                        <span style="font-size:0.72rem;letter-spacing:0.14em;color:#E0BC7A;font-weight:700;">${esc(curSlide.kicker || `CHAPTER ${unwrapState.slide + 1}`)}</span>
-                        <div style="font-size:0.78rem;color:rgba(246,244,239,0.72);margin-top:2px;">Archetype: <strong style="color:#FAF8F5;">${esc(d.archetype?.title || '')}</strong> • ${esc(d.archetype?.badge || '')}</div>
+                        <div style="font-size:0.68rem;text-transform:uppercase;letter-spacing:0.12em;color:#E8C98F;font-weight:700;">${esc(state.settings.userName)}’s ${year} Telemetry</div>
+                        <div style="font-size:0.76rem;color:rgba(246,244,239,0.62);">${s.monthsTracked} months reconciled · Net worth ${moneySpan(s.netWorthEnd)}</div>
                       </div>
-                      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                        ${unwrapState.meta ? `<span style="font-size:0.72rem;color:#E8C98F;background:rgba(224,188,122,0.12);border:1px solid rgba(224,188,122,0.32);padding:3px 10px;border-radius:999px;">⚡ Netlify AI Gateway • ${esc(unwrapState.meta.model)} • ${(unwrapState.meta.latencyMs/1000).toFixed(1)}s</span>` : ''}
-                        <button class="btn btn-sm btn-vault-ghost" onclick="triggerAiUnwrap(true)" title="Force regenerate fresh AI narrative">↻ Regenerate</button>
-                      </div>
+                      <button class="btn btn-sm btn-vault-ghost" onclick="goView('today')" style="padding:5px 11px;font-size:0.74rem;">Daily Vault →</button>
                     </div>
 
-                    <div class="story-grid">
-                      <div>
-                        <h2 class="story-headline">${esc(curSlide.headline)}</h2>
-                        <p class="story-body">${esc(curSlide.story)}</p>
-                        ${curSlide.highlight ? `<div class="story-highlight">✦ ${esc(curSlide.highlight)}</div>` : ''}
-                        ${Array.isArray(curSlide.moves) ? `
-                          <div class="story-moves">
-                            ${curSlide.moves.map((mv, i) => `<div class="story-move"><strong style="color:#E0BC7A;">0${i+1}</strong><span>${esc(mv)}</span></div>`).join('')}
-                          </div>` : ''}
+                    <div class="unwrap-metrics">
+                      <div class="unwrap-stat">
+                        <div class="unwrap-stat-lbl">Net Worth Shift</div>
+                        <div class="unwrap-stat-val" style="color:#69CE93;">${moneySpan(s.netWorthGrowth, '', true)}</div>
+                        ${renderHeroSparklineSVG(year)}
                       </div>
-                      <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:22px 16px;text-align:center;">
-                        <div class="story-hero-stat num money">${esc(curSlide.heroStat || '')}</div>
-                        <div style="font-size:0.76rem;color:rgba(246,244,239,0.74);margin-top:6px;text-transform:uppercase;letter-spacing:0.06em;">${esc(curSlide.heroLabel || '')}</div>
+                      <div class="unwrap-stat">
+                        <div class="unwrap-stat-lbl">${year} Savings Rate</div>
+                        <div class="unwrap-stat-val" style="color:#E8C98F;">${s.savingsRate}%</div>
+                        <div class="unwrap-stat-sub">${moneySpan(s.netSaved)} retained</div>
                       </div>
-                    </div>
-
-                    ${unwrapState.error ? `<div style="margin-top:12px;font-size:0.76rem;color:#E8A5B8;">Note: ${esc(unwrapState.error)}</div>` : ''}
-
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);flex-wrap:wrap;gap:8px;">
-                      <span style="font-size:0.78rem;color:rgba(246,244,239,0.68);">Slide ${unwrapState.slide + 1} of ${d.slides.length} • Use ← / → arrows</span>
-                      <div style="display:flex;gap:8px;">
-                        <button class="btn btn-sm btn-vault-ghost" onclick="setUnwrapSlide(${unwrapState.slide - 1})" ${unwrapState.slide === 0 ? 'disabled' : ''}>← Previous</button>
-                        <button class="btn btn-sm btn-gold" onclick="setUnwrapSlide(${unwrapState.slide + 1})" ${unwrapState.slide >= d.slides.length - 1 ? 'disabled' : ''}>Next Chapter →</button>
+                      <div class="unwrap-stat">
+                        <div class="unwrap-stat-lbl">Debt Cleared</div>
+                        <div class="unwrap-stat-val">${moneySpan(s.totalDebtPaid)}</div>
+                        <div class="unwrap-stat-sub">${s.debts.length} active balances</div>
+                      </div>
+                      <div class="unwrap-stat">
+                        <div class="unwrap-stat-lbl">Impulses Resisted</div>
+                        <div class="unwrap-stat-val" style="color:#E493AB;">${moneySpan(s.resistedTotal)}</div>
+                        <div class="unwrap-stat-sub">${s.resistedCount} wins · ${s.resistedHours} work hrs</div>
                       </div>
                     </div>
-                  </div>` : ''}
+                  </div>
+
+                  <!-- Sleek Hairline Cashflow Split Meter -->
+                  <div class="pocket-bar-wrap">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.78rem;">
+                      <strong style="color:#FAF8F5;">${year} Cashflow Split</strong>
+                      <span style="color:rgba(246,244,239,0.72);">
+                        ${s.totalIncome > 0
+                          ? (s.netSaved >= 0
+                              ? `Spent <strong>${spentPct}%</strong> · Kept <strong style="color:#69CE93;">${keptPct}%</strong>`
+                              : `Deficit of <strong style="color:#E86A5B;">${moneySpan(Math.abs(s.netSaved))}</strong>`)
+                          : (s.totalSpent > 0 ? `Spent ${moneySpan(s.totalSpent)} · Log income for savings rate` : 'Log or upload CSV')}
+                      </span>
+                    </div>
+                    <div class="pocket-bar-track" aria-label="Income spent vs kept bar">
+                      <div class="pocket-seg-spent" style="width:${spentPct}%;" title="Spent ${spentPct}%"></div>
+                      <div class="pocket-seg-kept" style="width:${keptPct}%;" title="Kept ${keptPct}%"></div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:0.71rem;color:rgba(246,244,239,0.64);flex-wrap:wrap;gap:6px;">
+                      <span><span class="legend-dot" style="background:#E8C98F;"></span>Spent ${moneySpan(s.totalSpent)}</span>
+                      <span><span class="legend-dot" style="background:#69CE93;"></span>Kept ${moneySpan(s.netSaved)}</span>
+                      <span>Earned ${moneySpan(s.totalIncome)}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Whisper-Quiet Sample Vault & Privacy Footer Strip -->
+              <div class="hero-footnote">
+                <div style="display:flex;flex-wrap:wrap;gap:14px;">
+                  <span>✦ Zero API Keys (Netlify AI Gateway)</span>
+                  <span>✦ 100% Local-First Private Vault</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  ${state.isSampleData && !state.sampleBannerDismissed
+                    ? `<span>Viewing Jordan’s Sample Vault</span>
+                       <button class="btn btn-sm btn-vault-ghost" style="padding:3px 10px;font-size:0.72rem;" onclick="openSetupWizard()">Start My Setup</button>
+                       <button class="btn btn-sm btn-ghost" style="color:rgba(246,244,239,0.6);padding:3px 6px;font-size:0.72rem;" onclick="dismissSampleBanner()">Dismiss</button>`
+                    : `<button class="btn btn-sm btn-vault-ghost" style="padding:3px 10px;font-size:0.72rem;" onclick="startGuidedTour(0)">▶ 30s Judge Tour</button>`}
+                </div>
               </div>
             </div>
           </section>
 
           <!-- Second Band: Live Multi-Model AI Vault Advisor + 12-Month Arc & External AI Sync -->
-          <div class="grid-2">
+          <div class="grid-2" style="align-items:start;">
             <div id="tourAdvisorCard" class="surface stack" style="gap:12px;">
               <div class="surface-head" style="margin-bottom:0;">
                 <div>
-                  <div class="surface-title">🧠 Ask Renevoir AI (Live Multi-Model)</div>
+                  <div class="surface-title">Ask Renevoir AI (Live Multi-Model)</div>
                   <div class="surface-sub">Grounded in your exact ${year} balances, APRs &amp; 12-month cashflow.</div>
                 </div>
-                ${providerPills()}
+                ${providerPills(false, false)}
               </div>
 
               <div class="prompt-chips">
@@ -3213,10 +3414,13 @@
               ${advisorState.answer ? `
                 <div class="stack" style="gap:8px;">
                   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-                    <span class="ai-meta-pill">⚡ Netlify AI Gateway • ${esc(advisorState.meta?.model || aiProvider)} • ${((advisorState.meta?.latencyMs || 0)/1000).toFixed(1)}s</span>
+                    <span class="ai-meta-pill">⚡ Netlify AI Gateway · ${esc(advisorState.meta?.model || aiProvider)} · ${((advisorState.meta?.latencyMs || 0)/1000).toFixed(1)}s</span>
                   </div>
                   <div class="ai-response-box">${formatAiMarkdown(advisorState.answer)}</div>
-                </div>` : ''}
+                </div>` : `
+                <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;font-size:0.8rem;color:var(--text-muted);line-height:1.55;">
+                  <strong style="color:var(--text);">⚡ Zero-Key Netlify AI Gateway Active:</strong> Tap any chip above or switch between <strong>Gemini 3.8</strong>, <strong>Claude 5.5</strong> &amp; <strong>GPT-6.1</strong> to interrogate your live ${year} vault.
+                </div>`}
             </div>
 
             <div class="stack">
@@ -3224,7 +3428,7 @@
                 <div class="surface-head">
                   <div>
                     <div class="surface-title">${year} 12-Month Cashflow Arc</div>
-                    <div class="surface-sub">Income (Olive) vs. Spend (Brass) • ${s.monthsTracked} months tracked</div>
+                    <div class="surface-sub">Income (Olive) vs. Spend (Brass) · ${s.monthsTracked} months tracked</div>
                   </div>
                   <button class="btn btn-sm btn-ghost" onclick="subTabs.wealth='yearly';goView('wealth');">Full Table →</button>
                 </div>
@@ -3233,13 +3437,13 @@
 
               <div class="surface stack" style="gap:10px;">
                 <div>
-                  <div class="surface-title">📋 Sync With External AI (ChatGPT • Gemini • Claude)</div>
+                  <div class="surface-title">Sync With External AI (ChatGPT · Gemini · Claude)</div>
                   <div class="surface-sub">Copy a live, structured snapshot of your vault to paste into any external AI chat.</div>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <button class="btn btn-sm btn-primary" onclick="copyExternalAiBrief(false)">📋 Copy Live Brief (Exact)</button>
-                  <button class="btn btn-sm" onclick="copyExternalAiBrief(true)">🔒 Copy Privacy-Safe Brief (% Only)</button>
-                  <button class="btn btn-sm btn-ghost" onclick="openSetupWizard()">✨ 60s Setup Wizard</button>
+                  <button class="btn btn-sm btn-primary" onclick="copyExternalAiBrief(false)">Copy Live Brief (Exact)</button>
+                  <button class="btn btn-sm" onclick="copyExternalAiBrief(true)">Copy Privacy-Safe Brief (% Only)</button>
+                  <button class="btn btn-sm btn-ghost" onclick="openSetupWizard()">60s Setup Wizard</button>
                 </div>
               </div>
             </div>
@@ -3313,7 +3517,7 @@
                 `).join('')}
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <input id="quickTapAmt" type="number" step="0.01" min="0.01" class="input num money-input" style="width:125px;font-weight:700;" placeholder="${CURRENCIES[state.settings.currency].symbol} Amount" aria-label="Quick Amount" onkeydown="if(event.key==='Enter') submitQuickTap();" />
+                <input id="quickTapAmt" type="number" step="0.01" min="0.01" class="input num money-input" style="width:125px;font-weight:700;" placeholder="${(CURRENCIES[state.settings.currency] || CURRENCIES.USD).symbol} Amount" aria-label="Quick Amount" onkeydown="if(event.key==='Enter') submitQuickTap();" />
                 <input id="quickTapNote" class="input" style="flex:1;min-width:150px;" placeholder="Optional note (e.g. Ice cream, Lunch, Allowance)" aria-label="Quick Note" onkeydown="if(event.key==='Enter') submitQuickTap();" />
                 <button type="button" class="btn btn-sage" onclick="submitQuickTap()">${quickTapPick.icon} Save ${quickTapPick.type === 'income' ? 'Income' : 'Spend'}</button>
               </div>
@@ -3330,6 +3534,11 @@
                 ✨ AI Parse
               </label>
               <button class="btn btn-primary" id="magicBoxBtn">Smart Log</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:-10px;">
+              <span style="font-size:0.74rem;color:var(--text-muted);font-weight:600;">⚡ Try AI Parse:</span>
+              <button type="button" class="prompt-chip" onclick="tryAiSmartSample('spent 42 on sushi dinner on visa and 18 uber home')">"sushi 42 on visa &amp; 18 uber"</button>
+              <button type="button" class="prompt-chip" onclick="tryAiSmartSample('received 85 grocery refund to checking')">"85 grocery refund"</button>
             </div>
 
             <!-- Quiet Horizontal Metrics Ribbon -->
@@ -3418,12 +3627,25 @@
             <h1 class="workspace-title">Plan</h1>
             <p class="workspace-sub">Envelopes, recurring bills, subscriptions & installment countdowns.</p>
           </div>
-          <div class="seg-bar" role="tablist" aria-label="Plan Sections">
-            <button class="seg-btn ${tab==='budget'?'active':''}" onclick="subTabs.plan='budget';render();">Budget Envelopes</button>
-            <button class="seg-btn ${tab==='recurring'?'active':''}" onclick="subTabs.plan='recurring';render();">Recurring & Subs</button>
-            <button class="seg-btn ${tab==='emis'?'active':''}" onclick="subTabs.plan='emis';render();">EMIs (${state.emis.length})</button>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-primary" onclick="runPlanAiAudit()" ${planAiState.loading ? 'disabled' : ''}>${planAiState.loading ? '✨ Auditing Plan...' : '✨ AI Budget & Leak Audit'}</button>
+            <div class="seg-bar" role="tablist" aria-label="Plan Sections">
+              <button class="seg-btn ${tab==='budget'?'active':''}" onclick="subTabs.plan='budget';render();">Budget Envelopes</button>
+              <button class="seg-btn ${tab==='recurring'?'active':''}" onclick="subTabs.plan='recurring';render();">Recurring & Subs</button>
+              <button class="seg-btn ${tab==='emis'?'active':''}" onclick="subTabs.plan='emis';render();">EMIs (${state.emis.length})</button>
+            </div>
           </div>
         </div>
+        ${planAiState.loading ? `<div class="surface stack" style="gap:8px;margin-bottom:18px;"><div class="ai-meta-pill">⚡ Netlify AI Gateway auditing your envelopes &amp; subscriptions...</div><div class="ai-shimmer-light" style="width:82%;"></div><div class="ai-shimmer-light" style="width:68%;"></div></div>` : ''}
+        ${planAiState.error ? `<div class="banner banner-danger" style="margin-bottom:18px;">${esc(planAiState.error)}</div>` : ''}
+        ${planAiState.answer ? `
+          <div class="surface stack" style="gap:10px;margin-bottom:18px;border-color:var(--accent);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="ai-meta-pill">⚡ AI Plan Audit • ${esc(planAiState.meta?.model || aiProvider)}</span>
+              <button class="btn btn-sm btn-ghost" onclick="planAiState.answer='';render();">Dismiss ✕</button>
+            </div>
+            <div class="ai-response-box">${formatAiMarkdown(planAiState.answer)}</div>
+          </div>` : ''}
         ${tab === 'budget' ? renderPlanBudget() : tab === 'recurring' ? renderPlanRecurring() : renderPlanEmis()}
       `;
     }
@@ -3732,7 +3954,7 @@
             <div class="surface stack" style="gap:12px;">
               <div class="field"><label for="simItem">Item Name</label><input id="simItem" class="input" value="${esc(simState.item)}" oninput="simState.item=this.value" /></div>
               <div class="grid-2" style="gap:10px;">
-                <div class="field"><label for="simPrice">Total Price (${CURRENCIES[state.settings.currency].symbol})</label><input id="simPrice" type="number" min="0" step="1" class="input num money-input" value="${simState.price}" oninput="simState.price=this.value;updateSimulatorDOM();" /></div>
+                <div class="field"><label for="simPrice">Total Price (${(CURRENCIES[state.settings.currency] || CURRENCIES.USD).symbol})</label><input id="simPrice" type="number" min="0" step="1" class="input num money-input" value="${simState.price}" oninput="simState.price=this.value;updateSimulatorDOM();" /></div>
                 <div class="field"><label for="simHourly">Hourly Rate (Backspace-Safe)</label><input id="simHourly" type="number" min="1" step="1" class="input num money-input" value="${state.settings.hourlyRate}" oninput="handleHourlyInput(this.value)" onblur="normalizeHourlyInput(this)" /></div>
               </div>
               <div class="grid-2" style="gap:10px;">
@@ -4107,8 +4329,21 @@
               <button class="seg-btn ${debtStrategy==='snowball'?'active gear-normal':''}" onclick="debtStrategy='snowball';render();">Snowball (Balance)</button>
               <button class="seg-btn ${debtStrategy==='custom'?'active gear-normal':''}" onclick="debtStrategy='custom';render();">Account Order</button>
             </div>
-            <button class="btn btn-sm" onclick="openAccountModal(null,'loan')">+ Add Debt Account</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" onclick="runDebtAiCoach()" ${debtAiState.loading ? 'disabled' : ''}>${debtAiState.loading ? '✨ Analyzing APRs...' : '✨ AI Debt Strategy Brief'}</button>
+              <button class="btn btn-sm" onclick="openAccountModal(null,'loan')">+ Add Debt Account</button>
+            </div>
           </div>
+          ${debtAiState.loading ? `<div class="surface stack" style="gap:8px;"><div class="ai-meta-pill">⚡ Netlify AI Gateway analyzing your APRs &amp; payoff order...</div><div class="ai-shimmer-light" style="width:80%;"></div></div>` : ''}
+          ${debtAiState.error ? `<div class="banner banner-danger">${esc(debtAiState.error)}</div>` : ''}
+          ${debtAiState.answer ? `
+            <div class="surface stack" style="gap:10px;border-color:var(--accent);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="ai-meta-pill">⚡ AI Debt Coach • ${esc(debtAiState.meta?.model || aiProvider)}</span>
+                <button class="btn btn-sm btn-ghost" onclick="debtAiState.answer='';render();">Dismiss ✕</button>
+              </div>
+              <div class="ai-response-box">${formatAiMarkdown(debtAiState.answer)}</div>
+            </div>` : ''}
 
           <div class="surface">
             <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">
@@ -6159,7 +6394,7 @@
     window.goView = v => { currentView = v; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
     window.setGear = g => { state.settings.budgetGear = g; saveState(); render(); showToast(`Switched to ${g === 'survival' ? 'Survival Mode' : g === 'boost' ? 'Payday Boost (+15%)' : 'Normal Mode'}`); };
     window.toggleSetting = (k, v) => { state.settings[k] = v; saveState(); syncThemeUI(); render(); };
-    window.dismissSampleBanner = () => { state.sampleBannerDismissed = true; saveState(); renderTopBanners(); };
+    window.dismissSampleBanner = () => { state.sampleBannerDismissed = true; saveState(); render(); };
     window.toggleSubSim = id => { const r = state.recurring.find(x => x.id === id); if (r) { r.simCancel = !r.simCancel; saveState(); render(); } };
 
     window.toggleRecurringPaid = (id, keyOverride = null, dateOverride = null) => {
@@ -6258,6 +6493,11 @@
     function renderNav() {
       const cycle = getCycleRange(state.settings.selectedMonth);
       document.getElementById('topMonthLabel').textContent = cycle.isCustom ? cycle.label : formatMonthLabel(state.settings.selectedMonth, true);
+      const cmdBtn = document.getElementById('cmdPaletteBtn');
+      if (cmdBtn) {
+        const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+        cmdBtn.textContent = isMac ? '⌘K' : 'Ctrl K';
+      }
 
       document.getElementById('desktopTopNav').innerHTML = WORKSPACES.map(w => `
         <button class="top-nav-btn ${currentView === w.id ? 'active' : ''}" onclick="goView('${w.id}')">${w.label}</button>
@@ -6339,7 +6579,7 @@
       if (e.key === 'Escape') { endGuidedTour(); closeModal(); return; }
       const tag = (e.target.tagName || '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-      if (currentView === 'unwrapped' && unwrapState.dossier) {
+      if (currentView === 'unwrapped' && !unwrapState.loading) {
         if (e.key === 'ArrowRight') { setUnwrapSlide(unwrapState.slide + 1); return; }
         if (e.key === 'ArrowLeft') { setUnwrapSlide(unwrapState.slide - 1); return; }
       }
@@ -6440,7 +6680,16 @@
       updateBulkBarUI();
     }
 
-    window.onload = () => render();
+    window.onload = () => {
+      render();
+      // Auto-trigger 2026 Money Unwrapped once per session so visitors & judges immediately experience live Netlify AI Gateway
+      try {
+        if (currentView === 'unwrapped' && !unwrapState.dossier && !sessionStorage.getItem('rv_auto_unwrap_done')) {
+          sessionStorage.setItem('rv_auto_unwrap_done', '1');
+          triggerAiUnwrap(false, false);
+        }
+      } catch (e) {}
+    };
   </script>
 </body>
 </html>
