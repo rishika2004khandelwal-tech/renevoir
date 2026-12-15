@@ -546,6 +546,25 @@
     th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
     th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
 
+    /* Interactive Click/Tap Chart Readout & Touch Targets */
+    .chart-readout {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+      padding: 8px 12px; margin-bottom: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt); border: 1px solid var(--border);
+      font-size: 0.79rem;
+    }
+    .chart-hit { cursor: pointer; transition: opacity 0.14s ease; }
+    .chart-hit:hover { opacity: 0.9; }
+    .donut-row {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.82rem; padding: 5px 8px; border-radius: 7px;
+      cursor: pointer; border: 1px solid transparent; transition: all 0.14s ease;
+    }
+    .donut-row:hover { background: var(--surface-alt); }
+    .donut-row.active { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
+
     @media (min-width: 901px) {
       .fab { display: none; }
     }
@@ -557,7 +576,7 @@
       .main-canvas { padding: 20px 14px 130px; }
       .quiet-ribbon, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
       .env-row { grid-template-columns: 1fr; gap: 8px; }
-      .fab { bottom: 76px; right: 14px; width: 48px; height: 48px; }
+      .fab { bottom: 78px; left: 14px; right: auto; width: 46px; height: 46px; z-index: 90; }
       .bulk-bar { bottom: 76px; }
       .toast { bottom: 82px; }
       .cal-day { min-height: 60px; padding: 4px; }
@@ -872,7 +891,7 @@
     @keyframes rvShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
     /* Interactive 30-Second Guided Tour Spotlight (Pixel-Locked, Scroll-Synced) */
-    #tourUnwrapBtn, #tourAdvisorCard, #tourQuickTapBox, #simVerdictBox, #tourPosterBtn {
+    #tourUnwrapBtn, #tourAdvisorCard, #tourQuickTapBox, #tourPlanHeader, #simVerdictBox, #tourWealthHeader, #tourLedgerHeader, #tourPosterBtn {
       scroll-margin-top: 88px;
     }
     .tour-backdrop {
@@ -886,9 +905,10 @@
       will-change: top, left, width, height;
     }
     .tour-card {
-      position: fixed; right: 24px; bottom: 24px; width: min(390px, calc(100vw - 28px));
+      position: fixed; right: 24px; bottom: 80px; width: min(390px, calc(100vw - 28px));
+      z-index: 260;
       background: var(--surface); color: var(--text);
-      border: 1.5px solid var(--gold); border-radius: 18px; padding: 20px;
+      border: 1.5px solid var(--gold); border-radius: 18px; padding: 18px 20px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
       pointer-events: auto;
       animation: rvFadeIn 0.18s ease-out;
@@ -916,13 +936,20 @@
       .unwrap-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .story-grid { grid-template-columns: 1fr; }
       .mobile-nav { grid-template-columns: repeat(6, 1fr); }
-      .tour-card { left: 14px; right: 14px; bottom: 78px; width: auto; }
-      .tour-trigger-btn { display: none !important; }
+      .tour-card { left: 12px; right: 12px; bottom: 84px; width: auto; padding: 16px; }
+      .topbar { gap: 6px; padding: 8px 10px; }
+      .brand-group { gap: 6px; }
+      .util-cluster { gap: 4px; }
+      .icon-btn { width: 31px; height: 31px; }
+      .tour-trigger-btn { padding: 0 9px !important; font-size: 0.7rem !important; }
+      #cmdPaletteBtn { padding: 0 8px !important; font-size: 0.69rem !important; }
+      .cycle-pill-label { font-size: 0.72rem; padding: 0 3px; }
+      .cycle-pill button { width: 20px; height: 20px; }
     }
     @media (max-width: 600px) {
       .story-head-row { grid-template-columns: 1fr; gap: 10px; }
       .story-head-row > div { text-align: left !important; }
-      #cmdPaletteBtn { display: none !important; }
+      .brand-wordmark { display: none; }
     }
   </style>
 </head>
@@ -948,7 +975,7 @@
       <div class="util-cluster">
         <button class="icon-btn tour-trigger-btn" onclick="startGuidedTour()" title="Start 30-Second Guided Tour" aria-label="Start 30-Second Guided Tour" style="font-size:0.75rem;font-weight:600;width:auto;padding:0 12px;border-radius:var(--radius-pill);gap:5px;display:inline-flex;">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-          30s Tour
+          <span>30s Tour</span>
         </button>
         <button class="icon-btn" id="cmdPaletteBtn" onclick="openCommandPalette()" title="Command Palette (Ctrl+K)" aria-label="Open Command Palette" style="font-size:0.74rem;font-weight:600;width:auto;padding:0 10px;border-radius:var(--radius-pill);letter-spacing:0.01em;">Ctrl K</button>
         <button class="icon-btn" id="topQuickAddBtn" onclick="openTxModal()" title="Quick Log (N)" aria-label="Quick Log Transaction">
@@ -1131,7 +1158,7 @@
       return prefix + '_' + Math.random().toString(36).slice(2, 9);
     }
 
-    /* Full 12-Month 2026 Sample State (100% Accounting-Reconciled: ΔNet Worth == Net Saved, Goals == Savings) */
+    /* Full 12-Month 2026 Sample State (Realistic Everyday Salary, 23% Savings Rate, +32–42% Net Worth Growth, 100% Reconciled) */
     function getSampleState() {
       const curMK = getCurrentMonthKey();
       const { year: curYear, month: curMonthIdx } = parseMonthKey(curMK);
@@ -1144,41 +1171,45 @@
       const txs = [];
       const nwHistory = {};
 
-      // 12-Month 2026 Cashflow: $69,000 Income - $46,354 Spent = $22,646 Net Saved (33% savings rate)
-      // July Kyoto Trip is a real -$521 deficit month so Net Worth dips cleanly by -$521 in July!
+      // Realistic 12-Month 2026 Cashflow:
+      // Take-home: $4,800/mo (Jan-Mar) -> raise to $5,100/mo (Apr-Dec) + $900 June bonus = $61,200/yr
+      // Living Spend: $47,231/yr -> $13,969 Net Saved (23% savings rate; 19% on Dec 14 before 2nd paycheck)
+      // July Kyoto Trip is a realistic -$711 deficit month so the Net Worth curve dips naturally in July!
       const monthlyRent = 1850;
-      const monthlyGroc = [540, 515, 555, 575, 560, 590, 480, 565, 545, 540, 620, 390];
-      const monthlyDine = [280, 310, 295, 340, 325, 360, 520, 290, 275, 295, 385, 180];
-      const monthlyShop = [340, 290, 380, 410, 360, 420, 2650, 320, 365, 410, 1120, 220];
-      const monthlyTran = [195, 185, 200, 210, 215, 225, 460, 200, 195, 205, 230, 125];
-      const monthlyUtil = [225, 220, 215, 208, 212, 235, 250, 248, 222, 215, 228, 195];
-      const monthlyDebtPay = [520, 540, 560, 640, 660, 660, 480, 680, 680, 720, 680, 550];
+      const monthlyUtil = [225, 220, 215, 208, 212, 232, 245, 248, 222, 215, 228, 205];
+      const monthlyGroc = [545, 515, 555, 565, 555, 575, 490, 560, 545, 540, 610, 415];
+      const monthlyDine = [335, 355, 340, 365, 355, 390, 520, 345, 330, 345, 415, 240];
+      const monthlyTran = [215, 205, 220, 225, 230, 240, 430, 220, 215, 225, 245, 150];
+      const monthlyShop = [430, 395, 455, 485, 455, 495, 2180, 420, 465, 485, 1120, 290];
+      const subsMo = 96; // $22 Streaming + $16 Cloud/Music + $42 Gym + $16 AI Pro = $96/mo ($1,152/yr)
+      const monthlyDebtPay = [480, 500, 520, 540, 550, 580, 420, 560, 560, 580, 570, 560];
       const shopLabels = [
         'Winter Essentials & Books', 'Home Desk Upgrade', 'Spring Wardrobe', 'Birthday Dinner & Gifts',
         'Outdoor Gear', 'Concert Tickets', 'Summer Kyoto Flight & Ryokan', 'Wellness & Pharmacy',
         'Autumn Jacket', 'Tech Accessories', 'Holiday & Black Friday Gifts', 'Holiday Host Gifts'
       ];
 
-      // Exact live accounts at end of Dec 2026: Assets $35,900 - Liabilities $10,980 = $24,920 Net Worth
-      const endAssets = 35900;
-      const endLiab = 10980;
+      // Realistic Live Accounts (Dec 2026): Assets $58,100 - Liabilities $10,500 = $47,600 Net Worth
+      // Opening Net Worth entering 2026: $33,631 -> Ending $47,600 = +$13,969 (+42%) — completely realistic!
+      const endAssets = 58100;
+      const endLiab = 10500;
       const maxMonth = Math.min(11, curMonthIdx);
       const monthlyNets = [];
       for (let m = 0; m <= maxMonth; m++) {
         const isCurrent = m === maxMonth;
-        const salary = m >= 3 ? 5800 : 5200;
-        const inc = ((!isCurrent || todayDay >= 15) ? salary : (salary / 2)) + (m === 5 ? 1200 : 0);
-        const subs = isCurrent ? 0 : 111;
+        const salary = m >= 3 ? 5100 : 4800;
+        const inc = ((!isCurrent || todayDay >= 15) ? salary : (salary / 2)) + (m === 5 ? 900 : 0);
+        const subs = isCurrent ? 0 : subsMo;
         const exp = monthlyRent + monthlyUtil[m] + monthlyGroc[m] + monthlyDine[m] + monthlyTran[m] + monthlyShop[m] + subs;
         monthlyNets.push(round2(inc - exp));
       }
       const totalYearNet = round2(monthlyNets.reduce((a, b) => a + b, 0));
-      const openingNW = round2((endAssets - endLiab) - totalYearNet); // Exact opening NW entering year ($2,274)
+      const openingNW = round2((endAssets - endLiab) - totalYearNet);
       const totalDebtDelta = monthlyDebtPay.slice(0, maxMonth + 1).reduce((a, b) => a + b, 0);
       const openingLiab = round2(endLiab + totalDebtDelta);
       const openingAssets = round2(openingNW + openingLiab);
 
-      // Opening snapshot (Dec of prior year) ensures 12-month ΔNet Worth == EXACT Net Saved!
+      // Opening snapshot (Dec of prior year) guarantees 12-month ΔNet Worth == EXACT Net Saved!
       nwHistory[`${yr - 1}-12`] = { assets: openingAssets, liabilities: openingLiab, netWorth: openingNW };
 
       const rec0PaidMap = { [`${curMK}-01`]: 'tx_1' };
@@ -1187,7 +1218,7 @@
 
       for (let m = 0; m <= maxMonth; m++) {
         const mk = `${yr}-${pad2(m + 1)}`;
-        const salary = m >= 3 ? 5800 : 5200; // Salary raise in April
+        const salary = m >= 3 ? 5100 : 4800;
         const isCurrent = mk === curMK;
         const capDay = (d) => isCurrent ? Math.min(d, Math.max(1, todayDay)) : d;
 
@@ -1216,7 +1247,7 @@
           });
         }
         if (m === 5) {
-          txs.push({ id: 'tx_bonus_6', date: `${mk}-20`, name: 'Mid-Year Performance Bonus', amount: 1200, type: 'income', categoryId: '', accountId: 'acc_chk', isRoutineBill: false, excludeStats: false, tags: '#bonus', notes: '' });
+          txs.push({ id: 'tx_bonus_6', date: `${mk}-20`, name: 'Mid-Year Performance Bonus', amount: 900, type: 'income', categoryId: '', accountId: 'acc_chk', isRoutineBill: false, excludeStats: false, tags: '#bonus', notes: '' });
         }
 
         txs.push({
@@ -1261,7 +1292,7 @@
           txs.push({
             id: `tx_subs_${m}`,
             date: `${mk}-18`, name: 'Monthly Subscriptions Bundle',
-            amount: 111, type: 'expense',
+            amount: subsMo, type: 'expense',
             categoryId: 'cat_subs', accountId: 'acc_visa', isRoutineBill: true, excludeStats: false, tags: '#subs', notes: ''
           });
         }
@@ -1281,7 +1312,7 @@
 
       return {
         version: 2,
-        sampleVersion: 5,
+        sampleVersion: 6,
         isSampleData: true,
         sampleBannerDismissed: false,
         lastBackupAt: null,
@@ -1291,7 +1322,7 @@
           currency: 'USD',
           numberFormat: 'intl',
           paydayStartDay: 1,
-          hourlyRate: 36,
+          hourlyRate: 32,
           theme: document.documentElement.dataset.theme || 'light',
           accent: document.documentElement.dataset.accent || 'bordeaux',
           a11yLarge: false,
@@ -1300,62 +1331,62 @@
           rolloverPositiveOnly: true,
           excludeBillsNoSpend: true,
           selectedMonth: curMK,
-          defaultMonthlyIncome: 5800
+          defaultMonthlyIncome: 5100
         },
         intentions: {
           [curMK]: 'Close out 2026 under budget on holiday gifts and start January with Visa Rewards completely cleared.'
         },
-        expectedIncomeByMonth: { [curMK]: 5800 },
+        expectedIncomeByMonth: { [curMK]: 5100 },
         budgetOverrides: {},
         netWorthHistory: nwHistory,
         accounts: [
-          { id: 'acc_chk',  name: 'Main Checking',      type: 'checking',   balance: 4250 },
-          { id: 'acc_sav',  name: 'High-Yield Savings', type: 'savings',    balance: 10400 },
-          { id: 'acc_cash', name: 'Cash Wallet',        type: 'cash',       balance: 250  },
-          { id: 'acc_inv',  name: 'Investment Index',   type: 'investment', balance: 21000 },
-          { id: 'acc_visa', name: 'Visa Rewards Card',  type: 'credit',     balance: 1280, creditLimit: 6500, apr: 21.9, minPayment: 85,  dueDay: 22 },
-          { id: 'acc_auto', name: 'Auto Loan',          type: 'loan',       balance: 5500, apr: 6.5,  minPayment: 310, dueDay: 15 },
-          { id: 'acc_stud', name: 'Student Loan',       type: 'loan',       balance: 4200, apr: 4.8,  minPayment: 120, dueDay: 25 }
+          { id: 'acc_chk',  name: 'Main Checking',       type: 'checking',   balance: 3800 },
+          { id: 'acc_sav',  name: 'High-Yield Savings',  type: 'savings',    balance: 11200 },
+          { id: 'acc_cash', name: 'Cash Wallet',         type: 'cash',       balance: 250  },
+          { id: 'acc_inv',  name: 'Retirement & ETFs',   type: 'investment', balance: 42850 },
+          { id: 'acc_visa', name: 'Visa Rewards Card',   type: 'credit',     balance: 1450, creditLimit: 6500, apr: 21.9, minPayment: 85,  dueDay: 22 },
+          { id: 'acc_auto', name: 'Auto Loan',           type: 'loan',       balance: 5200, apr: 6.5,  minPayment: 310, dueDay: 15 },
+          { id: 'acc_stud', name: 'Student Loan',        type: 'loan',       balance: 3850, apr: 4.8,  minPayment: 120, dueDay: 25 }
         ],
         categories: [
           { id: 'cat_rent', name: 'Rent & Housing',     group: 'bills',   budget: 1850, rollover: false, color: '#3B4D61' },
           { id: 'cat_util', name: 'Utilities & Wifi',   group: 'bills',   budget: 230,  rollover: false, color: '#61768D' },
-          { id: 'cat_groc', name: 'Groceries',          group: 'needs',   budget: 580,  rollover: true,  color: '#2E593F' },
-          { id: 'cat_tran', name: 'Transit & Fuel',     group: 'needs',   budget: 210,  rollover: true,  color: '#4B7D5E' },
-          { id: 'cat_dine', name: 'Dining & Coffee',    group: 'wants',   budget: 320,  rollover: true,  color: '#9E6B24' },
-          { id: 'cat_shop', name: 'Shopping & Travel',  group: 'wants',   budget: 380,  rollover: true,  color: '#5B182C' },
-          { id: 'cat_subs', name: 'Subscriptions',      group: 'bills',   budget: 120,  rollover: false, color: '#7D3A50' },
-          { id: 'cat_save', name: 'Savings & Goals',    group: 'savings', budget: 750,  rollover: false, color: '#2A7C6F' },
-          { id: 'cat_debt', name: 'Debt Paydown',       group: 'debt',    budget: 650,  rollover: false, color: '#C43E2F' }
+          { id: 'cat_groc', name: 'Groceries',          group: 'needs',   budget: 570,  rollover: true,  color: '#2E593F' },
+          { id: 'cat_tran', name: 'Transit & Fuel',     group: 'needs',   budget: 230,  rollover: true,  color: '#4B7D5E' },
+          { id: 'cat_dine', name: 'Dining & Coffee',    group: 'wants',   budget: 360,  rollover: true,  color: '#9E6B24' },
+          { id: 'cat_shop', name: 'Shopping & Travel',  group: 'wants',   budget: 460,  rollover: true,  color: '#5B182C' },
+          { id: 'cat_subs', name: 'Subscriptions',      group: 'bills',   budget: 100,  rollover: false, color: '#7D3A50' },
+          { id: 'cat_save', name: 'Savings & Goals',    group: 'savings', budget: 650,  rollover: false, color: '#2A7C6F' },
+          { id: 'cat_debt', name: 'Debt Paydown',       group: 'debt',    budget: 560,  rollover: false, color: '#C43E2F' }
         ],
         transactions: txs.reverse(),
         recurring: [
-          { id: 'rec_0', name: 'Bi-Weekly Paycheck', amount: 2900, type: 'income', frequency: 'biweekly', dayOfMonth: 1, startDate: `${curMK}-01`, categoryId: '', accountId: 'acc_chk', isSubscription: false, paidMap: rec0PaidMap, simCancel: false },
+          { id: 'rec_0', name: 'Bi-Weekly Paycheck', amount: 2550, type: 'income', frequency: 'biweekly', dayOfMonth: 1, startDate: `${curMK}-01`, categoryId: '', accountId: 'acc_chk', isSubscription: false, paidMap: rec0PaidMap, simCancel: false },
           { id: 'rec_1', name: 'Apartment Rent', amount: 1850, type: 'expense', frequency: 'monthly', dayOfMonth: 1,  categoryId: 'cat_rent', accountId: 'acc_chk',  isSubscription: false, paidMap: { [curMK]: 'tx_2' }, simCancel: false },
-          { id: 'rec_2', name: 'Fiber Internet & Utilities', amount: 195, type: 'expense', frequency: 'monthly', dayOfMonth: 5, categoryId: 'cat_util', accountId: 'acc_chk', isSubscription: false, paidMap: { [curMK]: 'tx_4' }, simCancel: false },
-          { id: 'rec_4', name: 'Streaming 4K Bundle', amount: 24, type: 'expense', frequency: 'monthly', dayOfMonth: 14, categoryId: 'cat_subs', accountId: 'acc_visa', isSubscription: true,  paidMap: {}, simCancel: false },
-          { id: 'rec_5', name: 'Cloud & Hi-Fi Music', amount: 18, type: 'expense', frequency: 'monthly', dayOfMonth: 19, categoryId: 'cat_subs', accountId: 'acc_visa', isSubscription: true,  paidMap: {}, simCancel: false },
-          { id: 'rec_6', name: 'Boutique Gym Club',   amount: 49, type: 'expense', frequency: 'monthly', dayOfMonth: 22, categoryId: 'cat_subs', accountId: 'acc_visa', isSubscription: true,  paidMap: {}, simCancel: false },
-          { id: 'rec_7', name: 'AI Productivity Pro', amount: 20, type: 'expense', frequency: 'monthly', dayOfMonth: 25, categoryId: 'cat_subs', accountId: 'acc_visa', isSubscription: true,  paidMap: {}, simCancel: false },
-          { id: 'rec_8', name: 'Car Insurance',       amount: 600, type: 'expense', frequency: 'annual',  dayOfMonth: 10, dueMonth: curMonthIdx + 1, categoryId: 'cat_util', accountId: 'acc_chk', isSubscription: false, paidMap: {}, simCancel: false }
+          { id: 'rec_2', name: 'Fiber Internet & Utilities', amount: 205, type: 'expense', frequency: 'monthly', dayOfMonth: 5, categoryId: 'cat_util', accountId: 'acc_chk', isSubscription: false, paidMap: { [curMK]: 'tx_4' }, simCancel: false },
+          { id: 'rec_4', name: 'Streaming Bundle', amount: 22, type: 'expense', frequency: 'monthly', dayOfMonth: 14, categoryId: 'cat_subs', accountId: 'acc_visa', isSubscription: true,  paidMap: {}, simCancel: false },
+          { id: 'rec_5', name: 'Cloud & Music', amount: 16, type: 'expense', frequency: 'monthly', dayOfMonth: 19, categoryId: 'cat_subs', accountId: 'acc_visa', isSubscription: true,  paidMap: {}, simCancel: false },
+          { id: 'rec_6', name: 'Neighborhood Gym',   amount: 42, type: 'expense', frequency: 'monthly', dayOfMonth: 22, categoryId: 'cat_subs', accountId: 'acc_visa', isSubscription: true,  paidMap: {}, simCancel: false },
+          { id: 'rec_7', name: 'Productivity Pro', amount: 16, type: 'expense', frequency: 'monthly', dayOfMonth: 25, categoryId: 'cat_subs', accountId: 'acc_visa', isSubscription: true,  paidMap: {}, simCancel: false },
+          { id: 'rec_8', name: 'Car Insurance',       amount: 540, type: 'expense', frequency: 'annual',  dayOfMonth: 10, dueMonth: curMonthIdx + 1, categoryId: 'cat_util', accountId: 'acc_chk', isSubscription: false, paidMap: {}, simCancel: false }
         ],
         emis: [
           { id: 'emi_1', name: 'MacBook Air (0% EMI)', monthlyAmount: 115, totalMonths: 12, paidMonths: 9, accountId: 'acc_visa', categoryId: 'cat_shop', paidMap: {} },
           { id: 'emi_2', name: 'Camera Lens BNPL',     monthlyAmount: 65,  totalMonths: 6,  paidMonths: 4, accountId: 'acc_visa', categoryId: 'cat_shop', paidMap: {} }
         ],
         goals: [
-          { id: 'g_1', name: '6-Month Emergency Fund', saved: 7200, target: 10000, targetDate: `${targetYear}-08-01`, isPrimary: true },
-          { id: 'g_2', name: 'Autumn Lisbon Sabbatical', saved: 2450, target: 4000, targetDate: `${targetYear}-10-15`, isPrimary: false },
-          { id: 'g_3', name: 'Car Maintenance Reserve', saved: 750, target: 1200, targetDate: `${targetYear}-12-01`, isPrimary: false }
+          { id: 'g_1', name: '6-Month Emergency Fund', saved: 7800, target: 10000, targetDate: `${targetYear}-08-01`, isPrimary: true },
+          { id: 'g_2', name: 'Autumn Lisbon Trip', saved: 2600, target: 4000, targetDate: `${targetYear}-10-15`, isPrimary: false },
+          { id: 'g_3', name: 'Car Maintenance Reserve', saved: 800, target: 1200, targetDate: `${targetYear}-12-01`, isPrimary: false }
         ],
         parkingLot: [
-          { id: 'pk_1', name: 'Mechanical Keyboard', price: 185, parkedAt: Date.now() - 22 * 3600 * 1000, categoryId: 'cat_shop', accountId: 'acc_visa' }
+          { id: 'pk_1', name: 'Mechanical Keyboard', price: 165, parkedAt: Date.now() - 22 * 3600 * 1000, categoryId: 'cat_shop', accountId: 'acc_visa' }
         ],
         resistedLog: [
-          { id: 'rs_1', name: 'Designer Leather Sneakers', price: 240, hoursSaved: 6.7, date: `${yr}-03-14` },
-          { id: 'rs_2', name: 'Impulse Espresso Grinder',  price: 195, hoursSaved: 5.4, date: `${yr}-05-22` },
-          { id: 'rs_3', name: 'Smartwatch Ultra Upgrade',  price: 290, hoursSaved: 8.1, date: `${yr}-09-18` },
-          { id: 'rs_4', name: 'Limited-Edition Jacket',    price: 165, hoursSaved: 4.6, date: dStr(6) }
+          { id: 'rs_1', name: 'Designer Leather Sneakers', price: 185, hoursSaved: 5.8, date: `${yr}-03-14` },
+          { id: 'rs_2', name: 'Impulse Espresso Grinder',  price: 145, hoursSaved: 4.5, date: `${yr}-05-22` },
+          { id: 'rs_3', name: 'Smartwatch Upgrade',        price: 210, hoursSaved: 6.6, date: `${yr}-09-18` },
+          { id: 'rs_4', name: 'Limited-Edition Jacket',    price: 120, hoursSaved: 3.8, date: dStr(6) }
         ],
         archives: []
       };
@@ -1633,6 +1664,7 @@
     let debtAiState = { loading: false, answer: '', meta: null, error: '' };
     let quickTapPick = { id: 'food', label: 'Food & Snacks', icon: '🍕', type: 'expense', catId: 'cat_dine' };
     let tourState = { active: false, step: 0 };
+    let chartFocus = { barMonth: null, donutCat: null, nwKey: null };
 
     function resetAiViews() {
       unwrapState = { loading: false, error: '', dossier: null, meta: null, slide: 0 };
@@ -1694,7 +1726,7 @@
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.accounts) && parsed.settings) {
             // Silently refresh outdated sample datasets so returning visitors see the fixed 12-month math
-            if (parsed.isSampleData === true && (Number(parsed.sampleVersion) || 0) < 5) {
+            if (parsed.isSampleData === true && (Number(parsed.sampleVersion) || 0) < 6) {
               const fresh = getSampleState();
               if (parsed.settings.theme) fresh.settings.theme = parsed.settings.theme;
               if (parsed.settings.accent) fresh.settings.accent = parsed.settings.accent;
@@ -2230,46 +2262,74 @@
       return privacyBlur ? 'Hidden (Privacy Blur ON)' : text;
     }
 
+    window.selectDonutSlice = (catId) => {
+      chartFocus.donutCat = chartFocus.donutCat === catId ? null : catId;
+      render();
+    };
+    window.selectYearlyBar = (mk) => {
+      chartFocus.barMonth = mk;
+      render();
+    };
+    window.selectNwPoint = (key) => {
+      chartFocus.nwKey = key;
+      render();
+    };
+
     function renderSpendingDonutSVG(mk) {
       const data = state.categories
-        .map(c => ({ name: c.name, color: c.color || '#275A78', val: getCategorySpent(c.id, mk, false) }))
+        .map(c => ({ id: c.id, name: c.name, color: c.color || '#275A78', val: getCategorySpent(c.id, mk, false) }))
         .filter(d => d.val > 0)
         .sort((a, b) => b.val - a.val);
       const total = data.reduce((s, d) => s + d.val, 0);
       if (!total) return '<p class="surface-sub" style="padding:14px 0;">No expenses logged in this period yet.</p>';
 
+      const activeItem = data.find(d => d.id === chartFocus.donutCat) || null;
       const r = 50, circ = 2 * Math.PI * r;
       let offset = 0;
       const slices = data.map(d => {
         const dash = (d.val / total) * circ;
         const pct = Math.round((d.val / total) * 100);
-        const seg = `<circle cx="68" cy="68" r="${r}" fill="none" stroke="${d.color}" stroke-width="16" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 68 68)"><title>${esc(safeChartTip(`${d.name}: ${fmt(d.val)} (${pct}%)`))}</title></circle>`;
+        const isSel = activeItem && activeItem.id === d.id;
+        const opacity = activeItem && !isSel ? 0.35 : 1;
+        const sw = isSel ? 20 : 16;
+        const seg = `<circle class="chart-hit" onclick="selectDonutSlice('${d.id}')" cx="68" cy="68" r="${r}" fill="none" stroke="${d.color}" stroke-width="${sw}" opacity="${opacity}" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 68 68)"><title>${esc(safeChartTip(`${d.name}: ${fmt(d.val)} (${pct}%)`))}</title></circle>`;
         offset += dash;
         return seg;
       }).join('');
 
-      const fullStr = fmt(total);
-      const centerText = fullStr.length > 8 ? fmtCompact(total) : fullStr;
+      const centerVal = activeItem ? activeItem.val : total;
+      const centerTop = activeItem ? `${Math.round(activeItem.val / total * 100)}%` : 'Total';
+      const fullStr = fmt(centerVal);
+      const centerText = fullStr.length > 8 ? fmtCompact(centerVal) : fullStr;
       const centerFontSize = centerText.length > 8 ? 9.5 : (centerText.length > 6 ? 11 : 12);
 
       return `
-        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
-          <svg width="136" height="136" viewBox="0 0 136 136" aria-label="Spending Breakdown Chart">
+        <div class="chart-readout">
+          ${activeItem
+            ? `<span><strong style="color:var(--accent);">${esc(activeItem.name)}:</strong> ${moneySpan(activeItem.val)} (${Math.round(activeItem.val / total * 100)}% of spend)</span>
+               <button type="button" class="btn btn-sm btn-ghost" style="padding:2px 8px;font-size:0.72rem;" onclick="selectDonutSlice('${activeItem.id}')">Show Total</button>`
+            : `<span style="color:var(--text-muted);">Tap any slice or row to inspect exact category share</span>
+               <strong>${moneySpan(total)}</strong>`}
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <svg width="136" height="136" viewBox="0 0 136 136" aria-label="Interactive Spending Breakdown Chart">
             <circle cx="68" cy="68" r="${r}" fill="none" stroke="var(--surface-alt)" stroke-width="16"/>
             ${slices}
-            <text x="68" y="64" text-anchor="middle" font-size="10" fill="var(--text-muted)">Total</text>
+            <text x="68" y="64" text-anchor="middle" font-size="10" fill="var(--text-muted)">${esc(centerTop)}</text>
             <text x="68" y="80" text-anchor="middle" font-size="${centerFontSize}" font-weight="700" fill="var(--text)" class="money">${centerText}<title>${esc(safeChartTip(fullStr))}</title></text>
           </svg>
-          <div style="flex:1;min-width:160px;display:flex;flex-direction:column;gap:6px;">
-            ${data.slice(0, 5).map(d => `
-              <div style="display:flex;align-items:center;justify-content:space-between;font-size:0.82rem;">
-                <span style="display:flex;align-items:center;gap:7px;">
-                  <span style="width:8px;height:8px;border-radius:50%;background:${d.color};display:inline-block;"></span>
-                  ${esc(d.name)}
-                </span>
-                <span class="num money" style="font-weight:600;">${fmt(d.val)} (${Math.round(d.val/total*100)}%)</span>
-              </div>
-            `).join('')}
+          <div style="flex:1;min-width:160px;display:flex;flex-direction:column;gap:2px;">
+            ${data.slice(0, 6).map(d => {
+              const isSel = activeItem && activeItem.id === d.id;
+              return `
+                <div class="donut-row ${isSel ? 'active' : ''}" role="button" tabindex="0" onclick="selectDonutSlice('${d.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectDonutSlice('${d.id}');}">
+                  <span style="display:flex;align-items:center;gap:7px;">
+                    <span style="width:8px;height:8px;border-radius:50%;background:${d.color};display:inline-block;flex-shrink:0;"></span>
+                    ${esc(d.name)}
+                  </span>
+                  <span class="num money" style="font-weight:600;">${fmt(d.val)} (${Math.round(d.val/total*100)}%)</span>
+                </div>`;
+            }).join('')}
           </div>
         </div>`;
     }
@@ -2278,12 +2338,15 @@
       const allKeys = Object.keys(state.netWorthHistory).sort();
       const keys = allKeys.length > 12 ? allKeys.slice(-12) : allKeys;
       if (keys.length < 2) return '<p class="surface-sub">Snapshot Net Worth during your Monthly Reset to build your trend line.</p>';
-      const pts = keys.map(k => ({ k, v: state.netWorthHistory[k].netWorth }));
+      const pts = keys.map(k => ({ k, ...state.netWorthHistory[k], v: state.netWorthHistory[k].netWorth }));
+      const selKey = keys.includes(chartFocus.nwKey) ? chartFocus.nwKey : keys[keys.length - 1];
+      const selPt = pts.find(p => p.k === selKey) || pts[pts.length - 1];
+
       const minV = Math.min(...pts.map(p => p.v));
       const maxV = Math.max(...pts.map(p => p.v));
       const midV = (minV + maxV) / 2;
       const span = Math.max(1, maxV - minV);
-      const w = 520, h = 150, padL = 56, padR = 22, padT = 18, padB = 26;
+      const w = 520, h = 152, padL = 56, padR = 22, padT = 18, padB = 26;
       const plotW = w - padL - padR, plotH = h - padT - padB;
       const coords = pts.map((p, i) => {
         const x = padL + (i / (pts.length - 1)) * plotW;
@@ -2292,7 +2355,11 @@
       });
       const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
       return `
-        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:155px;overflow:visible;" aria-label="Net Worth Trend Line">
+        <div class="chart-readout">
+          <span><strong>${formatMonthLabel(selPt.k, true)}</strong> · Net Worth <strong style="color:var(--sage);">${moneySpan(selPt.v)}</strong></span>
+          <span style="color:var(--text-muted);">Assets ${moneySpan(selPt.assets || 0)} · Debt ${moneySpan(selPt.liabilities || 0)}</span>
+        </div>
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:155px;overflow:visible;" aria-label="Interactive Net Worth Trend Line">
           <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="var(--border)" stroke-dasharray="3 3"/>
           <line x1="${padL}" y1="${padT + plotH/2}" x2="${w - padR}" y2="${padT + plotH/2}" stroke="var(--border)" stroke-dasharray="3 3"/>
           <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="var(--border)"/>
@@ -2300,14 +2367,20 @@
           <text x="${padL - 6}" y="${padT + plotH/2 + 3}" text-anchor="end" font-size="9.5" fill="var(--text-muted)" class="money">${fmtCompact(midV)}</text>
           <text x="${padL - 6}" y="${padT + plotH + 3}" text-anchor="end" font-size="9.5" fill="var(--text-muted)" class="money">${fmtCompact(minV)}</text>
           <polyline fill="none" stroke="var(--sage)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>
-          ${coords.map(c => `
-            <g>
-              <circle cx="${c.x}" cy="${c.y}" r="${c.v === maxV || c.v === minV ? 5 : 4}" fill="${c.v === maxV ? 'var(--sage)' : 'var(--surface)'}" stroke="var(--sage)" stroke-width="2">
+          ${coords.map(c => {
+            const isSel = c.k === selPt.k;
+            return `
+            <g class="chart-hit" onclick="selectNwPoint('${c.k}')">
+              ${isSel ? `<line x1="${c.x}" y1="${padT}" x2="${c.x}" y2="${padT + plotH}" stroke="var(--accent)" stroke-dasharray="2 2" opacity="0.5"/>` : ''}
+              <circle cx="${c.x}" cy="${c.y}" r="14" fill="transparent"/>
+              <circle cx="${c.x}" cy="${c.y}" r="${isSel ? 6 : 4}" fill="${isSel ? 'var(--accent)' : 'var(--surface)'}" stroke="${isSel ? 'var(--accent)' : 'var(--sage)'}" stroke-width="2.2">
                 <title>${esc(safeChartTip(`${formatMonthLabel(c.k)}: ${fmt(c.v)}`))}</title>
               </circle>
-              <text x="${c.x}" y="${h - 6}" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">${coords.length > 6 ? SHORT_MONTHS[parseMonthKey(c.k).month] : formatMonthLabel(c.k, true)}</text>
-            </g>`).join('')}
-        </svg>`;
+              <text x="${c.x}" y="${h - 6}" text-anchor="middle" font-size="9.5" font-weight="${isSel ? '700' : '400'}" fill="${isSel ? 'var(--text)' : 'var(--text-muted)'}">${coords.length > 6 ? SHORT_MONTHS[parseMonthKey(c.k).month] : formatMonthLabel(c.k, true)}</text>
+            </g>`;
+          }).join('')}
+        </svg>
+        <div style="font-size:0.72rem;color:var(--text-muted);text-align:right;margin-top:2px;">Tap any dot to inspect Assets, Debt &amp; Net Worth</div>`;
     }
 
     function renderYearlyBarSVG(year) {
@@ -2320,13 +2393,28 @@
         const ref = round2(cTxs.filter(t => t.type === 'income' && t.isRefund && !t.excludeStats).reduce((s, t) => s + t.amount, 0));
         const exp = Math.max(0, round2(cTxs.filter(t => t.type === 'expense' && !t.excludeStats).reduce((s, t) => s + t.amount, 0) - ref));
         maxVal = Math.max(maxVal, inc, exp);
-        bars.push({ m, mk, inc, exp });
+        bars.push({ m, mk, inc, exp, net: round2(inc - exp) });
       }
+      const defaultMK = bars.find(b => b.mk === chartFocus.barMonth)?.mk
+        || bars.find(b => b.mk === state.settings.selectedMonth)?.mk
+        || (bars.filter(b => b.exp > 0).sort((a, b) => b.exp - a.exp)[0]?.mk)
+        || bars[0].mk;
+      const sel = bars.find(b => b.mk === defaultMK) || bars[0];
+
       const w = 680, h = 185, padL = 56, padR = 12, padB = 26, padT = 14;
       const plotW = w - padL - padR, usableH = h - padB - padT;
       const colW = plotW / 12;
       return `
-        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:195px;" aria-label="Yearly Income vs Expense Chart">
+        <div class="chart-readout">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <strong>${MONTHS[sel.m]} ${year}</strong>
+            <span>In <strong style="color:var(--sage);">${moneySpan(sel.inc)}</strong></span>
+            <span>Out <strong style="color:var(--amber);">${moneySpan(sel.exp)}</strong></span>
+            <span>Net <strong style="color:${sel.net < 0 ? 'var(--danger)' : 'var(--sage)'};">${moneySpan(sel.net, '', true)}</strong></span>
+          </div>
+          <button type="button" class="btn btn-sm btn-ghost" style="padding:2px 8px;font-size:0.74rem;" onclick="state.settings.selectedMonth='${sel.mk}';saveState();goView('today');">Open ${SHORT_MONTHS[sel.m]} →</button>
+        </div>
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:192px;" aria-label="Interactive Yearly Income vs Expense Chart">
           <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="var(--border)" stroke-dasharray="3 3"/>
           <line x1="${padL}" y1="${padT + usableH/2}" x2="${w - padR}" y2="${padT + usableH/2}" stroke="var(--border)" stroke-dasharray="3 3"/>
           <line x1="${padL}" y1="${padT + usableH}" x2="${w - padR}" y2="${padT + usableH}" stroke="var(--border)"/>
@@ -2334,19 +2422,25 @@
           <text x="${padL - 6}" y="${padT + usableH/2 + 3}" text-anchor="end" font-size="9.5" fill="var(--text-muted)" class="money">${fmtCompact(maxVal / 2)}</text>
           <text x="${padL - 6}" y="${padT + usableH + 3}" text-anchor="end" font-size="9.5" fill="var(--text-muted)" class="money">${fmtCompact(0)}</text>
           ${bars.map((b, i) => {
-            const x = padL + i * colW + 8;
+            const slotX = padL + i * colW;
+            const x = slotX + 8;
             const incH = (b.inc / maxVal) * usableH;
             const expH = (b.exp / maxVal) * usableH;
+            const isSel = b.mk === sel.mk;
             return `
-              <rect x="${x}" y="${padT + usableH - incH}" width="14" height="${incH}" rx="3" fill="var(--sage)">
-                <title>${esc(safeChartTip(`${MONTHS[i]} ${year} Income: ${fmt(b.inc)}`))}</title>
-              </rect>
-              <rect x="${x + 16}" y="${padT + usableH - expH}" width="14" height="${expH}" rx="3" fill="var(--amber)">
-                <title>${esc(safeChartTip(`${MONTHS[i]} ${year} Spent: ${fmt(b.exp)}`))}</title>
-              </rect>
-              <text x="${x + 15}" y="${h - 8}" text-anchor="middle" font-size="10" fill="var(--text-muted)">${SHORT_MONTHS[i]}</text>`;
+              <g class="chart-hit" onclick="selectYearlyBar('${b.mk}')">
+                <rect x="${slotX + 2}" y="${padT - 4}" width="${colW - 4}" height="${usableH + 26}" rx="6" fill="${isSel ? 'var(--accent-soft)' : 'transparent'}" stroke="${isSel ? 'var(--accent)' : 'none'}" stroke-width="1"/>
+                <rect x="${x}" y="${padT + usableH - incH}" width="14" height="${incH}" rx="3" fill="var(--sage)" opacity="${isSel ? 1 : 0.78}">
+                  <title>${esc(safeChartTip(`${MONTHS[i]} ${year} Income: ${fmt(b.inc)}`))}</title>
+                </rect>
+                <rect x="${x + 16}" y="${padT + usableH - expH}" width="14" height="${expH}" rx="3" fill="var(--amber)" opacity="${isSel ? 1 : 0.78}">
+                  <title>${esc(safeChartTip(`${MONTHS[i]} ${year} Spent: ${fmt(b.exp)}`))}</title>
+                </rect>
+                <text x="${x + 15}" y="${h - 8}" text-anchor="middle" font-size="10" font-weight="${isSel ? '700' : '400'}" fill="${isSel ? 'var(--text)' : 'var(--text-muted)'}">${SHORT_MONTHS[i]}</text>
+              </g>`;
           }).join('')}
-        </svg>`;
+        </svg>
+        <div style="font-size:0.72rem;color:var(--text-muted);text-align:right;margin-top:2px;">Tap any month bar to view exact Income, Spend &amp; Net Cashflow</div>`;
     }
 
     /* ==========================================================================
@@ -3020,37 +3114,51 @@
       {
         view: 'unwrapped',
         selector: '#tourUnwrapBtn',
-        kicker: 'STEP 1 OF 5 • NETLIFY AI GATEWAY',
-        title: '1-Click 2026 Financial Year in Review',
-        body: 'Click "Unwrap 2026 with AI" to send 12 months of local cashflow to Netlify AI Gateway and generate an interactive 5-chapter story deck — zero API keys required.'
+        kicker: 'STEP 1 OF 7 · UNWRAPPED · NETLIFY AI GATEWAY',
+        title: 'Your 2026 Financial Year in Review',
+        body: 'Click "Unwrap 2026 with AI" (or switch between Gemini 3.8, Claude 5.5 & GPT-6.1) to turn 12 months of local cashflow into an interactive 5-chapter story deck — zero API keys needed.'
       },
       {
         view: 'unwrapped',
         selector: '#tourAdvisorCard',
-        kicker: 'STEP 2 OF 5 • MULTI-MODEL AI',
-        title: 'Switch Live Between Gemini, Claude & GPT',
-        body: 'Toggle providers right inside the advisor and click any prompt chip ("Roast my leaks", "Fastest debt plan") to get grounded advice using real balances and APRs.'
+        kicker: 'STEP 2 OF 7 · MULTI-MODEL AI & INTERACTIVE CHARTS',
+        title: 'Ask Renevoir AI + Tap Any Chart Bar',
+        body: 'Click any prompt chip ("Roast my leaks", "Fastest debt plan") for grounded answers using real APRs and balances, and tap any month bar on the 12-Month Cashflow chart to inspect exact figures.'
       },
       {
         view: 'today',
         selector: '#tourQuickTapBox',
-        kicker: 'STEP 3 OF 5 • EFFORTLESS FOR ANYONE',
-        title: '3-Second Logging — Even a 5-Year-Old Can Use It',
-        body: 'Tap a friendly icon (🍕 Food, 🛒 Groceries, 💵 Got Money) and type an amount to log instantly — or paste messy text below for Netlify AI Gateway to parse automatically.'
+        kicker: 'STEP 3 OF 7 · TODAY · DAILY COMMAND',
+        title: '3-Second Logging + AI Natural-Language Parse',
+        body: 'See your exact Daily Safe-to-Spend at the top, tap an icon + amount to log in 3 seconds, or click a demo chip below to let Netlify AI Gateway parse messy text or SMS notes automatically.'
+      },
+      {
+        view: 'plan',
+        selector: '#tourPlanHeader',
+        kicker: 'STEP 4 OF 7 · PLAN · BUDGETS & SUBSCRIPTIONS',
+        title: 'Envelopes, Subscription X-Ray & AI Plan Audit',
+        body: 'Edit monthly limits live with rollover, simulate canceling recurring subscriptions, track EMIs, and click "✨ AI Budget & Leak Audit" for concrete monthly savings moves.'
       },
       {
         view: 'decide',
         selector: '#simVerdictBox',
-        kicker: 'STEP 4 OF 5 • SMART DECISIONS',
+        kicker: 'STEP 5 OF 7 · DECIDE · PURCHASE SIMULATOR',
         title: 'Test Any Purchase + AI Second Opinion',
-        body: 'Before buying, see the live impact on your daily safe budget, work-hours cost, goal delay — and click "Ask AI" for a candid second opinion.'
+        body: 'Before buying, see the instant impact on your daily safe budget, work-hours cost, and goal delay — park it for 72 hours, skip & bank the win, or ask AI for an honest second opinion.'
       },
       {
-        view: 'unwrapped',
-        selector: '#tourPosterBtn',
-        kicker: 'STEP 5 OF 5 • SHAREABLE & PRIVATE',
-        title: 'High-Res Privacy-Safe Poster & External AI Sync',
-        body: 'Download a retina 9:16 Wrapped poster with zero exact balances exposed, or copy a 1-click brief to paste into external ChatGPT, Gemini, or Claude chats.'
+        view: 'wealth',
+        selector: '#tourWealthHeader',
+        kicker: 'STEP 6 OF 7 · WEALTH · NET WORTH & DEBT',
+        title: 'Accounts, Interactive Trend, Debt Coach & Goals',
+        body: 'Tap any point on your Net Worth trend line, compare Avalanche vs. Snowball debt payoff with ✨ AI Debt Strategy Brief, track savings goals, and explore the full 12-month Yearly Review.'
+      },
+      {
+        view: 'ledger',
+        selector: '#tourLedgerHeader',
+        kicker: 'STEP 7 OF 7 · LEDGER · FULL CONTROL',
+        title: 'Searchable Ledger, Bank CSV & No-Spend Calendar',
+        body: 'Filter and bulk-edit transactions, import your own bank CSV 100% offline, track No-Spend streaks on the Calendar, or download a privacy-safe 9:16 Wrapped Poster from Unwrapped.'
       }
     ];
 
@@ -3151,7 +3259,7 @@
           <div style="display:flex;gap:6px;">
             ${tourState.step > 0 ? `<button class="btn btn-sm" onclick="startGuidedTour(${tourState.step - 1})">← Back</button>` : ''}
             ${isLast
-              ? `<button class="btn btn-sm btn-primary" onclick="endGuidedTour();triggerAiUnwrap(false);">Finish &amp; Unwrap ✨</button>`
+              ? `<button class="btn btn-sm btn-primary" onclick="endGuidedTour();goView('unwrapped');triggerAiUnwrap(false,false);">Finish Tour ✨</button>`
               : `<button class="btn btn-sm btn-primary" onclick="startGuidedTour(${tourState.step + 1})">Next →</button>`}
           </div>
         </div>
@@ -3241,6 +3349,10 @@
                   <button id="tourUnwrapBtn" class="btn btn-hero-primary" onclick="triggerAiUnwrap(true)" ${unwrapState.loading ? 'disabled' : ''}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/></svg>
                     ${unwrapState.loading ? `Unwrapping ${year}...` : `Unwrap ${year} with AI`}
+                  </button>
+                  <button class="btn btn-hero-glass" onclick="startGuidedTour(0)">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    30s Tour
                   </button>
                   <button id="tourPosterBtn" class="btn btn-hero-glass" onclick="downloadAnnualWrappedPNG()">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -3622,7 +3734,7 @@
     function renderPlan() {
       const tab = subTabs.plan || 'budget';
       return `
-        <div class="workspace-head">
+        <div id="tourPlanHeader" class="workspace-head">
           <div>
             <h1 class="workspace-title">Plan</h1>
             <p class="workspace-sub">Envelopes, recurring bills, subscriptions & installment countdowns.</p>
@@ -4184,7 +4296,7 @@
     function renderWealth() {
       const tab = subTabs.wealth || 'accounts';
       return `
-        <div class="workspace-head">
+        <div id="tourWealthHeader" class="workspace-head">
           <div>
             <h1 class="workspace-title">Wealth</h1>
             <p class="workspace-sub">Accounts, debt payoff strategy, savings milestones & yearly trends.</p>
@@ -4562,7 +4674,7 @@
     function renderLedger() {
       const tab = subTabs.ledger || 'list';
       return `
-        <div class="workspace-head">
+        <div id="tourLedgerHeader" class="workspace-head">
           <div>
             <h1 class="workspace-title">Ledger</h1>
             <p class="workspace-sub">Chronological transaction ledger, bulk categorization & no-spend calendar.</p>
@@ -6496,7 +6608,8 @@
       const cmdBtn = document.getElementById('cmdPaletteBtn');
       if (cmdBtn) {
         const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
-        cmdBtn.textContent = isMac ? '⌘K' : 'Ctrl K';
+        const isNarrow = window.innerWidth <= 600;
+        cmdBtn.textContent = isNarrow ? '⌘K' : (isMac ? '⌘K' : 'Ctrl K');
       }
 
       document.getElementById('desktopTopNav').innerHTML = WORKSPACES.map(w => `
